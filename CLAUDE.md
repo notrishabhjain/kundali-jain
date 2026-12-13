@@ -10,6 +10,15 @@ A production-quality Digambar Jain spiritual kundali app. No generic horoscope �
 - PDF: jsPDF + html-to-image
 - Animations: motion/react (Framer Motion v12)
 
+## Tirthankara birth nakshatras follow Tiloyapannatti
+All 24 are pinned to Tiloyapannatti 4/526-549, transcribed via JainKosh's
+तीर्थंकर परिचय सारणी into
+`references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md`. Where
+Padmapurana, Harivamshapurana or Mahapurana differ, the engine follows TLP and
+records the variant. `check-tirthankara-table` enforces all 24. The authoring
+file `tirthankar_data.md` below is NOT authoritative for these values — it was
+wrong on #19 Malli, and regenerating from it would reintroduce errors.
+
 ## Reference Data Files (in Downloads/)
 - `tirthankar_data.md` → `src/data/tirthankaras.ts`
 - `aras.md` → `src/data/aras.ts`
@@ -90,8 +99,9 @@ src/
      exposed by `getBirthSanctity()` / `isTirthankaraHost()`. It answers "was a
      Tirthankara born under this star?" It is read off `tirthankaras_born` alone.
 
-   Seven nakshatras carry Tirthankara-birth sanctity under a non-benefic Sanjna —
-   Bharani, Krittika, Magha, Vishakha, Mula, Purva Ashadha, Purva Bhadrapada. Both
+   Eight nakshatras carry Tirthankara-birth sanctity under a non-benefic Sanjna —
+   Bharani, Krittika, Magha, Vishakha, Jyeshtha, Mula, Purva Ashadha, Purva
+   Bhadrapada. Both
    facts are true of them at once, and both must be shown. Collapsing them into one
    enum forces a false choice and loses whichever fact loses the argument; it once
    made the app tell a Bharani birth it had "अशुभ आध्यात्मिक क्षमता" despite the star

@@ -373,7 +373,8 @@ for (let i = 0; i < N; i++) {
   }
 
   // D11b — the seven known divergent stars must still diverge.
-  const EXPECTED_DIVERGENT = ['Bharani', 'Krittika', 'Magha', 'Vishakha', 'Mula', 'Purva Ashadha', 'Purva Bhadrapada'];
+  // Jyeshtha joined 2026-12-13 when सम्भवनाथ was re-based on Tiloyapannatti.
+  const EXPECTED_DIVERGENT = ['Bharani', 'Krittika', 'Magha', 'Vishakha', 'Mula', 'Jyeshtha', 'Purva Ashadha', 'Purva Bhadrapada'];
   const actual = new Set(divergent.map((n) => n.name));
   for (const name of EXPECTED_DIVERGENT) {
     checks++;
