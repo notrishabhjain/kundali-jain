@@ -136,6 +136,16 @@ export const PARVA_ANCHORS: Record<string, TithiAnchor> = {
   'दशलक्षण पर्व': 'udaya',
   'श्रुत पंचमी': 'udaya',
   'अष्टान्हिका पर्व': 'udaya',
+  // Akṣaya Tṛtīyā marks Ṛṣabhadeva's first āhāra after his year-long fast —
+  // King Śreyāṁsa's offering of sugarcane juice — and āhāra is a midday act, so
+  // the observance follows the tithi prevailing at midday, not at dawn.
+  //
+  // This had no entry and silently defaulted to udaya. It went unnoticed because
+  // in 2024 and 2025 Tṛtīyā held from dawn to midday, so both rules agreed. 2026
+  // discriminates: Tṛtīyā begins AFTER sunrise on 19 Apr and is still running at
+  // sunrise on 20 Apr. Udaya gave 20 Apr; every published 2026 calendar gives
+  // 19 Apr, which is what madhyāhna gives. Pinned in the back-test.
+  'अक्षय तृतीया': 'madhyahna',
 };
 
 export function getParvaAnchor(parvaName: string): TithiAnchor {

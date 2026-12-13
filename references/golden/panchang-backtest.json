@@ -245,6 +245,161 @@
       "lat": 28.6139,
       "lng": 77.209,
       "scheme": "amanta"
+    },
+    {
+      "id": "mahavir-janma-2026",
+      "gregorian": "2026-03-31",
+      "label": "Mahavir Janma Kalyanak 2026",
+      "source": "bankbazaar.com/indian-holidays/jain-festivals-list.html; jain.nidarshanavedh.com/jain-festivals-2026; myfest.in/2026/01/jain-festival-calendar-2026.html; jaingpt.com/guides/jain-festival-calendar",
+      "verified": true,
+      "expect": {
+        "paksha": "शुक्ल",
+        "tithiNum": 13,
+        "masa": "चैत्र"
+      },
+      "parva": "महावीर जन्म कल्याणक",
+      "verifiedVia": "Published 31 Mar by most 2026 calendars incl. a Digambar list. One calendar gives 30 Mar, which the engine resolves as Shukla 12 — the outlier is a day early.",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "akshaya-tritiya-2026",
+      "gregorian": "2026-04-19",
+      "label": "Akshaya Tritiya 2026 — anchor-discriminating",
+      "source": "bankbazaar.com/indian-holidays/jain-festivals-list.html; jain.nidarshanavedh.com/jain-festivals-2026; myfest.in/2026/01/jain-festival-calendar-2026.html; jaingpt.com/guides/jain-festival-calendar",
+      "verified": true,
+      "expect": {
+        "paksha": "शुक्ल",
+        "tithiNum": 3,
+        "masa": "वैशाख"
+      },
+      "parva": "अक्षय तृतीया",
+      "verifiedVia": "Published 19 Apr. Tritiya begins after sunrise on 19 Apr and still runs at sunrise on 20 Apr, so a dawn rule gives 20 Apr and a midday rule gives 19 Apr. This row takes its anchor from the engine's PARVA_ANCHORS (madhyahna: Rishabhadeva's first ahara is a midday act). It failed before that entry existed.",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "adhika-jyeshtha-2026-start",
+      "gregorian": "2026-05-17",
+      "label": "Adhika Jyeshtha 2026 — first day",
+      "source": "mahakal.com/blog (Jyeshtha Adhik Maas 2026); narayanseva.org/jyeshtha-adhik-maas-2026; 99pandit.com/blog/adhik-maas-dates",
+      "verified": true,
+      "expect": {
+        "masa": "अधिक ज्येष्ठ"
+      },
+      "verifiedVia": "Published 17 May - 15 Jun 2026 by most sources (one outlier conflates it with regular Jyeshtha).",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "adhika-jyeshtha-2026-end",
+      "gregorian": "2026-06-15",
+      "label": "Adhika Jyeshtha 2026 — last day (Adhik Amavasya)",
+      "source": "mahakal.com/blog (Jyeshtha Adhik Maas 2026); narayanseva.org/jyeshtha-adhik-maas-2026; 99pandit.com/blog/adhik-maas-dates",
+      "verified": true,
+      "expect": {
+        "masa": "अधिक ज्येष्ठ",
+        "paksha": "कृष्ण",
+        "tithiNum": 15
+      },
+      "verifiedVia": "Published end 15 Jun 2026, Adhik Amavasya.",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "nija-jyeshtha-2026-resumes",
+      "gregorian": "2026-06-16",
+      "label": "Regular Jyeshtha resumes after the 2026 adhika month",
+      "source": "mahakal.com/blog (Jyeshtha Adhik Maas 2026); narayanseva.org/jyeshtha-adhik-maas-2026; 99pandit.com/blog/adhik-maas-dates",
+      "verified": true,
+      "expect": {
+        "masa": "ज्येष्ठ"
+      },
+      "verifiedVia": "One source lists the second (nija) Jyeshtha from 16 Jun. Pins the boundary on the far side.",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "das-lakshana-2026",
+      "gregorian": "2026-09-16",
+      "label": "Das Lakshana Parva — first day 2026",
+      "source": "bankbazaar.com/indian-holidays/jain-festivals-list.html; jain.nidarshanavedh.com/jain-festivals-2026; myfest.in/2026/01/jain-festival-calendar-2026.html; jaingpt.com/guides/jain-festival-calendar",
+      "verified": true,
+      "expect": {
+        "paksha": "शुक्ल",
+        "tithiNum": 5,
+        "masa": "भाद्रपद"
+      },
+      "parva": "दशलक्षण पर्व",
+      "verifiedVia": "Digambar Das Lakshan published 16-25 Sep 2026.",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "ananta-chaturdashi-2026",
+      "gregorian": "2026-09-25",
+      "label": "Ananta Chaturdashi 2026 — Das Lakshana last day",
+      "source": "bankbazaar.com/indian-holidays/jain-festivals-list.html; jain.nidarshanavedh.com/jain-festivals-2026; myfest.in/2026/01/jain-festival-calendar-2026.html; jaingpt.com/guides/jain-festival-calendar",
+      "verified": true,
+      "expect": {
+        "paksha": "शुक्ल",
+        "tithiNum": 14,
+        "masa": "भाद्रपद"
+      },
+      "verifiedVia": "Das Lakshan ends on Ananta Chaturdashi, published 25 Sep 2026.",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "diwali-lakshmi-puja-2026",
+      "gregorian": "2026-11-08",
+      "label": "Diwali (Lakshmi Puja evening) 2026",
+      "source": "bankbazaar.com/indian-holidays/jain-festivals-list.html; jain.nidarshanavedh.com/jain-festivals-2026; myfest.in/2026/01/jain-festival-calendar-2026.html; jaingpt.com/guides/jain-festival-calendar",
+      "verified": true,
+      "expect": {
+        "paksha": "कृष्ण",
+        "tithiNum": 15,
+        "masa": "कार्तिक"
+      },
+      "parva": "दीपावली",
+      "verifiedVia": "Svetambara/common Diwali published 8 Nov. Amavasya has begun by dusk; anchor from PARVA_ANCHORS (pradosha).",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "mahavir-nirvana-2026-not-8-nov",
+      "gregorian": "2026-11-08",
+      "label": "Control: Mahavir Nirvana is NOT on 8 Nov 2026 (still Chaturdashi at dawn)",
+      "source": "bankbazaar.com/indian-holidays/jain-festivals-list.html; jain.nidarshanavedh.com/jain-festivals-2026; myfest.in/2026/01/jain-festival-calendar-2026.html; jaingpt.com/guides/jain-festival-calendar",
+      "verified": true,
+      "expect": {
+        "paksha": "कृष्ण",
+        "tithiNum": 14
+      },
+      "parva": "महावीर निर्वाण कल्याणक",
+      "verifiedVia": "Negative control paired with the next row. At dawn on 8 Nov it is still Krishna 14, so a udaya-anchored Nirvana cannot fall on the Svetambara date.",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "mahavir-nirvana-2026",
+      "gregorian": "2026-11-09",
+      "label": "Mahavir Nirvana Kalyanak 2026 — Digambar (Songadh)",
+      "source": "bankbazaar.com/indian-holidays/jain-festivals-list.html; jain.nidarshanavedh.com/jain-festivals-2026; myfest.in/2026/01/jain-festival-calendar-2026.html; jaingpt.com/guides/jain-festival-calendar",
+      "verified": true,
+      "expect": {
+        "paksha": "कृष्ण",
+        "tithiNum": 15,
+        "masa": "कार्तिक"
+      },
+      "parva": "महावीर निर्वाण कल्याणक",
+      "verifiedVia": "Digambar observance published 9 Nov per the Songadh calendar, one day after the Svetambara Diwali. Reproduced from the same anchor table that gives the 8 Nov Lakshmi Puja: one rule, both traditions' dates.",
+      "verifiedOn": "2026-12-13"
+    },
+    {
+      "id": "kartik-purnima-2026",
+      "gregorian": "2026-11-24",
+      "label": "Kartik Purnima 2026",
+      "source": "bankbazaar.com/indian-holidays/jain-festivals-list.html; jain.nidarshanavedh.com/jain-festivals-2026; myfest.in/2026/01/jain-festival-calendar-2026.html; jaingpt.com/guides/jain-festival-calendar",
+      "verified": true,
+      "expect": {
+        "paksha": "शुक्ल",
+        "tithiNum": 15,
+        "masa": "कार्तिक"
+      },
+      "verifiedVia": "Published 24 Nov 2026.",
+      "verifiedOn": "2026-12-13"
     }
   ]
 }
