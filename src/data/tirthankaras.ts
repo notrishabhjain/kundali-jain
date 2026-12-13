@@ -71,7 +71,9 @@ export const TIRTHANKARAS: Tirthankara[] = [
   {
     id: 3, name: "Sambhavanatha", hindi_name: "सम्भवनाथ",
     father: "Jitari", mother: "Sena", birth_place: "श्रावस्ती",
-    birth_nakshatra: "Mrigashirsha", birth_rashi: "Mithuna (Gemini)",
+    // Was Mrigashirsha, which is Mahapurana's variant. Tiloyapannatti gives
+    // Jyeshtha (Padmapurana: Purva Ashadha). Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
+    birth_nakshatra: "Jyeshtha", birth_rashi: "Vrishchika (Scorpio)",
     birth_tithi: "Kartika Shukla 15", nirvana_place: "शिखरजी",
     varna: "Golden", hindi_varna: "सुवर्ण",
     symbol: "Horse", hindi_symbol: "घोड़ा (अश्व)",
@@ -188,7 +190,9 @@ export const TIRTHANKARAS: Tirthankara[] = [
   {
     id: 12, name: "Vasupujya", hindi_name: "वासुपूज्य",
     father: "Vasupujya Sr.", mother: "Jaya", birth_place: "चम्पापुरी",
-    birth_nakshatra: "Shatabhisha", birth_rashi: "Kumbha (Aquarius)",
+    // Was Shatabhisha, the Padmapurana / Harivamshapurana variant. Tiloyapannatti
+    // gives Vishakha for birth, diksha AND kevala alike. Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
+    birth_nakshatra: "Vishakha", birth_rashi: "Tula (Libra)",
     birth_tithi: "Phalgun Krishna 14", nirvana_place: "चम्पापुरी (जन्मस्थान पर ही निर्वाण)",
     varna: "Red", hindi_varna: "लाल (रक्त)",
     symbol: "Buffalo", hindi_symbol: "भैंसा (महिष)",
@@ -267,7 +271,10 @@ export const TIRTHANKARAS: Tirthankara[] = [
   {
     id: 18, name: "Aranatha", hindi_name: "अरनाथ",
     father: "Sudarshana", mother: "Mitra", birth_place: "हस्तिनापुर",
-    birth_nakshatra: "Revati", birth_rashi: "Meena (Pisces)",
+    // Was Revati, which no source gives as Aranatha's BIRTH nakshatra — Revati
+    // is his diksha and kevala nakshatra in Tiloyapannatti, so the earlier value
+    // was a column slip. Birth is Rohini (Mahapurana: Pushya). Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
+    birth_nakshatra: "Rohini", birth_rashi: "Vrishabha (Taurus)",
     birth_tithi: "Margashirsha Shukla 10", nirvana_place: "शिखरजी",
     varna: "Golden", hindi_varna: "सुवर्ण",
     symbol: "Fish", hindi_symbol: "मछली (मत्स्य)",
@@ -280,7 +287,10 @@ export const TIRTHANKARAS: Tirthankara[] = [
   {
     id: 19, name: "Mallinatha", hindi_name: "मल्लिनाथ",
     father: "Kumbharaja", mother: "Prabhavati", birth_place: "मिथिला",
-    birth_nakshatra: "Purva Ashadha", birth_rashi: "Dhanu (Sagittarius)",
+    // Was Purva Ashadha, which no source supports. All four Digambar texts in
+    // the comparison — Tiloyapannatti, Padmapurana, Harivamshapurana, Mahapurana —
+    // agree on Ashvini, for birth, diksha and kevala. Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
+    birth_nakshatra: "Ashvini", birth_rashi: "Mesha (Aries)",
     birth_tithi: "Margashirsha Shukla 11", nirvana_place: "शिखरजी",
     varna: "Blue", hindi_varna: "नील (नीला)",
     symbol: "Kalasha", hindi_symbol: "कलश",

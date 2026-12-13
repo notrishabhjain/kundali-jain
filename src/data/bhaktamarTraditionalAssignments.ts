@@ -11,6 +11,8 @@
 // this file never fabricates verse text. Once extracted, promote these rows into
 // full BhaktamarShloka entries in sadhana.ts.
 
+import { getBhaktamarFirstLine } from './bhaktamarDigambarText';
+
 export interface TraditionalBhaktamarAssignment {
   shlokaNumber: number;
   name: string;                    // Hindi theme name
@@ -20,7 +22,10 @@ export interface TraditionalBhaktamarAssignment {
   repetitionShloka: number;        // default jaap count (Digambar tradition: 108)
   direction: string;
   timeWindow: string;
-  /** true until the Sanskrit first-line is OCR-verified from a print edition */
+  /**
+   * true until the Sanskrit first-line is verified. All 22 cleared on 2026-12-13
+   * against the Digambar text in bhaktamarDigambarText.ts (BKT-DJW, 48/48).
+   */
   sanskritVersePending: boolean;
 }
 
@@ -37,7 +42,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 26,
@@ -47,7 +52,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: 'प्रवास से पूर्व',
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 27,
@@ -57,7 +62,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 28,
@@ -67,7 +72,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 21,
     direction: EAST,
     timeWindow: 'जल-यात्रा से पूर्व',
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 29,
@@ -78,7 +83,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 30,
@@ -89,7 +94,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 21,
     direction: EAST,
     timeWindow: 'आवश्यकता-क्षण में + दैनिक रक्षा हेतु प्रातःकाल',
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 31,
@@ -99,7 +104,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 32,
@@ -110,7 +115,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: 'प्रातःकाल (सूर्योदय के साथ)',
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 33,
@@ -120,7 +125,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: 'दीपावली-पखवाड़ा प्रातःकाल',
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 34,
@@ -130,7 +135,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 35,
@@ -140,7 +145,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 36,
@@ -150,7 +155,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 37,
@@ -160,7 +165,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 38,
@@ -170,7 +175,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 39,
@@ -180,7 +185,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 40,
@@ -190,7 +195,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 41,
@@ -200,7 +205,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 42,
@@ -210,7 +215,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 43,
@@ -220,7 +225,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 44,
@@ -230,7 +235,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 46,
@@ -240,7 +245,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 47,
@@ -250,7 +255,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   }
 ];
 
@@ -334,49 +339,49 @@ export interface BhaktamarSadhana {
 export const BHAKTAMAR_SADHANA_CATALOG: BhaktamarSadhana[] = [
   {
     shlokaNumber: 2,
-    shlokaFirstLine: 'यस्मात् स्वयं निपुणबुद्धिरपि प्रवृत्तः...',
+    shlokaFirstLine: getBhaktamarFirstLine(2),
     planetaryTarget: 'Mercury',
     remedyTarget: 'नेत्र-रोग शमन, बुद्धि-स्पष्टता',
     jaapCount: 108
   },
   {
     shlokaNumber: 7,
-    shlokaFirstLine: 'उद्यदादित्यमिव प्रतापं...',
+    shlokaFirstLine: getBhaktamarFirstLine(7),
     planetaryTarget: 'Sun',
     remedyTarget: 'विष-मुक्ति, तेजोमय आभा',
     jaapCount: 108
   },
   {
     shlokaNumber: 15,
-    shlokaFirstLine: 'चित्रं किमत्र यदि ते त्रिदशाङ्गनाभिः...',
+    shlokaFirstLine: getBhaktamarFirstLine(15),
     planetaryTarget: 'Mars',
     remedyTarget: 'भौम अरिष्ट शमन (दुर्घटना-रक्षा, क्रोध-निरोध)',
     jaapCount: 108
   },
   {
     shlokaNumber: 25,
-    shlokaFirstLine: 'किं शर्वरीषु शशिनाह्नि विवस्वता वा...',
+    shlokaFirstLine: getBhaktamarFirstLine(25),
     planetaryTarget: 'Saturn',
     remedyTarget: 'शनि अरिष्ट शमन (दुःख, विलंब, दीर्घ वेदना)',
     jaapCount: 1008
   },
   {
     shlokaNumber: 36,
-    shlokaFirstLine: 'पादौ पदानि तव यत्र जिनेन्द्र जातानि...',
+    shlokaFirstLine: getBhaktamarFirstLine(36),
     planetaryTarget: 'Rahu',
     remedyTarget: 'राहु अरिष्ट शमन (भय, मोह, मनो-अवरोध)',
     jaapCount: 108
   },
   {
     shlokaNumber: 44,
-    shlokaFirstLine: 'आक्रान्तभीमभुजङ्गमुच्छ्रितशिखं...',
+    shlokaFirstLine: getBhaktamarFirstLine(44),
     planetaryTarget: 'All',
     remedyTarget: 'सर्व-रोग-निवारण (गंभीर शारीरिक विकार)',
     jaapCount: 1008
   },
   {
     shlokaNumber: 48,
-    shlokaFirstLine: 'यः संस्तवं स्रग्धरामनुपम्यबुद्धिः...',
+    shlokaFirstLine: getBhaktamarFirstLine(48),
     planetaryTarget: 'All',
     remedyTarget: 'बंधन-मुक्ति (अवरोध-निवारण)',
     jaapCount: 108
@@ -395,12 +400,12 @@ export function getBhaktamarForGraha(grahaEn: string): BhaktamarSadhana[] {
 
 // Additional graha-targeted rows from v3 §2 (completing the planetary map).
 export const BHAKTAMAR_SADHANA_CATALOG_EXTENDED: BhaktamarSadhana[] = [
-  { shlokaNumber: 26, shlokaFirstLine: undefined, planetaryTarget: 'Mercury', remedyTarget: 'बुद्धि-विकास, धर्म-मार्ग स्पष्टता', jaapCount: 108 },
-  { shlokaNumber: 31, shlokaFirstLine: undefined, planetaryTarget: 'Sun', remedyTarget: 'ज्योति-प्रकाश — यश एवं सौर-तेज', jaapCount: 108 },
-  { shlokaNumber: 33, shlokaFirstLine: undefined, planetaryTarget: 'Moon', remedyTarget: 'चन्द्र अरिष्ट शमन, भावनात्मक स्थैर्य', jaapCount: 108 },
-  { shlokaNumber: 35, shlokaFirstLine: undefined, planetaryTarget: 'Venus', remedyTarget: 'समृद्धि एवं लौकिक शांति', jaapCount: 108 },
-  { shlokaNumber: 40, shlokaFirstLine: undefined, planetaryTarget: 'Ketu', remedyTarget: 'केतु अरिष्ट, त्वचा-रोग, अग्नि-रक्षा', jaapCount: 108 },
-  { shlokaNumber: 41, shlokaFirstLine: undefined, planetaryTarget: 'Mars', remedyTarget: 'भौम अरिष्ट (क्रोध, हिंसा, शल्य-कवच)', jaapCount: 108 }
+  { shlokaNumber: 26, shlokaFirstLine: getBhaktamarFirstLine(26), planetaryTarget: 'Mercury', remedyTarget: 'बुद्धि-विकास, धर्म-मार्ग स्पष्टता', jaapCount: 108 },
+  { shlokaNumber: 31, shlokaFirstLine: getBhaktamarFirstLine(31), planetaryTarget: 'Sun', remedyTarget: 'ज्योति-प्रकाश — यश एवं सौर-तेज', jaapCount: 108 },
+  { shlokaNumber: 33, shlokaFirstLine: getBhaktamarFirstLine(33), planetaryTarget: 'Moon', remedyTarget: 'चन्द्र अरिष्ट शमन, भावनात्मक स्थैर्य', jaapCount: 108 },
+  { shlokaNumber: 35, shlokaFirstLine: getBhaktamarFirstLine(35), planetaryTarget: 'Venus', remedyTarget: 'समृद्धि एवं लौकिक शांति', jaapCount: 108 },
+  { shlokaNumber: 40, shlokaFirstLine: getBhaktamarFirstLine(40), planetaryTarget: 'Ketu', remedyTarget: 'केतु अरिष्ट, त्वचा-रोग, अग्नि-रक्षा', jaapCount: 108 },
+  { shlokaNumber: 41, shlokaFirstLine: getBhaktamarFirstLine(41), planetaryTarget: 'Mars', remedyTarget: 'भौम अरिष्ट (क्रोध, हिंसा, शल्य-कवच)', jaapCount: 108 }
 ];
 
 /** Full graha lookup across base + extended catalogs. */

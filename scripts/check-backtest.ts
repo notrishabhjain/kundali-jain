@@ -20,7 +20,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { getLunarMonth, MasaScheme } from '../src/lib/calendarEngine';
-import { getAnchoredTithi, TithiAnchor } from '../src/lib/tithiAnchor';
+import { getAnchoredTithi, getParvaAnchor, TithiAnchor } from '../src/lib/tithiAnchor';
 import { toJulianDay } from '../src/lib/astronomy';
 import { getNakshatraByDegree } from '../src/data/nakshatras';
 import { getMoonSiderealLongitude } from '../src/lib/astronomy';
@@ -33,6 +33,13 @@ interface Entry {
   confidence?: string;
   verified?: boolean;
   anchor?: TithiAnchor;
+  /**
+   * The parva this row observes. When set and `anchor` is not, the anchor is
+   * taken from the ENGINE's own PARVA_ANCHORS table, so the row tests that
+   * table rather than bypassing it. Rows that pass an explicit anchor can never
+   * catch a wrong entry there — the Akshaya Tritiya gap went unseen that way.
+   */
+  parva?: string;
   lat?: number;
   lng?: number;
   scheme?: MasaScheme;
@@ -53,7 +60,7 @@ let verifiedPass = 0;
 let unverifiedMatch = 0;
 
 for (const e of corpus.entries) {
-  const anchor = e.anchor ?? dflt.anchor ?? 'udaya';
+  const anchor = e.anchor ?? (e.parva ? getParvaAnchor(e.parva) : undefined) ?? dflt.anchor ?? 'udaya';
   const lat = e.lat ?? dflt.lat ?? 28.6139;
   const lng = e.lng ?? dflt.lng ?? 77.209;
   const t = getAnchoredTithi(e.gregorian, anchor, lat, lng, dflt.utcOffsetHours ?? 5.5);

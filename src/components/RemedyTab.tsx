@@ -116,6 +116,15 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
                     आपके जन्म-नक्षत्र ({profile.birthNakshatraHindi}) हेतु नियत भक्तामर श्लोक
                   </span>
                   <p className="text-gray-900 text-sm leading-relaxed font-medium">{combined.bhaktamarShloka}</p>
+                  {combined.bhaktamarPrimary.firstLine && (
+                    <p className="text-base text-fuchsia-950 mt-2 leading-relaxed" lang="sa">
+                      {combined.bhaktamarPrimary.firstLine}
+                      <span className="block text-[11px] text-fuchsia-700 mt-1">
+                        दिगम्बर ४८-श्लोकी पाठ की आरम्भिक पंक्ति। श्वेताम्बर पाठ में ४४ श्लोक हैं, अतः क्रमांक भिन्न हो सकता है —
+                        अपनी पुस्तक में इसी पंक्ति से श्लोक पहचानें।
+                      </span>
+                    </p>
+                  )}
                   <p className="text-gray-800 text-sm leading-relaxed mt-2">{combined.bhaktamarMantra}</p>
                   <p className="text-gray-800 text-sm leading-relaxed mt-1">{combined.bhaktamarProtocol}</p>
                   {combined.bhaktamarPrimary.versePending && (

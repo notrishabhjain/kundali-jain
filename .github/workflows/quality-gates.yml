@@ -62,6 +62,11 @@ jobs:
       - name: Citation audit
         run: npm run check:citations
 
+      # Every Bhaktamar verse field must be the verified Digambar line for its
+      # number (BKT-DJW, 48/48). Only 6 of 53 were, before 2026-12-13.
+      - name: Bhaktamar text guard
+        run: npm run check:bhaktamar
+
       - name: Ephemeris conformance guard
         run: npm run check:ephemeris
 
@@ -112,6 +117,7 @@ jobs:
             echo "| Reachability guard | ✅ |"
             echo "| Tirthankara table | ✅ |"
             echo "| Citation audit | ✅ |"
+            echo "| Bhaktamar text | ✅ |"
             echo "| Ephemeris conformance | ✅ |"
             echo "| Metamorphic guard | ✅ |"
             echo "| Entropy guard | ✅ |"

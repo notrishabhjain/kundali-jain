@@ -40,6 +40,7 @@ import {
   getBhaktamarShloka,
   type BhaktamarShloka,
 } from '../data/sadhana';
+import { getBhaktamarFirstLine } from '../data/bhaktamarDigambarText';
 import {
   BHAKTAMAR_TRADITIONAL_ASSIGNMENTS,
   type TraditionalBhaktamarAssignment,
@@ -55,8 +56,15 @@ export interface BhaktamarCandidate {
   timeWindow: string;
   /** 'full' rows carry verse text, riddhi mantra and an anusthana protocol. */
   detail: 'full' | 'traditional';
-  /** true while the Sanskrit first line is still awaiting OCR from a print edition. */
+  /** true while the Sanskrit first line is still awaiting verification. */
   versePending: boolean;
+  /**
+   * Opening line of the verse from the verified Digambar text. Shown with the
+   * prescription because verse NUMBERS differ between the Digambar (48) and
+   * Svetambara (44) recensions — the words let a reader find the right verse in
+   * whichever book they own.
+   */
+  firstLine?: string;
   // Full catalogue rows are attached to the PRIMARY only. Alternates are
   // rendered as a summary (number, name, affliction, count, direction, timing),
   // so shipping the whole row with them would put text into the payload that no
@@ -95,6 +103,7 @@ function fromFull(s: BhaktamarShloka): BhaktamarCandidate {
     timeWindow: s.timeWindow,
     detail: 'full',
     versePending: false,
+    firstLine: getBhaktamarFirstLine(s.shlokaNumber),
     full: s,
   };
 }
@@ -109,6 +118,7 @@ function fromTraditional(t: TraditionalBhaktamarAssignment): BhaktamarCandidate 
     timeWindow: t.timeWindow,
     detail: 'traditional',
     versePending: t.sanskritVersePending,
+    firstLine: getBhaktamarFirstLine(t.shlokaNumber),
     traditional: t,
   };
 }

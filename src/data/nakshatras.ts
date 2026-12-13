@@ -20,15 +20,16 @@ export type KarmaType = 'Gyanavaraniya' | 'Darshanavaraniya' | 'Vedaniya' | 'Moh
 // ─── Two independent claims, deliberately NOT merged (decision 2026-09-14) ────
 // CLAUDE.md rule 4 reads "Tirthankar nakshatras = param_shubha" with no
 // qualifier; the derivation above gates param_shubha behind a benefic Sanjna as
-// well. Both cite MP-§C1, and for seven nakshatras they disagree:
+// well. Both cite MP-§C1, and for eight nakshatras they disagree:
 //
 //   Bharani (Ugra)          शान्तिनाथ (16)
 //   Magha (Ugra)            सुमतिनाथ (5)
-//   Purva Ashadha (Ugra)    शीतलनाथ (10), मल्लिनाथ (19)
+//   Purva Ashadha (Ugra)    शीतलनाथ (10)
 //   Purva Bhadrapada (Ugra) विमलनाथ (13)
 //   Mula (Tikshna)          सुविधिनाथ (9)
+//   Jyeshtha (Tikshna)      सम्भवनाथ (3)        — added 2026-12-13, see below
 //   Krittika (Mishra)       कुन्थुनाथ (17)
-//   Vishakha (Mishra)       सुपार्श्वनाथ (7), पार्श्वनाथ (23)
+//   Vishakha (Mishra)       सुपार्श्वनाथ (7), वासुपूज्य (12), पार्श्वनाथ (23)
 //
 // They disagree because they are not the same claim. Hosting a Tirthankara
 // birth is a fact about sacred history; Sanjna is a muhurta grade describing
@@ -36,6 +37,17 @@ export type KarmaType = 'Gyanavaraniya' | 'Darshanavaraniya' | 'Vedaniya' | 'Moh
 // sanctity and still be Ugra for the purpose of beginning work. Collapsing the
 // two into one enum forces a false choice and silently loses whichever fact
 // loses the argument.
+//
+// ─── Host corrections from Tiloyapannatti (2026-12-13) ────────────────────────
+// Four birth nakshatras were re-based on Tiloyapannatti 4/526-549 (see
+// references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md). Because
+// `nature` is DERIVED from host-ship, two natures moved with them — not by
+// reclassification, but because the rule's inputs changed:
+//   Mrigashira  param_shubha -> shubha   (सम्भवनाथ moved to Jyeshtha)
+//   Shatabhisha param_shubha -> shubha   (वासुपूज्य moved to Vishakha)
+// And Jyeshtha, now hosting सम्भवनाथ under a Tikshna Sanjna, joins the divergent
+// list above. Check-doctrine D11e caught both natures the moment the hosts
+// moved, which is the guard working as intended.
 //
 // So `nature` keeps its Sanjna-derived meaning above and NOTHING is
 // reclassified, while `isTirthankaraHost()` / `getBirthSanctity()` expose the
@@ -93,7 +105,7 @@ export const NAKSHATRAS: Nakshatra[] = [
     index: 0, name: "Ashvini", hindi_name: "अश्विनी",
     start_deg: 0, end_deg: 13.333,
     nature: "param_shubha", karma_type: "Gyanavaraniya",
-    tirthankaras_born: ["नमिनाथ (21)"],
+    tirthankaras_born: ["नमिनाथ (21)", "मल्लिनाथ (19)"],  // Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
     ruling_jyotishi_dev: "अश्विनी ज्योतिषी देव",
     spiritual_traits: "गति, आरोग्य, नई शुरुआत, चिकित्सा ज्ञान",
     karma_manifestation: "ज्ञानावरणीय कर्म: नई बातें सीखने में बाधा, उचित निर्णय लेने में विलंब",
@@ -126,7 +138,7 @@ export const NAKSHATRAS: Nakshatra[] = [
     index: 3, name: "Rohini", hindi_name: "रोहिणी",
     start_deg: 40, end_deg: 53.333,
     nature: "param_shubha", karma_type: "Gyanavaraniya",
-    tirthankaras_born: ["अजितनाथ (2)"],
+    tirthankaras_born: ["अजितनाथ (2)", "अरनाथ (18)"],  // Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
     ruling_jyotishi_dev: "रोहिणी ज्योतिषी देव",
     spiritual_traits: "उर्वरता, समृद्धि, स्थिरता, सौंदर्य, प्रेम",
     karma_manifestation: "ज्ञानावरणीय कर्म का विशेष क्षय: ज्ञान की प्राप्ति में सहायता मिलती है",
@@ -136,8 +148,8 @@ export const NAKSHATRAS: Nakshatra[] = [
   {
     index: 4, name: "Mrigashirsha", hindi_name: "मृगशिरा",
     start_deg: 53.333, end_deg: 66.667,
-    nature: "param_shubha", karma_type: "Mohaniya",
-    tirthankaras_born: ["सम्भवनाथ (3)"],
+    nature: "shubha", karma_type: "Mohaniya",
+    tirthankaras_born: [],  // सम्भवनाथ moved to Jyeshtha: Mrigashira is Mahapurana's variant. Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
     ruling_jyotishi_dev: "मृगशिरा ज्योतिषी देव",
     spiritual_traits: "खोज, यात्रा, जिज्ञासा, संवेदनशीलता",
     karma_manifestation: "मोहनीय कर्म: नई वस्तुओं और संबंधों की लालसा, मन की चंचलता",
@@ -258,7 +270,7 @@ export const NAKSHATRAS: Nakshatra[] = [
     index: 15, name: "Vishakha", hindi_name: "विशाखा",
     start_deg: 200, end_deg: 213.333,
     nature: "mishra", karma_type: "Charitra Mohaniya",
-    tirthankaras_born: ["सुपार्श्वनाथ (7)", "पार्श्वनाथ (23)"],
+    tirthankaras_born: ["सुपार्श्वनाथ (7)", "वासुपूज्य (12)", "पार्श्वनाथ (23)"],  // Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
     ruling_jyotishi_dev: "विशाखा ज्योतिषी देव",
     spiritual_traits: "लक्ष्य-प्राप्ति, दृढ़ता, दोहरी प्रकृति, परिवर्तन",
     karma_manifestation: "चारित्र मोहनीय कर्म: सही आचरण जानते हुए भी न करना, संकल्प टूटना",
@@ -280,7 +292,7 @@ export const NAKSHATRAS: Nakshatra[] = [
     index: 17, name: "Jyeshtha", hindi_name: "ज्येष्ठा",
     start_deg: 226.667, end_deg: 240,
     nature: "ashubha", karma_type: "Antaraya",
-    tirthankaras_born: [],
+    tirthankaras_born: ["सम्भवनाथ (3)"],  // Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
     ruling_jyotishi_dev: "ज्येष्ठा ज्योतिषी देव",
     spiritual_traits: "वरिष्ठता, सुरक्षा, गोपनीयता, संघर्ष",
     karma_manifestation: "अंतराय कर्म: दान में बाधा, उचित लाभ से वंचित होना, प्रयास व्यर्थ जाना",
@@ -302,7 +314,7 @@ export const NAKSHATRAS: Nakshatra[] = [
     index: 19, name: "Purva Ashadha", hindi_name: "पूर्वाषाढ़ा",
     start_deg: 253.333, end_deg: 266.667,
     nature: "ashubha", karma_type: "Gotra",
-    tirthankaras_born: ["शीतलनाथ (10)", "मल्लिनाथ (19)"],  // Mallinatha added 2026-09-14: #19 resolved to Purva Ashadha — both repo authoring files agree, and the lone dissenting web source was a Malli/Nami confusion. Source: NAKSHATRA-3WAY finding 2.
+    tirthankaras_born: ["शीतलनाथ (10)"],  // Mallinatha REMOVED 2026-12-13. The 2026-09-14 entry here followed the repo's authoring files, and that was wrong: all four Digambar texts give Ashvini. Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
     ruling_jyotishi_dev: "पूर्वाषाढ़ा ज्योतिषी देव",
     spiritual_traits: "अजेय शक्ति, जल-तत्व, शुद्धि, विजय की ओर",
     karma_manifestation: "गोत्र कर्म: कुल-परंपरा से संघर्ष, सामाजिक प्रतिष्ठा की चिंता",
@@ -345,8 +357,8 @@ export const NAKSHATRAS: Nakshatra[] = [
   {
     index: 23, name: "Shatabhisha", hindi_name: "शतभिषा",
     start_deg: 306.667, end_deg: 320,
-    nature: "param_shubha", karma_type: "Vedaniya",
-    tirthankaras_born: ["वासुपूज्य (12)"],
+    nature: "shubha", karma_type: "Vedaniya",
+    tirthankaras_born: [],  // वासुपूज्य moved to Vishakha: Shatabhisha is the Padma/Harivamsha variant. Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
     ruling_jyotishi_dev: "शतभिषा ज्योतिषी देव",
     spiritual_traits: "चिकित्सा, एकांत, रहस्य, अनुसंधान",
     karma_manifestation: "वेदनीय कर्म: छिपे हुए दुःख, लंबी बीमारी, एकाकीपन",
@@ -379,7 +391,7 @@ export const NAKSHATRAS: Nakshatra[] = [
     index: 26, name: "Revati", hindi_name: "रेवती",
     start_deg: 346.667, end_deg: 360,
     nature: "param_shubha", karma_type: "Mohaniya",
-    tirthankaras_born: ["अनन्तनाथ (14)", "अरनाथ (18)"],
+    tirthankaras_born: ["अनन्तनाथ (14)"],  // अरनाथ moved to Rohini: Revati is his diksha/kevala nakshatra, not his birth. Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
     ruling_jyotishi_dev: "रेवती ज्योतिषी देव",
     spiritual_traits: "यात्रा की समाप्ति, पोषण, करुणा, आध्यात्मिक पूर्णता",
     karma_manifestation: "मोहनीय कर्म: संसार-यात्रा का बोध, परंतु जाने का भय",
