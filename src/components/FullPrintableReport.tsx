@@ -47,7 +47,7 @@ const ReportPage = ({ children, pageNumber, totalPages }: { children: ReactNode,
 
       {/* Footer */}
       {pageNumber && (
-        <div className="absolute bottom-2 left-0 w-full flex justify-between px-8 text-amber-700/60 font-semibold text-sm">
+        <div className="mt-auto pt-6 -mb-4 w-full flex justify-between text-amber-900 font-semibold text-sm">
           <span>दिगम्बर जैन कुण्डली रिपोर्ट</span>
           <span>पृष्ठ {pageNumber} {totalPages && `/ ${totalPages}`}</span>
         </div>

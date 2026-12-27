@@ -148,7 +148,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
                   यह साधना उन श्रावकों के लिए है जो किसी विशेष कर्म की तीव्र निर्जरा चाहते हैं।
                 </p>
                 <div className="bg-white px-3 py-2 rounded border border-rose-100 text-sm font-medium text-rose-800 w-full">
-                  108 का रहस्य: 108 = 1 × 2 × 4 × 27<br/>
+                  108 का रहस्य: 108 = 4 × 27<br/>
                   (चार कर्म-उदय × 27 नक्षत्र)
                 </div>
               </div>
