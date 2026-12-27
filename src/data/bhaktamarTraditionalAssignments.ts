@@ -87,13 +87,13 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
   },
   {
     shlokaNumber: 30,
-    name: 'सर्प-विष निवारण श्लोक',
+    name: 'संकट में धैर्य श्लोक',
     targetKarma: ['Vedaniya', 'Ayushya'],
-    targetAffliction: 'सर्प-दंश, विष-संक्रमण (२१ बार जल पर फुँककर पेय)',
-    riddhiKey: 'ॐ ह्रीं अहं णमो विष-नाशकाय',
+    targetAffliction: 'संकट में भय — भक्ति से धैर्य; विष या सर्प-दंश में तुरन्त अस्पताल जाएँ',
+    riddhiKey: 'ॐ ह्रीं अहं णमो जिणाणं',
     repetitionShloka: 21,
     direction: EAST,
-    timeWindow: 'आवश्यकता-क्षण में + दैनिक रक्षा हेतु प्रातःकाल',
+    timeWindow: 'प्रातःकाल',
     sanskritVersePending: false
   },
   {
@@ -108,10 +108,10 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
   },
   {
     shlokaNumber: 32,
-    name: 'सर्व-रोग निवारण श्लोक',
+    name: 'रोग में समता श्लोक',
     targetKarma: ['Vedaniya', 'Naam'],
-    targetAffliction: 'चिकित्सा-अपेक्षित सर्व-रोग, असाता वेदनीय का शारीरिक उदय',
-    riddhiKey: 'ॐ ह्रीं अहं णमो रोग-नाशकाय',
+    targetAffliction: 'रोग के समय समता — चिकित्सा डॉक्टर से ही लें',
+    riddhiKey: 'ॐ ह्रीं अहं णमो जिणाणं',
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: 'प्रातःकाल (सूर्योदय के साथ)',
@@ -341,14 +341,14 @@ export const BHAKTAMAR_SADHANA_CATALOG: BhaktamarSadhana[] = [
     shlokaNumber: 2,
     shlokaFirstLine: getBhaktamarFirstLine(2),
     planetaryTarget: 'Mercury',
-    remedyTarget: 'नेत्र-रोग शमन, बुद्धि-स्पष्टता',
+    remedyTarget: 'बुद्धि-स्पष्टता की भावना',
     jaapCount: 108
   },
   {
     shlokaNumber: 7,
     shlokaFirstLine: getBhaktamarFirstLine(7),
     planetaryTarget: 'Sun',
-    remedyTarget: 'विष-मुक्ति, तेजोमय आभा',
+    remedyTarget: 'संकट में धैर्य',
     jaapCount: 108
   },
   {
@@ -376,7 +376,7 @@ export const BHAKTAMAR_SADHANA_CATALOG: BhaktamarSadhana[] = [
     shlokaNumber: 44,
     shlokaFirstLine: getBhaktamarFirstLine(44),
     planetaryTarget: 'All',
-    remedyTarget: 'सर्व-रोग-निवारण (गंभीर शारीरिक विकार)',
+    remedyTarget: 'रोग में समता',
     jaapCount: 1008
   },
   {
@@ -404,7 +404,7 @@ export const BHAKTAMAR_SADHANA_CATALOG_EXTENDED: BhaktamarSadhana[] = [
   { shlokaNumber: 31, shlokaFirstLine: getBhaktamarFirstLine(31), planetaryTarget: 'Sun', remedyTarget: 'ज्योति-प्रकाश — यश एवं सौर-तेज', jaapCount: 108 },
   { shlokaNumber: 33, shlokaFirstLine: getBhaktamarFirstLine(33), planetaryTarget: 'Moon', remedyTarget: 'चन्द्र अरिष्ट शमन, भावनात्मक स्थैर्य', jaapCount: 108 },
   { shlokaNumber: 35, shlokaFirstLine: getBhaktamarFirstLine(35), planetaryTarget: 'Venus', remedyTarget: 'समृद्धि एवं लौकिक शांति', jaapCount: 108 },
-  { shlokaNumber: 40, shlokaFirstLine: getBhaktamarFirstLine(40), planetaryTarget: 'Ketu', remedyTarget: 'केतु अरिष्ट, त्वचा-रोग, अग्नि-रक्षा', jaapCount: 108 },
+  { shlokaNumber: 40, shlokaFirstLine: getBhaktamarFirstLine(40), planetaryTarget: 'Ketu', remedyTarget: 'भय में धैर्य', jaapCount: 108 },
   { shlokaNumber: 41, shlokaFirstLine: getBhaktamarFirstLine(41), planetaryTarget: 'Mars', remedyTarget: 'भौम अरिष्ट (क्रोध, हिंसा, शल्य-कवच)', jaapCount: 108 }
 ];
 

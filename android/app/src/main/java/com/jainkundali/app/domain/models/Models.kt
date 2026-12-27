@@ -196,7 +196,6 @@ data class PratyantardashInfo(
 data class DashaInfo(
     val lord: String,
     val lordHindi: String,
-    // Fractional after PARITY-REPORT-2026 Layer 2/3 duration modifiers.
     val yearsTotal: Double,
     val startDate: String,
     val endDate: String,
@@ -212,7 +211,9 @@ data class KarmaState(
     val karmaEn: String,
     val karmaHindi: String,
     val intensity: Int,
-    val state: String,
+    // One of the karmas this reading asks the person to attend to. All eight are in udaya.
+    val inFocus: Boolean,
+    val emphasisHindi: String,
     val manifestation: String,
     val nirjaraPractice: String
 )

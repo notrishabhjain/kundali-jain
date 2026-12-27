@@ -227,7 +227,6 @@ export const InvalidEphemerisEpochError = InvalidEphemerisEpochException;
 
 export function generateUserProfile(data: BirthFormData): UserProfile {
   let siderealDeg: number;
-  let birthMoonElongation = -1;
 
   try {
     const jde = toJulianDay(data.dob, data.time || '12:00');
@@ -235,9 +234,6 @@ export function generateUserProfile(data: BirthFormData): UserProfile {
     if (!Number.isFinite(siderealDeg)) {
       throw new Error('non-finite longitude');
     }
-    // Birth Moon-Sun elongation feeds the LAYER 2 Tithi Pravāh phase coefficient.
-    // Source: PARITY-REPORT-2026 computeDynamicDashas(moonElongation).
-    birthMoonElongation = normDeg(getMoonTropicalLongitude(jde) - getSunLongitude(jde));
   } catch {
     // Source: PARITY-REPORT-2026 — no fabricated chart on parse failure.
     throw new InvalidEphemerisEpochError(
@@ -248,7 +244,7 @@ export function generateUserProfile(data: BirthFormData): UserProfile {
   const nakshatra = getNakshatraByDegree(siderealDeg);
   const pada = getNakshatraPada(siderealDeg);
   const rashi = getRashi(siderealDeg);
-  const dasha = calculateDasha(siderealDeg, data.dob, birthMoonElongation);
+  const dasha = calculateDasha(siderealDeg, data.dob);
   const tirthankar = getTirthankarAffinity(nakshatra);
   // A chart alone lands only on stages 2 and 3 — both transient downfall
   // states — so the estimate withholds a displayable stage unless the person

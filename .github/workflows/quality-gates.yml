@@ -87,6 +87,9 @@ jobs:
       - name: Doctrinal constraint guard
         run: npm run check:doctrine
 
+      - name: Android doctrine tables match the web source
+        run: npm run check:android-doctrine
+
       - name: Production build
         run: npm run build
 

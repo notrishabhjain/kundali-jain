@@ -106,7 +106,17 @@ src/
    enum forces a false choice and loses whichever fact loses the argument; it once
    made the app tell a Bharani birth it had "अशुभ आध्यात्मिक क्षमता" despite the star
    hosting शान्तिनाथ. Enforced by `check-doctrine` D11.
-5. **Dasha** — Use Vimshottari (placeholder) in Phase 1; replace with Jain 3-layer dasha in Phase 3
+5. **Dasha** — Eight-karma cycle of 120 years. Period lengths follow greatest sthiti
+   (GKK §127) at half a year per koḍākoḍī sāgara; āyu takes the remaining 5, the
+   smallest share (GKK §192); 120 is the greatest lifespan as the fifth ara opens
+   (TLP-1 ch. 4). Dividing a life this way and starting from the birth nakshatra are
+   this app's own arrangement and must be labelled so on screen. No 1.4× factor and
+   no tithi coefficient. `src/data/karmaUdaya.ts` is the one table; Android's
+   `SourcedDoctrine.kt` is generated from it by `scripts/gen-android-doctrine.ts`.
+   **Abhisheka** — prasuk water only (Terapanth, owner's decision 2026-12-27). No
+   panchamrit, not even as an option. Enforced by D17.
+   **Navagraha vidhan** — included (same decision), as worship of the 24 Jinas with
+   the graha as nimitta. No gemstones, no assured result. Source: NGV. Enforced by D18.
 6. **Language** — All UI text in Hindi (Devanagari). Address user as 'आप', never 'तुम'
 
 ## What this engine may NOT assert (external audit, 15 Sep 2026)
@@ -122,7 +132,9 @@ interpretive outputs did not. These are now permanent constraints:
    widths derive from the band, not the key. Enforced by D13.
 2. **Udaya, sattā and nirjarā are not bands of one quantity.** Sattā is the
    condition of being bound — true of all eight, always. Udaya is present
-   fruition. Nirjarā is shedding, and is **never** derived from a chart: it is
+   fruition, and all eight mool prakritis are in it together too (GKK). The dasha
+   and nakshatra only choose which karma to attend to (`inFocus`); never write that
+   one karma "is in udaya" and the others are not. Nirjarā is shedding, and is **never** derived from a chart: it is
    what sādhana produces. Enforced by D14.
 3. **No gunasthāna from a chart.** Chart-only inference reached nothing but
    stages 2 and 3 — sāsādana and miśra, both transient downfalls from right
@@ -134,6 +146,12 @@ interpretive outputs did not. These are now permanent constraints:
    that moment, and no calculation reaches it. The same applies to health,
    wealth, career and family: conditional framing only, never the future tense.
    Enforced by D16.
+
+5. **Devotion is not medicine.** No remedy may treat a disease, poison or injury,
+   and no mantra may ask a Jina for sons, land or influence. Every fast carries
+   "शक्ति अनुसार" and the advice to ask a doctor. Enforced by D19, web and Android.
+6. **No afterlife, faith or vow verdict on a person.** When the stage is unknown the
+   predictions use stage-neutral text.
 
 Every constructed layer carries its label: the 8-karma dasha is `sankalita` with
 boundary dates marked approximate, and graha/Tirthankara correspondences are

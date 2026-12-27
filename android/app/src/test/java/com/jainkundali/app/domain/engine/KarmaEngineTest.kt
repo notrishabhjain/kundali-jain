@@ -14,10 +14,11 @@ class KarmaEngineTest {
     }
 
     @Test
-    fun dominantKarmaIsInUdaya() {
+    fun dominantKarmaIsInFocus() {
         val list = KarmaEngine.calculateKarmaProfile("Mohaniya", "Naam", 1)
         val mohaniya = list.first { it.karmaEn == "Mohaniya" }
-        assertEquals("Udaya", mohaniya.state)
+        assertTrue(mohaniya.inFocus)
+        assertEquals(2, list.count { it.inFocus })
     }
 
     @Test

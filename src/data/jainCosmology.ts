@@ -28,7 +28,7 @@ export const PANCH_SAMVAY: PanchSamvayVector[] = [
     name: 'Kaal',
     hindiName: 'काल',
     description: 'The chronological dimension and temporal coordinates of the cosmos — the current Ara (Pancham Kaal), tithi, nakshatra, and dasha period.',
-    engineRole: 'Fixed input: birth time, Pancham Kaal factor (1.4×), current panchang state.'
+    engineRole: 'Fixed input: birth time, the fifth ara, current panchang state.'
   },
   {
     name: 'Swabhav',

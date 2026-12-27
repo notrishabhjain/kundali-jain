@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import KarmaUdayaPrinciples from './KarmaUdayaPrinciples';
+import React, { useEffect, useMemo, useState } from 'react';
 import { AnalysisSynthesizer, UserProfile, getTodayContext } from '../lib/engineFacade';
 import { KarmaAshtadal, KarmaPetalData } from './KarmaAshtadal';
 import { KARMA_SADHANA } from '../data/sadhana';
@@ -55,13 +56,15 @@ const PRIORITY_UI: Record<IntelligenceDecision['priority'], { label: string; bad
 };
 interface VartamanTabProps {
   profile: UserProfile;
-  part?: 1 | 2;
+  part?: 1 | 2 | 3;
   forExport?: boolean;
 }
 
 export default function VartamanTab({ profile, part, forExport }: VartamanTabProps) {
-  const today = getTodayContext();
-  const todaysMessage = AnalysisSynthesizer.generateTodaysMessage(profile, today);
+  // Held steady between renders: the effect below depends on both, and a fresh
+  // object each time re-ran it forever and locked up the page.
+  const today = useMemo(() => getTodayContext(), []);
+  const todaysMessage = useMemo(() => AnalysisSynthesizer.generateTodaysMessage(profile, today), [profile, today]);
   const dashaLord = profile.currentDasha?.lord_hindi || profile.currentDashaLegacy || 'अज्ञात';
   const nakshatraHindi = profile.birthNakshatraHindi || profile.birthNakshatra;
 
@@ -76,7 +79,7 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
     // KarmaPetalData in KarmaAshtadal.tsx for why.
     fillPercent: k.emphasis === 'primary' ? 100 : k.emphasis === 'secondary' ? 62 : 28,
     emphasisHindi: k.emphasisHindi,
-    inUdaya: k.inUdaya,
+    inFocus: k.inFocus,
     manifestation: k.manifestation,
     nirjaraPractice: k.nirjaraPractice
   }));
@@ -159,17 +162,13 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
               </div>
             )}
 
-            {/* The audit's point about dasha dates: the sequence is reproducible
-                but its year-allotments are this engine's own construction, so the
-                boundary dates carry a precision the underlying model does not.
-                Stated here rather than implied by three tidy date ranges. */}
+            {/* Stated beside the dates, not in a footnote: the proportions are
+                textual, the calendar built from them is not. */}
             {dasha && (
-              <p className="text-[11px] text-amber-800 bg-amber-50/70 border border-amber-200 rounded-lg px-3 py-2 -mt-3 mb-6 leading-relaxed">
-                <strong>दशा-तिथियाँ अनुमानित हैं।</strong> यह अष्ट-कर्म दशा-क्रम इस संगणक का
-                <strong> संकलित</strong> प्रतिमान है — प्रति-कर्म वर्ष-विभाजन किसी दिगम्बर आगम-ग्रंथ से
-                शब्दशः प्राप्त नहीं है। क्रम एवं गणना पुनरुत्पाद्य हैं, किन्तु आरम्भ-अन्त की तिथियाँ
-                उसी प्रतिमान पर निर्भर हैं। इन्हें कर्म-उदय की दिशा समझने का साधन मानें, घटनाओं का
-                कैलेंडर नहीं।
+              <p className="text-sm text-amber-900 bg-amber-50/70 border border-amber-200 rounded-lg px-3 py-2 -mt-3 mb-6 leading-relaxed">
+                <strong>दशा-तिथियाँ अनुमानित हैं।</strong> कर्मों का अनुपात उनकी उत्कृष्ट स्थिति से लिया है, किन्तु उसे
+                १२० वर्षों में बाँटना और जन्म-नक्षत्र से आरम्भ करना इस ऐप की <strong>संकलित</strong> रचना है। इन्हें
+                चिन्तन का क्रम मानें, घटनाओं का कैलेंडर नहीं।
               </p>
             )}
 
@@ -177,13 +176,14 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
               <p>
                 आप इस समय <strong>{dashaLord} महादशा</strong> में <strong>{dasha?.antardashaInfo.lord_hindi} अंतर्दशा</strong> से गुजर रहे हैं
                 {dasha?.pratyantardasha.lord_hindi && ` (${dasha.pratyantardasha.lord_hindi} प्रत्यंतर्दशा)`}।
-                जैन ज्योतिष में, यह तीन स्तरीय दशा-काल आपके संचित कर्मों के पकने (उदय होने) का एक विशेष कालखंड है।
+                आठों कर्म आपके साथ-साथ उदय में हैं; दशा केवल यह बताती है कि इस काल में आप किस कर्म पर विशेष ध्यान दें।
               </p>
               <p>
-                <strong>{nakshatraHindi}</strong> नक्षत्र में आपका जन्म आपको विशेष स्वभाव की ओर खींचता है, किंतु <strong>{dashaLord}</strong> की वर्तमान दशा आपके भीतर <strong>{profile.dominantKarma}</strong> कर्म को बल दे रही है।
+                <strong>{nakshatraHindi}</strong> नक्षत्र में आपके जन्म से यह क्रम आरम्भ होता है। नक्षत्र और दशा निमित्त हैं;
+                कर्म का बन्ध और उसकी निर्जरा आपके अपने भावों से है।
               </p>
               <p>
-                इस कालखंड में आपको कोई भी बड़ा निर्णय जल्दबाज़ी में नहीं लेना चाहिए। यह समय बाह्य विस्तार का नहीं, बल्कि आतंरिक गहराई में जाने का है। <strong>{dashaLord}</strong> की इस ऊर्जा को शांत करने के लिए, अपना ध्यान एक लक्ष्य पर केंद्रित करें।
+                तप, स्वाध्याय और संयम से कर्म समय से पहले भी झड़ते हैं, इसलिए आपका पुरुषार्थ हर दशा में खुला है।
               </p>
             </div>
           </section>
@@ -196,7 +196,7 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
           <section className="bg-white p-6 rounded-xl border border-amber-100 shadow-sm">
             <h2 className="text-2xl font-bold text-amber-900 mb-6 text-center flex items-center justify-center gap-2">अष्ट-कर्म मंडल <FieldInfo field="karmaIntensity" forExport={forExport} /></h2>
             <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
-              यह अष्टदल आठों कर्मों की वर्तमान स्थिति दर्शाता है — सभी सत्ता में हैं, और जो इस समय फल दे रहे हैं वे उदय में भी। प्रत्येक पंखुड़ी पर क्लिक करके जानें कि वह कर्म आज आपके जीवन में किस रूप में प्रकट हो रहा है और उसकी निर्जरा का सटीक मार्ग क्या है।
+              यह अष्टदल आठों कर्मों की वर्तमान स्थिति दर्शाता है — सभी सत्ता और उदय में हैं, और जिन पर इस काल में ध्यान देना है वे अलग दिखाए गए हैं। प्रत्येक पंखुड़ी पर क्लिक करके जानें कि वह कर्म आज आपके जीवन में किस रूप में प्रकट हो रहा है और उसकी निर्जरा का सटीक मार्ग क्या है।
             </p>
             <KarmaAshtadal karmas={dynamicKarmas} gunasthana={profile.gunasthana || 1} gunasthanaDeterminable={profile.gunasthanaDeterminable} forExport={forExport} />
           </section>
@@ -264,6 +264,7 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
           </section>
         </>
       )}
+      {(!part || part === 3) && <KarmaUdayaPrinciples lord={dasha?.lord} />}
     </div>
   );
 }

@@ -2,6 +2,12 @@
 
 **Date:** 26 December 2026 · **Code audited:** branch `claude/fix-kundali-pdf-export-r3Zxy` at `caf6c38`, web and Android · **No app code was changed.**
 
+> **Update, 27 December 2026.** The three decisions are made and built, on web and Android.
+> **A.** Karma dasha stays. Its lengths now come from Gommatasara Karmakanda; the parts with no text are labelled on screen.
+> **B.** Abhisheka is plain water only. **C.** The Navagraha vidhan is in.
+> Also fixed from §12: disease and poison remedies, attraction and gift-seeking mantras, afterlife and vow verdicts, Android karma percentages, gunasthana and Bhaktamar verse text.
+> **Still open:** festival months and dates, verse benefits, Svetambara terms, karma → Tirthankara / yantra / tirth pairings, nakshatra lords, Android calendar errors, fasting order. The tables below describe the app as it was on 26 December.
+
 "Convergence" in the request was read as "Digambar" (dictation).
 
 ---

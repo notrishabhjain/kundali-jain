@@ -80,6 +80,9 @@ export function generatePredictions(profile: UserProfile): LifeDomainPrediction[
   const antarLord     = profile.currentDasha.antardashaInfo?.lord || '';
   const dominantKarma = profile.dominantKarmaEn;
   const gunasthana    = profile.gunasthana || 1;
+  // A birth time does not reveal the stage. When it is unknown, `gunasthana` is
+  // only an arithmetic floor, and nothing below may speak as if it were known.
+  const stageKnown    = profile.gunasthanaDeterminable === true;
   const nakshatraHi   = profile.birthNakshatraHindi || profile.birthNakshatra;
   const dasha_hi      = profile.currentDasha.lord_hindi;
   const antar_hi      = profile.currentDasha.antardashaInfo?.lord_hindi || '';
@@ -88,7 +91,7 @@ export function generatePredictions(profile: UserProfile): LifeDomainPrediction[
 
   const activeGhatiya = countActiveGhatiya(dominantKarma, dashaLord, antarLord);
   const compoundWarning = activeGhatiya >= 2
-    ? ' दो से अधिक घातिया कर्मों का एक साथ उदय — यह अत्यंत सावधानी का काल है।'
+    ? ' इस काल के चिन्तन-विषयों में एक से अधिक घातिया कर्म हैं — प्रतिदिन प्रतिक्रमण का नियम रखें।'
     : '';
 
   const kashaya = getDominantKashaya(dominantKarma, dashaLord, gunasthana);
@@ -112,7 +115,9 @@ export function generatePredictions(profile: UserProfile): LifeDomainPrediction[
 
   let spirPred: string;
 
-  if (gunasthana >= 4) {
+  if (!stageKnown) {
+    spirPred = `${dasha_hi} दशा में रत्नत्रय का क्रम ध्यान में रखें: पहले देव-शास्त्र-गुरु में श्रद्धा, फिर स्वाध्याय, फिर यथाशक्ति व्रत। आपकी श्रद्धा या गुणस्थान कुण्डली से नहीं जाना जा सकता; उसे आप स्वयं अपने भावों से परखें। प्रतिदिन २७ बार णमोकार और १० मिनट स्वाध्याय करें।`;
+  } else if (gunasthana >= 4) {
     // Ratnatraya frame: Samyag Darshan already present, push for Samyag Charitra
     spirPred = `${nakshatraHi} नक्षत्र और ${dasha_hi} दशा में आपको सम्यग्दर्शन की प्राप्ति का लाभ है। रत्नत्रय में आगे बढ़ने के लिए — सम्यग्दर्शन ✓, सम्यग्ज्ञान को शास्त्र-स्वाध्याय से दृढ़ करें, और सम्यग्चारित्र के लिए 12 व्रतों का संकल्प लें। ${antar_hi} अंतर्दशा में धर्म-ध्यान (नव-तत्त्व चिंतन) का अभ्यास करें — आर्त-ध्यान (शोक-चिंतन) और रौद्र-ध्यान (द्वेष-विचार) से बचें।`
       + (activeGhatiya >= 2 ? compoundWarning : '');
@@ -135,7 +140,7 @@ export function generatePredictions(profile: UserProfile): LifeDomainPrediction[
     domain: 'Spiritual',
     hindiDomain: 'आध्यात्मिक यात्रा',
     prediction: spirPred,
-    isFavorable: gunasthana >= 3 && !darshanaBlocked && !gyanBlocked,
+    isFavorable: !stageKnown || gunasthana >= 3 && !darshanaBlocked && !gyanBlocked,
   });
 
   // ── 2. Health — Vedaniya sub-analysis + 6 bāhya tapasya ─────────────────────
@@ -205,7 +210,7 @@ export function generatePredictions(profile: UserProfile): LifeDomainPrediction[
       + compoundWarning;
   } else if (antarayaActive) {
     wealthPred = `${dasha_hi} दशा में ${antarayaSubType || 'अंतराय'} कर्म का उदय — प्रयासों का पूरा फल मिलने में देरी या रुकावट का अनुभव हो सकता है। लाभ के बजाय कर्तव्य पर ध्यान दें। दान-क्रिया (विशेषतः ${antar_hi || 'इस'} अंतर्दशा में प्रतिदिन कुछ न कुछ दान) से अंतराय की परत कमज़ोर होती है।`;
-  } else if (dominantKarma === 'Gotra' && gunasthana <= 2) {
+  } else if (stageKnown && dominantKarma === 'Gotra' && gunasthana <= 2) {
     wealthPred = `अशुभ गोत्र कर्म के कारण समाज में प्रतिष्ठा पर दबाव रह सकता है, जो अप्रत्यक्ष रूप से आजीविका को प्रभावित करता है। ऐसी स्थिति में सतत परिश्रम और सम्यक् आजीविका ही विहित मार्ग कहे गए हैं।`;
   } else {
     wealthPred = `${dasha_hi} दशा और ${nakshatraHi} नक्षत्र में अंतराय कर्म का क्षयोपशम है — यह परिश्रम हेतु अनुकूल काल कहा गया है — फल पुरुषार्थ के अधीन है, किसी ग्रह-स्थिति के नहीं। धन-लाभ होने पर दान का संकल्प अवश्य लें, ताकि भविष्य के लाभ-अंतराय और दान-अंतराय का बंध न हो।`;
@@ -308,7 +313,7 @@ export function generatePredictions(profile: UserProfile): LifeDomainPrediction[
     kashayaPractice  = 'एकमात्र उपाय: मिथ्यात्व को पहचानना और जिन-वचन में श्रद्धा जगाना — नमोकार मंत्र का प्रतिदिन 108 बार जाप और जिनालय में नित्य दर्शन।';
   } else if (gunasthana <= 3) {
     kashayaIntensity = 'अप्रत्याख्यान कषाय — यह कषाय श्रावक-व्रत ग्रहण को रोकती है; आप सच्चाई जानते हैं किंतु व्रत में टिकना कठिन लगता है।';
-    kashayaPractice  = 'सामायिक (28 मिनट की ध्यान-साधना) प्रतिदिन करें — यह अप्रत्याख्यान से प्रत्याख्यान स्तर की ओर ले जाती है। क्षमापना रात्रि को नित्य करें।';
+    kashayaPractice  = 'सामायिक (48 मिनट की ध्यान-साधना) प्रतिदिन करें — यह अप्रत्याख्यान से प्रत्याख्यान स्तर की ओर ले जाती है। क्षमापना रात्रि को नित्य करें।';
   } else if (gunasthana <= 5) {
     kashayaIntensity = 'प्रत्याख्यान कषाय — आप अणुव्रत ले सकते हैं, किंतु महाव्रत अभी संभव नहीं। इस कषाय में व्रत-पालन कभी-कभी टूटता है।';
     kashayaPractice  = '12 व्रतों में से प्राथमिक 5 अणुव्रत (अहिंसा, सत्य, अस्तेय, ब्रह्मचर्य, अपरिग्रह) का संकल्प लें। नित्य प्रतिक्रमण से टूटे व्रत की शुद्धि करें।';
@@ -320,7 +325,9 @@ export function generatePredictions(profile: UserProfile): LifeDomainPrediction[
   const charBlocked = dominantKarma === 'Mohaniya' || dashaLord === 'Mohaniya';
   let charPred: string;
 
-  if (dominantKarma === 'Mohaniya' && dashaLord === 'Mohaniya') {
+  if (!stageKnown) {
+    charPred = `कुण्डली यह नहीं बता सकती कि आप में कौन-सा कषाय किस स्तर का है या आप व्रत ले सकते हैं या नहीं। ${dasha_hi} दशा में एक अभ्यास रखें: रात्रि में दिन भर के क्रोध, मान, माया और लोभ को याद कर प्रतिक्रमण करें, फिर ९ बार णमोकार। अणुव्रत का निर्णय अपनी शक्ति देखकर गुरु के सान्निध्य में लें।`;
+  } else if (dominantKarma === 'Mohaniya' && dashaLord === 'Mohaniya') {
     charPred = `मोहनीय कर्म का सर्वाधिक तीव्र काल। ${kashayaIntensity} ${kashayaPractice} प्रतिदिन ${sadhana.primaryMantra.count} बार ${sadhana.primaryMantra.text} का जाप ${sadhana.primaryMantra.timing} करें।`
       + compoundWarning;
   } else if (charBlocked) {
@@ -356,7 +363,10 @@ export function generatePredictions(profile: UserProfile): LifeDomainPrediction[
 
   let afterPred: string;
 
-  if (tiryanchRisk) {
+  if (!stageKnown) {
+    // Source: GKK §158; TS 8/21 — ayu binds from the bhavas of that moment.
+    afterPred = 'आपकी अगली गति कोई कुण्डली नहीं बता सकती। आयु कर्म वर्तमान जीवन के एक निश्चित क्षण में, उस क्षण के भावों से बँधता है। सिद्धान्त यह है: पंचम काल में मोक्ष संभव नहीं, पर सम्यग्दर्शन, पुण्य-बन्ध और देव-गति का बन्ध संभव है। इसलिए भाव शुभ रखें: प्रतिदिन प्रातः १०८ बार णमोकार और रात्रि में क्षमापना।';
+  } else if (tiryanchRisk) {
     afterPred = `${dominantHi} कर्म और ${dasha_hi} दशा के संयोग में — गुणस्थान 1 में कषाय और भोग की ओर झुकाव तिर्यंच-गति का बंध बना सकता है। यह पंचम काल की कठोर वास्तविकता है। नित्य संथारा-भावना और नमोकार मंत्र का 108 बार जाप अनिवार्य है। मोक्ष इस काल में संभव नहीं, किंतु तिर्यंच-गति से रक्षा के लिए शुभ-भाव और जिन-भक्ति ही एकमात्र मार्ग है।`
       + compoundWarning;
   } else if (vaimanikPossible) {
@@ -373,7 +383,7 @@ export function generatePredictions(profile: UserProfile): LifeDomainPrediction[
     domain: 'After-death Trajectory',
     hindiDomain: 'आगामी गति (परलोक)',
     prediction: afterPred,
-    isFavorable: !tiryanchRisk && gunasthana >= 2,
+    isFavorable: !stageKnown || (!tiryanchRisk && gunasthana >= 2),
   });
 
   return predictions;

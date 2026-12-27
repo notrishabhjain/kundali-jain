@@ -53,7 +53,7 @@ object RuleScoring {
             IntelligenceSignal(
                 key = "darshanavaraniya_dasha", label = "दर्शनावरणीय दशा", weight = 0.20, polarity = 1,
                 matched = dashaLord == "Darshanavaraniya",
-                detail = "दर्शनावरणीय दशा में श्रद्धा डोलती है — जिन-भक्ति से सम्यक्-दृष्टि स्थिर करें।"
+                detail = "दर्शनावरणीय दशा में आलस्य और निद्रा पर ध्यान दें — प्रातः जागरण और देव-दर्शन का नियम रखें।"
             ),
             IntelligenceSignal(
                 key = "antaraya_dasha", label = "अंतराय दशा", weight = 0.16, polarity = 1,

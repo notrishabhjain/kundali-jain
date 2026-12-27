@@ -348,15 +348,10 @@ private fun calculateCompatibility(profile1: UserProfile, profile2: UserProfile)
     details.add(MilanDetail("नक्षत्र-मेल", "$nakshatraPoints/10 — ${if (sameNakshatra) "समान नक्षत्र (${profile1.birthNakshatraHindi})" else "${profile1.birthNakshatraHindi} ↔ ${profile2.birthNakshatraHindi}"}", nakshatraPoints >= 6))
 
     // ── Dimension 6: Gunasthana proximity (10 pts) ────────────────────────────
-    val gunDiff = kotlin.math.abs(profile1.gunasthana - profile2.gunasthana)
-    val gunPoints = when (gunDiff) {
-        0 -> 10
-        1 -> 7
-        2 -> 4
-        else -> 2
-    }
+    // Neither person's stage can be known from a chart, so every pair gets the same neutral score.
+    val gunPoints = 5
     score += gunPoints
-    details.add(MilanDetail("गुणस्थान-निकटता", "$gunPoints/10 — गुणस्थान ${profile1.gunasthana} ↔ ${profile2.gunasthana}", gunPoints >= 7))
+    details.add(MilanDetail("गुणस्थान", "कुण्डली से ज्ञात नहीं होता, इसलिए तुलना नहीं की गई", false))
 
     // ── Dimension 7: Shared shubha tithi (10 pts) ─────────────────────────────
     val tithiOverlap = if (karma1 != null && karma2 != null)

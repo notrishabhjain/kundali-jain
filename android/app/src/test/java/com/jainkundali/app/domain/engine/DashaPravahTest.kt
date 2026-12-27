@@ -7,7 +7,7 @@ import org.junit.Test
 /**
  * Doctrinal tests for the three-layer Jain dashā engine (MP-§D2):
  *  - Layer 2 (Tithi Pravāh): karma-peak / nirjarā / sāmānya status from today vs birth tithi.
- *  - Layer 3 (Pancham Kāla position modifier): 1.4× karma factor + Gunasthāna 4 ceiling.
+ *  - Period lengths: proportional to sthiti, 120 years in all; Gunasthāna 4 ceiling.
  */
 class DashaPravahTest {
 
@@ -58,31 +58,6 @@ class DashaPravahTest {
     }
 
     @Test
-    fun layer3_panchamKaalConstantsMatchDoctrine() {
-        // Source: MP-§D2 L3 — ~2,550 of 21,000 years of the 5th Ara elapsed; 1.4× karma factor;
-        // gunasthāna ceiling at 4 (Samyak Darshan).
-        assertEquals(21000, DashaEngine.PANCHAM_KAAL_TOTAL_YEARS)
-        assertEquals(2550, DashaEngine.PANCHAM_KAAL_ELAPSED_YEARS)
-        assertEquals(1.4, DashaEngine.PANCHAM_KAAL_KARMA_FACTOR, 0.0001)
-        assertEquals(4, DashaEngine.PANCHAM_KAAL_MAX_GUNASTHANA)
-        val pos = DashaEngine.panchamKaalPosition()
-        assertTrue("position fraction in (0,1)", pos in 0.0..1.0)
-    }
-
-    @Test
-    fun layer3_karmaMultiplierAppliesOnlyToDestructiveKarmasInTransit() {
-        // Source: PARITY-REPORT-2026 Karma Multiplier row — 1.4× applies to Mohaniya /
-        // Antaraya while in dashā transit, NOT blanket to all karmas.
-        val states = KarmaEngine.calculateKarmaProfile("Naam", "Mohaniya", gunasthana = 1)
-        val mohaniya = states.first { it.karmaEn == "Mohaniya" }
-        val vedaniya = states.first { it.karmaEn == "Vedaniya" }
-        // Mohaniya: 65 × 1.4 = 91 (+20 dashā boost, capped at 100) — well above unscaled 85.
-        assertTrue("destructive transit scaled: mohaniya=${mohaniya.intensity}", mohaniya.intensity > 85)
-        // Vedaniya keeps its raw base (50) — no blanket factor.
-        assertEquals("non-transit karma unscaled", 50, vedaniya.intensity)
-    }
-
-    @Test
     fun layer3_gunasthanaCapStillHolds() {
         // Gunasthāna input beyond the Pancham Kāla ceiling (4) must be coerced.
         val capped = KarmaEngine.calculateKarmaProfile("Mohaniya", "Naam", gunasthana = 99)
@@ -93,19 +68,49 @@ class DashaPravahTest {
     }
 
     @Test
-    fun layer2_phaseCoefficientFollowsReportFormula() {
-        // Source: PARITY-REPORT-2026 — Shukla expands up to +15%, Krishna contracts.
-        assertEquals(1.0, DashaEngine.tithiPravahPhaseCoefficient(-1.0), 1e-9)   // unknown
-        assertEquals(1.0, DashaEngine.tithiPravahPhaseCoefficient(0.0), 1e-9)    // new moon
-        assertEquals(1.0 + (90.0 / 360.0) * 0.15, DashaEngine.tithiPravahPhaseCoefficient(90.0), 1e-9)
-        assertEquals(1.0 - (90.0 / 360.0) * 0.15, DashaEngine.tithiPravahPhaseCoefficient(270.0), 1e-9)
+    fun yearsFollowSthitiAndFillOneHundredAndTwenty() {
+        // Source: GKK §127, §192; TLP-1 ch. 4
+        val y = DashaEngine.JAIN_DASHA_YEARS
+        assertEquals(120.0, y.values.sum(), 1e-9)
+        val sthiti = mapOf(
+            "Gyanavaraniya" to 30, "Darshanavaraniya" to 30, "Vedaniya" to 30,
+            "Mohaniya" to 70, "Naam" to 20, "Gotra" to 20, "Antaraya" to 30
+        )
+        sthiti.forEach { (k, v) ->
+            assertEquals(k, v / 20.0, y.getValue(k) / y.getValue("Naam"), 1e-9)
+            assertTrue("ayu is the smallest share", y.getValue("Ayushya") < y.getValue(k))
+        }
     }
 
     @Test
-    fun layer3_destructiveDashaDurationsStretch() {
-        // Source: PARITY-REPORT-2026 — Mohaniya 28 × 1.4 = 39.2, Antaraya 14 × 1.4 = 19.6.
-        assertEquals(39.2, DashaEngine.effectiveDashaYears("Mohaniya", 1.0), 1e-9)
-        assertEquals(19.6, DashaEngine.effectiveDashaYears("Antaraya", 1.0), 1e-9)
-        assertEquals(15.0, DashaEngine.effectiveDashaYears("Gyanavaraniya", 1.0), 1e-9)
+    fun everyLevelContainsTheDayAskedAbout() {
+        var deg = 1.0
+        while (deg < 360.0) {
+            for (year in listOf(1988, 2026, 2107, 2115)) {
+                val day = java.time.LocalDate.of(year, 7, 1)
+                val d = DashaEngine.calculateDasha(deg, "1988-02-29", day)
+                val t = day.toString()
+                assertTrue("maha $deg $year", d.startDate <= t && t <= d.endDate)
+                assertTrue("antar $deg $year", d.antardashaInfo.startDate <= t && t <= d.antardashaInfo.endDate)
+                assertTrue("prat $deg $year", d.pratyantardasha.startDate <= t && t <= d.pratyantardasha.endDate)
+            }
+            deg += 7.3
+        }
+    }
+
+    @Test
+    fun matchesTheWebEngine() {
+        // Printed by src/lib/dashaEngine.ts for the same input.
+        val d = DashaEngine.calculateDasha(123.4, "1988-02-29", java.time.LocalDate.of(2026, 7, 1))
+        assertEquals("Mohaniya 2014-05-03 2049-05-02 Naam 2028-12-01 Antaraya 2026-11-08", listOf(
+            d.lord, d.startDate, d.endDate, d.antardasha, d.antardashaInfo.endDate,
+            d.pratyantardasha.lord, d.pratyantardasha.endDate
+        ).joinToString(" "))
+    }
+
+    @Test
+    fun navagrahaVidhanCoversAllTwentyFourJinasOnce() {
+        val all = com.jainkundali.app.domain.data.NAVAGRAHA_VIDHAN.flatMap { it.jinas }.sorted()
+        assertEquals((1..24).toList(), all)
     }
 }

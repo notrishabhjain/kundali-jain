@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { Calendar, ChevronDown, ChevronUp, Droplets, Flame, Flower2, Sparkles, Wind } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
-import { getKarmaSadhana } from '../data/sadhana';
+import { getDashaSadhana, getKarmaSadhana } from '../data/sadhana';
+import NavagrahaVidhan from './NavagrahaVidhan';
 
 interface Kalyanak {
   id: string;
@@ -14,23 +15,23 @@ interface Kalyanak {
 
 interface ViseshPujasProps {
   profile: UserProfile;
-  part?: 1 | 2;
+  part?: 1 | 2 | 3;
 }
 
 const panchKalyanaks: Kalyanak[] = [
   {
-    id: 'chyavana',
-    name: 'च्यवन कल्याणक',
+    id: 'garbha',
+    name: 'गर्भ कल्याणक',
     icon: Flame, // Symbolizes descent of soul/energy
-    description: 'तीर्थंकर की आत्मा अपने पूर्व जन्म के देव-विमान से च्यवन (descent) करके माता के गर्भ में आती है। माता को 14 स्वप्न आते हैं (दिगम्बर मत)।',
+    description: 'तीर्थंकर की आत्मा माता के गर्भ में आती है। माता सोलह स्वप्न देखती हैं और देव रत्न-वृष्टि करते हैं।',
     karma: 'इस क्षण का स्मरण नाम कर्म (उच्च-गोत्र) के बंध का कारण बनता है।',
-    arghya: 'ॐ ह्रीं [तीर्थंकर नाम] भगवतो च्यवन-कल्याणकाय अर्घ्यं निर्वपामि नमः'
+    arghya: 'ॐ ह्रीं [तीर्थंकर नाम] भगवतो गर्भ-कल्याणकाय अर्घ्यं निर्वपामि नमः'
   },
   {
     id: 'janma',
     name: 'जन्म कल्याणक',
     icon: Droplets, // Symbolizes Abhishek
-    description: 'इंद्र स्वयं मेरु पर्वत पर 1008 कलशों से अभिषेक करते हैं। स्वर्ग में उत्सव होता है। इस पूजा में स्नात्र पूजा (तीर्थंकर-शिशु का अभिषेक) की जाती है।',
+    description: 'इंद्र स्वयं मेरु पर्वत पर 1008 कलशों से अभिषेक करते हैं। स्वर्ग में उत्सव होता है। इस पूजा में प्रासुक जल से जिन-अभिषेक किया जाता है।',
     karma: 'दर्शनावरणीय और ज्ञानावरणीय कर्म के क्षयोपशम का स्मरण।',
     arghya: 'ॐ ह्रीं [तीर्थंकर नाम] भगवतो जन्म-कल्याणकाय अर्घ्यं निर्वपामि नमः'
   },
@@ -61,8 +62,8 @@ const panchKalyanaks: Kalyanak[] = [
 ];
 
 const importantDates = [
-  { date: 'Kartik Krishna 1', name: 'Mahavira', event: 'Nirvana (Diwali)' },
-  { date: 'Kartik Krishna 13', name: 'Mahavira', event: 'Diksha' },
+  { date: 'Kartik Krishna 30 (Amavasya)', name: 'Mahavira', event: 'Nirvana (Diwali)' },
+  { date: 'Margashirsha Krishna 10', name: 'Mahavira', event: 'Diksha' },
   { date: 'Chaitra Shukla 13', name: 'Mahavira', event: 'Janma (Mahavir Jayanti)' },
   { date: 'Paush Krishna 10', name: 'Parshvanatha', event: 'Janma (Paush Dashmi)' },
   { date: 'Chaitra Krishna 4', name: 'Parshvanatha', event: 'Diksha + Kevalgyan' },
@@ -244,17 +245,18 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
           <div className="bg-white p-5 rounded-xl border border-blue-200 bg-blue-50">
             <h3 className="font-bold text-blue-900 mb-2">वर्तमान दशा — पूजा संकल्प</h3>
             <p className="text-sm text-blue-800 mb-3">
-              <strong>{profile.currentDasha?.lord_hindi || profile.currentDashaLegacy} दशा</strong> की शांति हेतु:
+              <strong>{profile.currentDasha?.lord_hindi || profile.currentDashaLegacy} दशा</strong> के काल में:
             </p>
             <ul className="text-xs text-blue-900 space-y-2 list-disc pl-4">
               <li><strong>प्रधान पूजा:</strong> श्री {profile.tirthankarAffinity} भगवान की अष्ट-द्रव्य पूजा।</li>
-              <li><strong>शुभ तिथि:</strong> {karmaSadhana.puja.tithi}।</li>
-              <li><strong>भाव:</strong> "हे प्रभो! मेरे {profile.dominantKarma} कर्म का क्षय हो।"</li>
+              <li><strong>शुभ तिथि:</strong> {getDashaSadhana(profile.currentDasha.lord).bestTithi}।</li>
+              <li><strong>भाव:</strong> "हे प्रभो! मेरे {profile.currentDasha.lord_hindi} कर्म का क्षय हो।"</li>
             </ul>
           </div>
         </div>
        </div>
       )}
+      {(!part || part === 3) && <NavagrahaVidhan profile={profile} />}
     </div>
   );
 }

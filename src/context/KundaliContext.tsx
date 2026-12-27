@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import { UserProfile, DayContext, getTodayContext } from '../lib/engineFacade';
+import { UserProfile, DayContext, getTodayContext, generateUserProfile } from '../lib/engineFacade';
 
 interface KundaliContextValue {
   profile: UserProfile | null;
@@ -15,7 +15,11 @@ export function KundaliProvider({ children }: { children: ReactNode }) {
   const [profile, setProfileState] = useState<UserProfile | null>(() => {
     try {
       const saved = localStorage.getItem('jain_kundali_profile');
-      return saved ? JSON.parse(saved) : null;
+      if (!saved) return null;
+      // Recompute from the birth details. A stored reading is a snapshot: its
+      // dasha never moves on, and it keeps text the app has since corrected.
+      const stored = JSON.parse(saved) as UserProfile;
+      return stored.formData ? generateUserProfile(stored.formData) : stored;
     } catch {
       return null;
     }

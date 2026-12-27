@@ -100,7 +100,7 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
       </ReportPage>
 
       {/* Index Page */}
-      <ReportPage pageNumber={1} totalPages={23}>
+      <ReportPage pageNumber={1} totalPages={26}>
         <div className="py-12 px-8 flex-1 flex flex-col">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-amber-900 inline-block border-b-4 border-amber-300 pb-4 px-12 relative">
@@ -113,26 +113,26 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
             {[
               { num: '१', title: 'वर्तमान विश्लेषण', page: '2' },
               { num: '२', title: 'अष्ट-कर्म मंडल', page: '3' },
-              { num: '३', title: 'जन्म-नक्षत्र विश्लेषण', page: '4' },
-              { num: '४', title: 'ग्रह एवं योग', page: '5' },
-              { num: '५', title: 'कर्म मण्डला', page: '6' },
-              { num: '६', title: 'दैनिक चर्या एवं जाप', page: '7' },
-              { num: '७', title: 'उन्नत जाप साधना भाग १', page: '8' },
-              { num: '८', title: 'उन्नत जाप साधना भाग २', page: '9' },
-              { num: '९', title: 'यंत्र साधना भाग १', page: '10' },
-              { num: '१०', title: 'यंत्र साधना भाग २', page: '11' },
-              { num: '११', title: 'पंच कल्याणक भाग १', page: '12' },
-              { num: '१२', title: 'विशेष पूजा भाग २', page: '13' },
-              { num: '१३', title: 'तंत्र साधना', page: '14' },
-              { num: '१४', title: 'धर्ममार्ग भाग १', page: '15' },
-              { num: '१५', title: 'धर्ममार्ग भाग २', page: '16' },
-              { num: '१६', title: 'पाक्षिक व्रत', page: '17' },
-              { num: '१७', title: 'तीर्थ यात्रा भाग १', page: '18' },
-              { num: '१८', title: 'तीर्थ यात्रा भाग २', page: '19' },
-              { num: '१९', title: 'मुहूर्त', page: '20' },
-              { num: '२०', title: 'साधना ट्रैकर भाग १', page: '21' },
-              { num: '२१', title: 'साधना ट्रैकर भाग २', page: '22' },
-              { num: '२२', title: 'निष्कर्ष', page: '23' }
+              { num: '३', title: 'जन्म-नक्षत्र विश्लेषण', page: '5' },
+              { num: '४', title: 'ग्रह एवं योग', page: '6' },
+              { num: '५', title: 'कर्म मण्डला', page: '8' },
+              { num: '६', title: 'दैनिक चर्या एवं जाप', page: '9' },
+              { num: '७', title: 'उन्नत जाप साधना भाग १', page: '10' },
+              { num: '८', title: 'उन्नत जाप साधना भाग २', page: '11' },
+              { num: '९', title: 'यंत्र साधना भाग १', page: '12' },
+              { num: '१०', title: 'यंत्र साधना भाग २', page: '13' },
+              { num: '११', title: 'पंच कल्याणक भाग १', page: '14' },
+              { num: '१२', title: 'विशेष पूजा भाग २', page: '15' },
+              { num: '१३', title: 'तंत्र साधना', page: '17' },
+              { num: '१४', title: 'धर्ममार्ग भाग १', page: '18' },
+              { num: '१५', title: 'धर्ममार्ग भाग २', page: '19' },
+              { num: '१६', title: 'पाक्षिक व्रत', page: '20' },
+              { num: '१७', title: 'तीर्थ यात्रा भाग १', page: '21' },
+              { num: '१८', title: 'तीर्थ यात्रा भाग २', page: '22' },
+              { num: '१९', title: 'मुहूर्त', page: '23' },
+              { num: '२०', title: 'साधना ट्रैकर भाग १', page: '24' },
+              { num: '२१', title: 'साधना ट्रैकर भाग २', page: '25' },
+              { num: '२२', title: 'निष्कर्ष', page: '26' }
             ].map((item, idx) => (
               <div key={idx} className="flex items-center gap-4 group">
                 <span className="text-xl font-bold text-amber-400 min-w-8">{item.num}.</span>
@@ -145,33 +145,37 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={2} totalPages={23}>
+      <ReportPage pageNumber={2} totalPages={26}>
         <div className="w-full"><VartamanTab profile={profile} part={1} forExport={true} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={3} totalPages={23}>
+      <ReportPage pageNumber={3} totalPages={26}>
         <div className="w-full"><VartamanTab profile={profile} part={2} forExport={true} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={4} totalPages={23}>
+      <ReportPage pageNumber={4} totalPages={26}>
+        <div className="w-full"><VartamanTab profile={profile} part={3} forExport={true} /></div>
+      </ReportPage>
+
+      <ReportPage pageNumber={5} totalPages={26}>
         <div className="w-full"><BirthChart profile={profile} part={1} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={5} totalPages={23}>
+      <ReportPage pageNumber={6} totalPages={26}>
         <div className="w-full"><BirthChart profile={profile} part={2} /></div>
       </ReportPage>
 
       {/* Grahas, lagna and bhavas get a page of their own — the table and the
           twelve-bhava grid do not fit legibly alongside the nakshatra analysis. */}
-      <ReportPage pageNumber={5} totalPages={23}>
+      <ReportPage pageNumber={7} totalPages={26}>
         <div className="w-full"><BirthChart profile={profile} part={3} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={6} totalPages={23}>
+      <ReportPage pageNumber={8} totalPages={26}>
         <div className="w-full"><KarmaProfile profile={profile} /></div>
       </ReportPage>
       
-      <ReportPage pageNumber={7} totalPages={23}>
+      <ReportPage pageNumber={9} totalPages={26}>
         {(() => {
           const sadhana = getKarmaSadhana(profile.dominantKarmaEn);
           return (
@@ -208,87 +212,91 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
         })()}
       </ReportPage>
 
-      <ReportPage pageNumber={8} totalPages={23}>
+      <ReportPage pageNumber={10} totalPages={26}>
         <div className="w-full space-y-8 pt-2">
             <div><JaapSadhana profile={profile} part={1} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={9} totalPages={23}>
+      <ReportPage pageNumber={11} totalPages={26}>
         <div className="w-full space-y-8 pt-2">
             <div><JaapSadhana profile={profile} part={2} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={10} totalPages={23}>
+      <ReportPage pageNumber={12} totalPages={26}>
         <div className="w-full space-y-8 pt-2">
           <h3 className="text-3xl font-bold text-orange-900 border-b-2 border-orange-200 pb-2 mb-4">उन्नत साधना एवं यंत्र स्थापना</h3>
           <div><YantraSadhana profile={profile} part={1} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={11} totalPages={23}>
+      <ReportPage pageNumber={13} totalPages={26}>
         <div className="w-full space-y-8 pt-2">
           <div><YantraSadhana profile={profile} part={2} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={12} totalPages={23}>
+      <ReportPage pageNumber={14} totalPages={26}>
         <div className="w-full space-y-8 pt-2">
           <div><ViseshPujas profile={profile} part={1} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={13} totalPages={23}>
+      <ReportPage pageNumber={15} totalPages={26}>
         <div className="w-full space-y-8 pt-2">
           <div><ViseshPujas profile={profile} part={2} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={14} totalPages={23}>
+      <ReportPage pageNumber={16} totalPages={26}>
+        <div className="w-full"><ViseshPujas profile={profile} part={3} /></div>
+      </ReportPage>
+
+      <ReportPage pageNumber={17} totalPages={26}>
         <div className="w-full space-y-8 pt-2">
           <h3 className="text-3xl font-bold text-orange-900 border-b-2 border-orange-200 pb-2 mb-4">तंत्र साधना</h3>
           <div><TantraSadhana profile={profile} /></div>
         </div>
       </ReportPage>
       
-      <ReportPage pageNumber={15} totalPages={23}>
+      <ReportPage pageNumber={18} totalPages={26}>
         <div className="w-full"><DharmaMarg profile={profile} forExport={true} part={1} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={16} totalPages={23}>
+      <ReportPage pageNumber={19} totalPages={26}>
         <div className="w-full"><DharmaMarg profile={profile} forExport={true} part={2} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={17} totalPages={23}>
+      <ReportPage pageNumber={20} totalPages={26}>
         <div className="w-full"><VratCalendar profile={profile} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={18} totalPages={23}>
+      <ReportPage pageNumber={21} totalPages={26}>
         <div className="w-full"><TirthaYatra profile={profile} forExport={true} part={1} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={19} totalPages={23}>
+      <ReportPage pageNumber={22} totalPages={26}>
         <div className="w-full"><TirthaYatra profile={profile} forExport={true} part={2} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={20} totalPages={23}>
+      <ReportPage pageNumber={23} totalPages={26}>
         <div className="w-full"><MuhurtaCalculator profile={profile} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={21} totalPages={23}>
+      <ReportPage pageNumber={24} totalPages={26}>
         <div className="w-full"><SadhanaDashboard profile={profile} forExport={true} part={1} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={22} totalPages={23}>
+      <ReportPage pageNumber={25} totalPages={26}>
         <div className="w-full"><SadhanaDashboard profile={profile} forExport={true} part={2} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={23} totalPages={23}>
+      <ReportPage pageNumber={26} totalPages={26}>
         <div className="flex-1 w-full flex flex-col items-center justify-center text-center space-y-8 px-12">
           <h2 className="text-5xl font-bold text-amber-900">निष्कर्ष</h2>
           <p className="text-2xl text-amber-800 leading-relaxed">
-            यह कुण्डली आपके जीवन के कार्मिक विश्लेषण और आत्म-उद्धार के मार्ग को दर्शाती है। निरंतर अभ्यास और साधना से {profile.dominantKarma} कर्म का क्षय अवश्य होगा। धर्म मार्ग पर दृढ़ संकल्पित रहें।
+            यह कुण्डली आपके जीवन के कार्मिक विश्लेषण और आत्म-उद्धार के मार्ग को दर्शाती है। निरंतर अभ्यास और साधना से {profile.dominantKarma} कर्म मन्द हो, यही भावना रखें। धर्म मार्ग पर दृढ़ संकल्पित रहें।
           </p>
           <div className="mt-12 text-amber-500">
             <span className="text-6xl font-serif">ॐ</span>

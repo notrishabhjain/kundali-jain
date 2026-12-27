@@ -15,7 +15,7 @@ export const LITURGICAL_STOTRAS: LiturgicalStotra[] = [
     key: 'uvasaggaharam',
     hindiName: 'उवसग्गहारं स्तोत्र',
     attribution: 'आचार्य भद्रबाहु',
-    application: 'शुद्ध जल पर ठीक १०८ बार पाठ करें; जल रोगी को पिलाएँ।',
+    application: 'शान्त चित्त से १०८ बार पाठ करें। यह भक्ति है, उपचार नहीं; रोग या विष में तुरन्त चिकित्सक के पास जाएँ।',
     target: 'अशुभ वेदनीय (उपसर्ग/विष) और ग्रह-पीड़ा का शमन',
     defaultCount: 108
   },

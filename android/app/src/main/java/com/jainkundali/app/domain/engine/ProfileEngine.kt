@@ -120,7 +120,7 @@ object ProfileEngine {
                 -1.0
             }
 
-            val dasha = DashaEngine.calculateDasha(siderealDeg, data.dob.ifEmpty { "2000-01-01" }, birthElongation)
+            val dasha = DashaEngine.calculateDasha(siderealDeg, data.dob.ifEmpty { "2000-01-01" })
             val tirthankar = getTirthankarAffinity(nakshatra)
             val gunasthana = estimateGunasthana(nakshatra.nature.key, dasha.lord)
 
@@ -259,7 +259,7 @@ class AnalysisSynthesizer {
                 ?: karmaProfile.firstOrNull()
 
             val resonanceNote = if (profile.dominantKarmaEn == profile.currentDasha.lord) {
-                "विशेष ध्यान दें — आपका जन्मगत प्रबल कर्म और वर्तमान महादशा एक ही (${profile.currentDasha.lordHindi}) हैं, अतः इस कर्म का उदय इस समय सर्वाधिक प्रबल है। "
+                "विशेष ध्यान दें — आपका जन्मगत प्रबल कर्म और वर्तमान महादशा एक ही (${profile.currentDasha.lordHindi}) हैं, अतः इस काल में आपका ध्यान इसी कर्म पर रहे। "
             } else ""
 
             val karmaNarrative = if (dominant != null) {

@@ -65,6 +65,9 @@ object PredictionEngine {
         val antarLord = profile.currentDasha.antardashaInfo.lord
         val dominantKarma = profile.dominantKarmaEn
         val gunasthana = profile.gunasthana
+        // A birth time does not reveal the stage, and this app has no self-assessment
+        // here, so the stage-specific branches below stay closed.
+        val stageKnown = false
         val nakshatraHi = profile.birthNakshatraHindi
         val dashaHi = profile.currentDasha.lordHindi
         val antarHi = profile.currentDasha.antardashaInfo.lordHindi
@@ -73,7 +76,7 @@ object PredictionEngine {
 
         val activeGhatiya = countActiveGhatiya(dominantKarma, dashaLord, antarLord)
         val compoundWarning = if (activeGhatiya >= 2)
-            " दो से अधिक घातिया कर्मों का एक साथ उदय — यह अत्यंत सावधानी का काल है।"
+            " इस काल के चिन्तन-विषयों में एक से अधिक घातिया कर्म हैं — प्रतिदिन प्रतिक्रमण का नियम रखें।"
         else ""
 
         val kashaya = getDominantKashaya(dominantKarma, dashaLord, gunasthana)
@@ -92,6 +95,7 @@ object PredictionEngine {
         val mohaSpiritual = dominantKarma == "Mohaniya" || dashaLord == "Mohaniya"
 
         val spirPred = when {
+            !stageKnown -> "$dashaHi दशा में रत्नत्रय का क्रम ध्यान में रखें: पहले देव-शास्त्र-गुरु में श्रद्धा, फिर स्वाध्याय, फिर यथाशक्ति व्रत। आपकी श्रद्धा या गुणस्थान कुण्डली से नहीं जाना जा सकता; उसे आप स्वयं अपने भावों से परखें। प्रतिदिन २७ बार णमोकार और १० मिनट स्वाध्याय करें।"
             gunasthana >= 4 ->
                 "$nakshatraHi नक्षत्र और $dashaHi दशा में आपको सम्यग्दर्शन की प्राप्ति का लाभ है। रत्नत्रय में आगे बढ़ने के लिए — सम्यग्दर्शन ✓, सम्यग्ज्ञान को शास्त्र-स्वाध्याय से दृढ़ करें, और सम्यग्चारित्र के लिए 12 व्रतों का संकल्प लें। $antarHi अंतर्दशा में धर्म-ध्यान (नव-तत्त्व चिंतन) का अभ्यास करें — आर्त-ध्यान और रौद्र-ध्यान से बचें।" + (if (activeGhatiya >= 2) compoundWarning else "")
             darshanaBlocked ->
@@ -103,7 +107,7 @@ object PredictionEngine {
             else ->
                 "$dashaHi दशा में आध्यात्मिक चेतना मिश्र स्थिति में है — $nakshatraHi नक्षत्र की ऊर्जा आपको साधना-मार्ग की ओर खींचती है। नित्य देव-दर्शन और धर्म-ध्यान (जीव-अजीव-पाप-पुण्य-आश्रव-संवर-निर्जरा-बंध-मोक्ष) से गुणस्थान में प्रगति संभव है।"
         }
-        predictions.add(LifeDomainPrediction("Spiritual", "आध्यात्मिक यात्रा", spirPred, gunasthana >= 3 && !darshanaBlocked && !gyanBlocked))
+        predictions.add(LifeDomainPrediction("Spiritual", "आध्यात्मिक यात्रा", spirPred, !stageKnown || (gunasthana >= 3 && !darshanaBlocked && !gyanBlocked)))
 
         // 2. Health — Vedaniya sub-types + 6 bāhya tapasya
         // Source: SKD Book-1 — Sata Vedaniya = pleasant body experience; Asata = painful.
@@ -149,7 +153,7 @@ object PredictionEngine {
                 "अंतराय कर्म का दोहरा उदय — $antarayaSubType। दान-अंतराय तोड़ने का सर्वोत्तम उपाय: यथाशक्ति दान (अन्न-दान, औषध-दान, ज्ञान-दान) प्रतिदिन करें। ${sadhana.primaryMantra.text} का ${sadhana.primaryMantra.count} बार जाप करें।" + compoundWarning
             antarayaActive ->
                 "$dashaHi दशा में ${antarayaSubType.ifEmpty { "अंतराय" }} कर्म का उदय — प्रयासों का पूरा फल मिलने में देरी। दान-क्रिया प्रतिदिन करें; यह अंतराय की परत कमज़ोर करती है।"
-            dominantKarma == "Gotra" && gunasthana <= 2 ->
+            stageKnown && dominantKarma == "Gotra" && gunasthana <= 2 ->
                 "अशुभ गोत्र कर्म के कारण प्रतिष्ठा पर दबाव रह सकता है। $nakshatraHi नक्षत्र में परिश्रम से उचित मार्ग मिलेगा।"
             else ->
                 "$dashaHi दशा और $nakshatraHi नक्षत्र में अंतराय कर्म का क्षयोपशम है — परिश्रम का उचित फल मिलेगा। धन-लाभ होने पर दान का संकल्प लें ताकि भविष्य के लाभ-अंतराय का बंध न हो।"
@@ -212,13 +216,14 @@ object PredictionEngine {
         }
         val kashayaPractice = when {
             gunasthana <= 1 -> "नमोकार मंत्र का 108 बार नित्य जाप और जिनालय में नित्य दर्शन — मिथ्यात्व को पहचानना ही पहला कदम है।"
-            gunasthana <= 3 -> "सामायिक (28 मिनट) प्रतिदिन और रात्रि क्षमापना — अप्रत्याख्यान से प्रत्याख्यान स्तर की ओर ले जाती है।"
+            gunasthana <= 3 -> "सामायिक (48 मिनट) प्रतिदिन और रात्रि क्षमापना — अप्रत्याख्यान से प्रत्याख्यान स्तर की ओर ले जाती है।"
             gunasthana <= 5 -> "5 अणुव्रत (अहिंसा, सत्य, अस्तेय, ब्रह्मचर्य, अपरिग्रह) का संकल्प + नित्य प्रतिक्रमण।"
             else -> "आत्म-चिंतन (20 मिनट), प्रतिक्रमण और स्वाध्याय से संज्वलन कषाय को प्रतिदिन घटाएं।"
         }
 
         val charBlocked = dominantKarma == "Mohaniya" || dashaLord == "Mohaniya"
         val charPred = when {
+            !stageKnown -> "कुण्डली यह नहीं बता सकती कि आप में कौन-सा कषाय किस स्तर का है या आप व्रत ले सकते हैं या नहीं। $dashaHi दशा में एक अभ्यास रखें: रात्रि में दिन भर के क्रोध, मान, माया और लोभ को याद कर प्रतिक्रमण करें, फिर ९ बार णमोकार। अणुव्रत का निर्णय अपनी शक्ति देखकर गुरु के सान्निध्य में लें।"
             dominantKarma == "Mohaniya" && dashaLord == "Mohaniya" ->
                 "मोहनीय कर्म का सर्वाधिक तीव्र काल। $kashayaIntensity $kashayaPractice प्रतिदिन ${sadhana.primaryMantra.count} बार ${sadhana.primaryMantra.text} का जाप ${sadhana.primaryMantra.timing} करें।" + compoundWarning
             charBlocked ->
@@ -242,6 +247,7 @@ object PredictionEngine {
         val panchamNote = "स्मरण रहे: पंचम काल में मोक्ष संभव नहीं — किंतु वैमानिक-गति से अगले जन्म में मोक्ष-पथ के समीप होंगे।"
 
         val afterPred = when {
+            !stageKnown -> "आपकी अगली गति कोई कुण्डली नहीं बता सकती। आयु कर्म वर्तमान जीवन के एक निश्चित क्षण में, उस क्षण के भावों से बँधता है। सिद्धान्त यह है: पंचम काल में मोक्ष संभव नहीं, पर सम्यग्दर्शन, पुण्य-बन्ध और देव-गति का बन्ध संभव है। इसलिए भाव शुभ रखें: प्रतिदिन प्रातः १०८ बार णमोकार और रात्रि में क्षमापना।"
             tiryanchRisk ->
                 "$dominantHi कर्म और $dashaHi दशा के संयोग में — गुणस्थान 1 में कषाय और भोग की ओर झुकाव तिर्यंच-गति का बंध बना सकता है। नित्य संथारा-भावना और नमोकार मंत्र का 108 बार जाप अनिवार्य है। $panchamNote" + compoundWarning
             vaimanikPossible ->
@@ -253,7 +259,7 @@ object PredictionEngine {
             else ->
                 "$ayushyaEffect परलोक की स्थिति वर्तमान भावों पर निर्भर है। $nakshatraHi नक्षत्र में धर्म-साधना से मनुष्य-गति या ज्योतिषी देव-गति का बंध होगा। ${sadhana.samanyaUpaya} को नित्य-नियम बनाएं। $panchamNote"
         }
-        predictions.add(LifeDomainPrediction("After-death Trajectory", "आगामी गति (परलोक)", afterPred, !tiryanchRisk && gunasthana >= 2))
+        predictions.add(LifeDomainPrediction("After-death Trajectory", "आगामी गति (परलोक)", afterPred, !stageKnown || (!tiryanchRisk && gunasthana >= 2)))
 
         return predictions
     }
