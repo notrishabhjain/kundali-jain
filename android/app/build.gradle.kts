@@ -12,12 +12,25 @@ android {
         applicationId = "com.jainkundali.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 3
-        versionName = "2.6.0"
+        versionCode = 4
+        versionName = "3.0.0"
+    }
+
+    // The release key comes from the environment (docs/android-release.md). Android only
+    // installs an update signed with the same key as the app already on the phone.
+    val keystore = System.getenv("ANDROID_KEYSTORE_FILE")
+    signingConfigs {
+        if (keystore != null) create("release") {
+            storeFile = file(keystore)
+            storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+            keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+        }
     }
 
     buildTypes {
         release {
+            if (keystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -40,6 +53,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 
     composeOptions {
@@ -78,9 +92,21 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.8.2")
     implementation("androidx.core:core-ktx:1.12.0")
 
+    // Serves the bundled kundali screens to the WebView.
+    implementation("androidx.webkit:webkit:1.9.0")
+
     implementation("io.coil-kt:coil-compose:2.5.0")
 
     // Unit tests for the deterministic domain layer (REFERENCE.md §5 coverage strategy).
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
 }
+
+// The kundali screens are the web build. Without it the app would open to a blank page.
+val checkWebScreens by tasks.registering {
+    val index = layout.projectDirectory.file("src/main/assets/www/index.html").asFile
+    doLast {
+        if (!index.exists()) throw GradleException("The kundali screens are missing. In the repository root run: npm ci && npm run build:android")
+    }
+}
+tasks.named("preBuild") { dependsOn(checkWebScreens) }

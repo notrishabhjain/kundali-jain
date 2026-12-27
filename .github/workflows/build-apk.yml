@@ -13,6 +13,17 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Setup Node 20
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+
+    - name: Build the kundali screens into the app
+      run: |
+        npm ci
+        npm run build:android
+
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:

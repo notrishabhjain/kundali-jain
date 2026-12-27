@@ -25,7 +25,8 @@ object CalendarEngine {
 
     fun getJainPanchang(date: java.util.Date): JainPanchang {
         return try {
-            val cal = Calendar.getInstance()
+            // The reckoning is for India, wherever the phone is.
+            val cal = Calendar.getInstance(java.util.TimeZone.getTimeZone("Asia/Kolkata"))
             cal.time = date
             val dateStr = "${cal.get(Calendar.YEAR)}-${(cal.get(Calendar.MONTH) + 1).toString().padStart(2, '0')}-${cal.get(Calendar.DAY_OF_MONTH).toString().padStart(2, '0')}"
             val timeStr = "${cal.get(Calendar.HOUR_OF_DAY).toString().padStart(2, '0')}:${cal.get(Calendar.MINUTE).toString().padStart(2, '0')}"

@@ -15,6 +15,17 @@ jobs:
     steps:
     - uses: actions/checkout@v4
 
+    - name: Setup Node 20
+      uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: npm
+
+    - name: Build the kundali screens into the app
+      run: |
+        npm ci
+        npm run build:android
+
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:
@@ -49,41 +60,53 @@ jobs:
     - name: Accept Android SDK Licenses
       run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses || true
 
-    - name: Build Debug APK
-      working-directory: ./android
-      run: gradle assembleDebug --no-daemon --stacktrace
-
-    - name: Rename APK
+    - name: Check the version and the signing key
+      env:
+        KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       run: |
         VERSION=${GITHUB_REF_NAME#v}
-        cp android/app/build/outputs/apk/debug/app-debug.apk JainKundali-${VERSION}.apk
+        # The in-app updater compares the tag with the version built into the app.
+        if ! grep -q "versionName = \"$VERSION\"" android/app/build.gradle.kts; then
+          echo "::error::The tag is $GITHUB_REF_NAME but versionName in android/app/build.gradle.kts differs."; exit 1
+        fi
+        if [ -z "$KEYSTORE" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+          echo "::error::The signing secrets are not set. See docs/android-release.md. An APK with another key could not update an installed app."; exit 1
+        fi
+        echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.keystore"
+
+    - name: Test and build the signed APK
+      working-directory: ./android
+      env:
+        ANDROID_KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
+        ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+        ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      run: gradle testDebugUnitTest assembleRelease --no-daemon --stacktrace
+
+    - name: Name the APK, verify its signature and write its checksum
+      run: |
+        VERSION=${GITHUB_REF_NAME#v}
+        cp android/app/build/outputs/apk/release/app-release.apk JainKundali-${VERSION}.apk
+        $ANDROID_HOME/build-tools/34.0.0/apksigner verify JainKundali-${VERSION}.apk
+        sha256sum JainKundali-${VERSION}.apk > JainKundali-${VERSION}.apk.sha256
 
     - name: Create GitHub Release
       uses: softprops/action-gh-release@v2
       with:
         name: "Jain Kundali ${{ github.ref_name }}"
+        generate_release_notes: true
         body: |
-          ## जैन कुंडली Android App ${{ github.ref_name }}
-          
-          ### Download
-          Download the APK file below and install it on your Android device.
-          
-          ### Features
-          - Kundali Generation (100% offline)
-          - PDF Export & Share
-          - Jaap Counter (108-bead mala with vibration)
-          - Meditation Timer with streak tracking
-          - Jain Mantras & Stotras database (purely Jain)
-          - 300 Indian cities for birth location
-          - Profile management
-          - Dark mode with Vedic theme
-          
-          ### Installation
-          1. Download the APK file
-          2. Transfer to your Android phone (if needed)
-          3. Enable "Install from unknown sources" in Settings
-          4. Open the APK to install
-        files: JainKundali-*.apk
+          दिगम्बर जैन कुण्डली, हिन्दी और English में।
+
+          Installing for the first time: download the APK below, open it on your phone and allow the install.
+          Already on 3.0.0 or later: the app offers this update by itself, or use Settings, Check for updates.
+          On an older version: remove it once before installing, because those builds were signed with a different key.
+        files: |
+          JainKundali-*.apk
+          JainKundali-*.apk.sha256
         draft: false
         prerelease: false
       env:

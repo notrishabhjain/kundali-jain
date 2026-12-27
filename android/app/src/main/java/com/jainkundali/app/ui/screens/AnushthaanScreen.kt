@@ -5,7 +5,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -13,6 +12,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.jainkundali.app.ui.components.JainLoadingSpinner
+import com.jainkundali.app.ui.components.Panel
+import com.jainkundali.app.ui.components.ScreenBar
+import com.jainkundali.app.ui.i18n.RecitedText
+import com.jainkundali.app.ui.i18n.Text
+import com.jainkundali.app.ui.i18n.tr
 import com.jainkundali.app.data.entities.AnushthaanEntity
 import com.jainkundali.app.data.preferences.AppPreferences
 import com.jainkundali.app.data.repository.ProfileRepository
@@ -45,24 +50,12 @@ fun AnushthaanScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("अनुष्ठान") },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "वापस")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            )
+            ScreenBar("अनुष्ठान", onNavigateBack)
         },
         floatingActionButton = {
             if (dialogSadhana != null) {
                 FloatingActionButton(onClick = { showNewDialog = true }) {
-                    Icon(Icons.Default.Add, contentDescription = "नया अनुष्ठान")
+                    Icon(Icons.Default.Add, contentDescription = tr("नया अनुष्ठान"))
                 }
             }
         }
@@ -75,7 +68,7 @@ fun AnushthaanScreen(
                     modifier = Modifier.fillMaxSize().padding(padding),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator()
+                    JainLoadingSpinner()
                 }
             },
             noProfileContent = {
@@ -116,21 +109,20 @@ fun AnushthaanScreen(
                 Spacer(modifier = Modifier.height(8.dp))
 
                 if (activeAnushthaans.isEmpty()) {
-                    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+                    Panel(modifier = Modifier.fillMaxWidth()) {
                         Column(
-                            modifier = Modifier.padding(16.dp),
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
                             Text(
                                 text = "कोई सक्रिय अनुष्ठान नहीं",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
                                 text = "नया अनुष्ठान शुरू करने के लिए + बटन दबाएं",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
@@ -189,15 +181,15 @@ private fun AnushthaanCard(
     val todayStr = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
     val alreadyCompletedToday = anushthaan.lastCompletedDate == todayStr
 
-    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(16.dp)) {
+    Panel(modifier = Modifier.fillMaxWidth()) {
+        Column {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(
+                    RecitedText(
                         text = anushthaan.mantraText,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Bold,
@@ -205,9 +197,9 @@ private fun AnushthaanCard(
                     )
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
-                        text = "${anushthaan.type} | ${anushthaan.mantraCount} बार",
+                        text = "${anushthaan.totalDays} दिन, प्रतिदिन ${anushthaan.mantraCount} बार",
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
                 if (!alreadyCompletedToday) {
@@ -237,7 +229,7 @@ private fun AnushthaanCard(
             Text(
                 text = "${anushthaan.completedDays}/${anushthaan.totalDays} दिन पूर्ण",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             // Prayaschitta note if missed days
@@ -254,7 +246,7 @@ private fun AnushthaanCard(
                 val missed = daysSinceStart - anushthaan.completedDays
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "$missed दिन छूटे - प्रायश्चित्त: छूटे दिनों की संख्या जितने अतिरिक्त जाप करें",
+                    text = "$missed दिन छूटे - शक्ति अनुसार आगे बढ़ें और छूटा जाप बाद में पूरा करें",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error
                 )
@@ -265,14 +257,9 @@ private fun AnushthaanCard(
 
 @Composable
 private fun CompletedAnushthaanCard(anushthaan: AnushthaanEntity) {
-    ElevatedCard(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.elevatedCardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer
-        )
-    ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(
+    Panel(modifier = Modifier.fillMaxWidth(), color = MaterialTheme.colorScheme.secondaryContainer) {
+        Column {
+            RecitedText(
                 text = anushthaan.mantraText,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
@@ -281,9 +268,9 @@ private fun CompletedAnushthaanCard(anushthaan: AnushthaanEntity) {
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = "${anushthaan.type} | ${anushthaan.totalDays} दिन पूर्ण",
+                text = "${anushthaan.totalDays} दिन पूर्ण",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f)
+                color = MaterialTheme.colorScheme.onSecondaryContainer
             )
         }
     }
@@ -305,8 +292,8 @@ private fun NewAnushthaanDialog(
         title = { Text("नया अनुष्ठान आरंभ करें") },
         text = {
             Column {
-                Text(
-                    text = "मंत्र: $mantraText",
+                RecitedText(
+                    text = mantraText,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold
                 )

@@ -3,117 +3,89 @@ package com.jainkundali.app.ui.screens
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.jainkundali.app.BuildConfig
 import com.jainkundali.app.data.preferences.AppPreferences
+import com.jainkundali.app.ui.components.Panel
+import com.jainkundali.app.ui.components.ScreenBar
+import com.jainkundali.app.ui.i18n.Text
+import com.jainkundali.app.update.AppUpdater
+import com.jainkundali.app.update.UpdateState
 import kotlinx.coroutines.launch
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     appPreferences: AppPreferences,
+    updater: AppUpdater,
+    onDarkMode: (Boolean) -> Unit,
+    onLanguage: (String) -> Unit,
     onNavigateBack: () -> Unit
 ) {
     val isDarkMode by appPreferences.isDarkMode.collectAsState(initial = false)
+    val language by appPreferences.language.collectAsState(initial = "hi")
+    val update by updater.state.collectAsState()
     val scope = rememberCoroutineScope()
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("सेटिंग्स") },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "वापस")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            )
-        }
-    ) { padding ->
+    Scaffold(topBar = { ScreenBar("सेटिंग्स", onNavigateBack) }) { padding ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(padding)
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp)
+            modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Dark mode toggle
-            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+            Panel(Modifier.fillMaxWidth()) {
+                Text("भाषा", style = MaterialTheme.typography.titleMedium)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 8.dp)) {
+                    listOf("hi" to "हिन्दी", "en" to "English").forEach { (id, label) ->
+                        FilterChip(
+                            selected = language == id,
+                            onClick = {
+                                if (language != id) scope.launch { appPreferences.setLanguage(id); onLanguage(id) }
+                            },
+                            // Each language is named in itself.
+                            label = { androidx.compose.material3.Text(label) }
+                        )
+                    }
+                }
+            }
+            Panel(Modifier.fillMaxWidth()) {
                 Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp),
+                    modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = "डार्क मोड",
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Medium
-                    )
-                    Switch(
-                        checked = isDarkMode,
-                        onCheckedChange = { enabled ->
-                            scope.launch {
-                                appPreferences.setDarkMode(enabled)
-                            }
-                        }
-                    )
+                    Text("डार्क मोड", style = MaterialTheme.typography.titleMedium)
+                    Switch(checked = isDarkMode, onCheckedChange = { on ->
+                        scope.launch { appPreferences.setDarkMode(on) }
+                        onDarkMode(on)
+                    })
                 }
             }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // About section
-            Text(
-                text = "ऐप के बारे में",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-
-            ElevatedCard(modifier = Modifier.fillMaxWidth()) {
-                Column(modifier = Modifier.padding(16.dp)) {
-                    Text(
-                        text = "जैन कुंडली",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "दिगम्बर जैन ज्योतिष कुंडली",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                    )
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Text(
-                        text = "संस्करण: 1.0",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(
-                        text = "यह ऐप दिगम्बर जैन ज्योतिष परम्परा पर आधारित है। इसमें अष्ट कर्म सिद्धान्त, जैन दशा पद्धति, और जैन पंचांग का उपयोग किया गया है।",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                    )
-                    Spacer(modifier = Modifier.height(12.dp))
-                    Text(
-                        text = "सभी गणनाएं केवल मार्गदर्शन हेतु हैं। कृपया किसी भी महत्वपूर्ण निर्णय के लिए विद्वान गुरुजन से परामर्श करें।",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
-                    )
-                }
+            Panel(Modifier.fillMaxWidth()) {
+                Text("ऐप अपडेट", style = MaterialTheme.typography.titleMedium)
+                Text("संस्करण: ${BuildConfig.VERSION_NAME}", modifier = Modifier.padding(top = 4.dp))
+                if (update == UpdateState.UpToDate) Text(
+                    "यह सबसे नया संस्करण है।",
+                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Button(
+                    onClick = { scope.launch { updater.check() } },
+                    enabled = update != UpdateState.Checking,
+                    modifier = Modifier.padding(top = 12.dp)
+                ) { Text(if (update == UpdateState.Checking) "जाँच हो रही है" else "नया संस्करण देखें") }
+            }
+            Panel(Modifier.fillMaxWidth()) {
+                Text("ऐप के बारे में", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "यह ऐप दिगम्बर जैन परम्परा पर आधारित है: ग्रहों की गणना, अष्ट कर्म सिद्धान्त और जैन पंचांग।",
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+                Text(
+                    "ग्रह केवल निमित्त हैं। किसी महत्वपूर्ण निर्णय के लिए विद्वान गुरुजन से परामर्श करें।",
+                    modifier = Modifier.padding(top = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
         }
     }

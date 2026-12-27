@@ -8,3 +8,4 @@ vite.stdout.log
 vite.stderr.log
 .env*
 !.env.example
+android/app/src/main/assets/www/

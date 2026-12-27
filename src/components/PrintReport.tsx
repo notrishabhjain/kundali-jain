@@ -7,7 +7,7 @@ import FullPrintableReport from './FullPrintableReport';
 
 import { toJpeg } from 'html-to-image';
 import jsPDF from 'jspdf';
-import { native } from '../lib/native';
+import { native, saveNativePdf } from '../lib/native';
 
 interface PrintReportProps {
   profile: UserProfile;
@@ -115,7 +115,7 @@ export default function PrintReport({ profile }: PrintReportProps) {
 
       const safeName = profile.name.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_');
       const fileName = `Jain_Kundali_${safeName || 'Report'}.pdf`;
-      if (native) native.savePdf(fileName, pdf.output('datauristring').split(',')[1]);
+      if (native) saveNativePdf(native, fileName, pdf.output('datauristring').split(',')[1]);
       else pdf.save(fileName);
 
       if (successful.length < captures.length) {

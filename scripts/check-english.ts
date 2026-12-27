@@ -1,7 +1,10 @@
 // English gate. Two passes:
 //   1. every Hindi string in src/ has an English entry (closed panels included)
 //   2. every screen, rendered in English for several births, shows no Devanagari
+//   (and every Hindi string written in the Android app's own screens)
 // Sacred text has the entry "~" and is written in Latin letters.
+import { readdirSync, readFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { extract } from './i18n-extract';
 import { EN } from '../src/i18n/en';
 import { createTranslator } from '../src/i18n/translate';
@@ -26,6 +29,20 @@ async function main() {
     n++;
     if (HI.test(tr.translate(text).replace(/\{\d\}/g, ''))) problems.push(`${file}: no English for "${text.slice(0, 90)}"`);
   }
+  // The Android app's own screens use the same dictionary. TranslatorTest covers the
+  // text they build from data; this covers what is written in them.
+  const app = 'android/app/src/main/java/com/jainkundali/app';
+  const kotlin = ['ui', 'update'].flatMap((d) => (readdirSync(join(app, d), { recursive: true }) as string[]).map((f) => join(app, d, f))).filter((f) => f.endsWith('.kt'));
+  let k0 = 0;
+  for (const file of kotlin) {
+    const code = readFileSync(file, 'utf8').replace(/^\s*(\/\/|\*|\/\*).*$/gm, '').replace(/\\u([0-9A-Fa-f]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+    for (const [, raw] of code.matchAll(/"((?:[^"\\$\n]|\\.|\$\{[^}]*\}|\$\w+)*)"/g)) {
+      if (!HI.test(raw) || raw === 'हिन्दी') continue; // the switch names Hindi in Hindi
+      k0++;
+      if (HI.test(tr.translate(raw.replace(/\$\{[^}]*\}|\$\w+/g, '5')))) problems.push(`${basename(file)}: no English for "${raw}"`);
+    }
+  }
+  if (k0 < 50) problems.push(`only ${k0} strings found in the Android screens, so they were not checked`);
   const React = (await import('react')).default;
   const { renderToStaticMarkup } = await import('react-dom/server');
   const { KundaliProvider } = await import('../src/context/KundaliContext');
@@ -53,6 +70,6 @@ async function main() {
     console.error(`check-english: ${problems.length} problem(s)\n` + problems.join('\n'));
     process.exit(1);
   }
-  console.log(`check-english: ok — ${n} strings, ${screens} screens rendered in English`);
+  console.log(`check-english: ok — ${n} web and ${k0} Android strings, ${screens} screens rendered in English`);
 }
 main();

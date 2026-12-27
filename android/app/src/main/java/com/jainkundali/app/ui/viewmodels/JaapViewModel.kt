@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.jainkundali.app.data.entities.JaapSessionEntity
 import com.jainkundali.app.data.repository.SadhanaRepository
+import com.jainkundali.app.domain.data.MANTRAS
 import com.jainkundali.app.domain.models.MantraEntry
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,7 +23,7 @@ class JaapViewModel(
     private val _targetCount = MutableStateFlow(108)
     val targetCount: StateFlow<Int> = _targetCount.asStateFlow()
 
-    private val _selectedMantra = MutableStateFlow<MantraEntry?>(null)
+    private val _selectedMantra = MutableStateFlow<MantraEntry?>(MANTRAS.first())
     val selectedMantra: StateFlow<MantraEntry?> = _selectedMantra.asStateFlow()
 
     private val _isActive = MutableStateFlow(false)
