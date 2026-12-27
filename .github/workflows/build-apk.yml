@@ -66,6 +66,13 @@ jobs:
       working-directory: ./android
       run: gradle assembleDebug --no-daemon --stacktrace --info
 
+    - name: Check that the screens and the English dictionary are inside
+      run: |
+        unzip -l android/app/build/outputs/apk/debug/app-debug.apk > apk.txt
+        grep "assets/www/index.html" apk.txt
+        grep "assets/www/assets/index-.*js" apk.txt
+        grep "i18n/en.tsv" apk.txt
+
     - name: Upload APK
       uses: actions/upload-artifact@v4
       with:

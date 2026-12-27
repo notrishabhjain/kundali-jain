@@ -91,6 +91,9 @@ jobs:
         VERSION=${GITHUB_REF_NAME#v}
         cp android/app/build/outputs/apk/release/app-release.apk JainKundali-${VERSION}.apk
         $ANDROID_HOME/build-tools/34.0.0/apksigner verify JainKundali-${VERSION}.apk
+        unzip -l JainKundali-${VERSION}.apk > apk.txt
+        grep "assets/www/index.html" apk.txt
+        grep "i18n/en.tsv" apk.txt
         sha256sum JainKundali-${VERSION}.apk > JainKundali-${VERSION}.apk.sha256
 
     - name: Create GitHub Release
