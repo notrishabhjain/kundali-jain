@@ -7,13 +7,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.jainkundali.app.ui.components.Panel
+import com.jainkundali.app.ui.components.ScreenBar
+import com.jainkundali.app.ui.i18n.RecitedText
+import com.jainkundali.app.ui.i18n.Text
+import com.jainkundali.app.ui.i18n.tr
 import com.jainkundali.app.domain.models.MantraEntry
 import com.jainkundali.app.ui.viewmodels.MantraViewModel
 
@@ -30,19 +34,7 @@ fun MantraListScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("मंत्र एवं पूजा") },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "वापस")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            )
+            ScreenBar("मंत्र एवं पूजा", onNavigateBack)
         }
     ) { padding ->
         Column(
@@ -54,7 +46,7 @@ fun MantraListScreen(
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { viewModel.search(it) },
-                label = { Text("खोजें...") },
+                label = { Text("खोजें") },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -94,12 +86,8 @@ fun MantraListScreen(
 private fun MantraCard(mantra: MantraEntry, onStartJaap: () -> Unit) {
     var expanded by remember { mutableStateOf(false) }
 
-    ElevatedCard(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable { expanded = !expanded }
-    ) {
-        Column(modifier = Modifier.padding(12.dp)) {
+    Panel(modifier = Modifier.fillMaxWidth(), onClick = { expanded = !expanded }) {
+        Column {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -113,7 +101,7 @@ private fun MantraCard(mantra: MantraEntry, onStartJaap: () -> Unit) {
                     modifier = Modifier.weight(1f)
                 )
                 Text(
-                    text = if (expanded) "▲" else "▼ पूरा देखें",
+                    text = if (expanded) "छिपाएँ" else "पूरा देखें",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary
                 )
@@ -122,7 +110,7 @@ private fun MantraCard(mantra: MantraEntry, onStartJaap: () -> Unit) {
             Spacer(modifier = Modifier.height(6.dp))
 
             // Always show full mantra text — no truncation. Collapsed view limits lines visually.
-            Text(
+            RecitedText(
                 text = mantra.text,
                 style = MaterialTheme.typography.bodySmall,
                 maxLines = if (expanded) Int.MAX_VALUE else 3
@@ -136,7 +124,7 @@ private fun MantraCard(mantra: MantraEntry, onStartJaap: () -> Unit) {
                         Divider()
                         Spacer(modifier = Modifier.height(8.dp))
                         Text(
-                            text = "हिंदी अर्थ",
+                            text = "अर्थ",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
@@ -167,7 +155,7 @@ private fun MantraCard(mantra: MantraEntry, onStartJaap: () -> Unit) {
                     Text(
                         text = "कर्म-प्रभाव: ${mantra.karmaEffect}",
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))

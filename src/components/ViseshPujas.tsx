@@ -124,7 +124,7 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
                   return (
                     <div key={kalyanak.id} className="bg-white border text-left border-gray-200 rounded-xl overflow-hidden shadow-sm hover:border-blue-300 transition-all flex flex-col md:flex-row">
                       <div className="bg-blue-50 w-full md:w-48 p-6 flex flex-col items-center justify-center border-b md:border-b-0 md:border-r border-gray-200 relative">
-                        <div className="absolute top-2 left-2 text-blue-200 font-bold text-4xl">{index + 1}</div>
+                        <div className="absolute top-2 left-2 text-blue-700 font-bold text-4xl">{index + 1}</div>
                         <IconName className="w-12 h-12 text-blue-600 mb-3 z-10" />
                         <span className="font-bold text-lg text-blue-900 text-center z-10">{kalyanak.name}</span>
                       </div>
@@ -150,14 +150,14 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
 
             {/* Simplified Sravak Vidhi */}
             <div className="bg-gradient-to-br from-indigo-50 to-blue-50 p-6 md:p-8 rounded-xl border border-indigo-100">
-              <h4 className="text-xl font-bold text-indigo-900 mb-4 border-b border-indigo-200 pb-2">श्रावक के लिए पूजा विधि (Simplified Procedure)</h4>
+              <h4 className="text-xl font-bold text-indigo-900 mb-4 border-b border-indigo-200 pb-2">श्रावक के लिए पूजा विधि</h4>
               
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
                   <h5 className="font-bold text-indigo-800 mb-3">सर्वोत्तम समय:</h5>
                   <p className="text-gray-700 bg-white p-3 rounded-lg border border-indigo-100 mb-4">
                     कोई भी तीर्थंकर कल्याणक की तिथि (वर्ष में 100+ तिथियाँ होती हैं)। 
-                    जैसे: महावीर जयंती, दीपावली (महावीर निर्वाण), पौष दशमी (पार्श्वनाथ जन्म)।
+                    जैसे: महावीर जयंती, दीपावली (महावीर निर्वाण), पौष कृष्ण एकादशी (पार्श्वनाथ जन्म)।
                   </p>
                   
                   <h5 className="font-bold text-indigo-800 mb-3">कल्याणक तिथि सूची (प्रमुख):</h5>
@@ -248,7 +248,7 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
           <div className="bg-white p-5 rounded-xl border border-blue-200 bg-blue-50">
             <h3 className="font-bold text-blue-900 mb-2">वर्तमान दशा — पूजा संकल्प</h3>
             <p className="text-sm text-blue-800 mb-3">
-              <strong>{profile.currentDasha?.lord_hindi || profile.currentDashaLegacy} दशा</strong> के काल में:
+              {profile.currentDasha?.lord_hindi || profile.currentDashaLegacy} दशा के काल में:
             </p>
             <ul className="text-xs text-blue-900 space-y-2 list-disc pl-4">
               <li><strong>प्रधान पूजा:</strong> श्री {profile.tirthankarAffinity} भगवान की अष्ट-द्रव्य पूजा।</li>

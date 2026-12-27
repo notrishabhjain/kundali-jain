@@ -5,7 +5,8 @@ A production-quality Digambar Jain spiritual kundali app. No generic horoscope �
 
 ## Stack
 - React 19 + TypeScript + Tailwind CSS v4 + Vite
-- No backend, no API calls in production (Gemini key exists but not used)
+- No backend. The only network calls: a place lookup for a city missing from the offline
+  list, and the Android app's check for a new release
 - State: React Context (KundaliContext) + localStorage persistence
 - PDF: jsPDF + html-to-image
 - Animations: motion/react (Framer Motion v12)
@@ -61,19 +62,25 @@ src/
     tirthankaras.ts            — 24 tirthankaras, full data
     aras.ts                    — 6 aras of time cycle
     grahas.ts                  — 9 grahas with Jain descriptions
+    jyotishReadings.ts         — direct readings, Hindi and English pairs (BJ-NCS)
+    cities.ts                  — offline birth places, same list as CityData.kt
+  i18n/                        — en.json dictionary, translator, JSX runtime that applies it
+  lib/readingEngine.ts         — chart → strengths, cautions, periods, with reasons
+  lib/native.ts                — bridge to the Android app
   components/
-    BirthDataForm.tsx          — 5 fields: name, dob, time, place, gender
-    Kundali.tsx                — 7 tabs container
-    VartamanTab.tsx            — Today's message + dasha + karma mandala
-    BirthChart.tsx             — Nakshatra portrait
-    KarmaAshtadal.tsx          — 8-petal lotus (works well, keep)
-    KarmaProfile.tsx           — Karma status dashboard
-    RemedyTab.tsx              — 5 sub-tabs of remedies
-    DharmaMarg.tsx             — 12 vratas + dharma path
-    VratCalendar.tsx           — Observed fasts, parvas and kalyanaks
-    GrahaChart.tsx             — 9 grahas + lagna + whole-sign bhavas (positions only)
-    PrintReport.tsx            — PDF export wrapper
-    FullPrintableReport.tsx    — PDF content
+    Kundali.tsx                — five groups of screens, bottom bar on phones
+    Overview.tsx               — first screen: chart, rashi, who you are, now
+    LifeReadings.tsx           — twelve areas of life with reasons and practice
+    ChartDiagram.tsx           — north Indian chart
+    VartamanTab.tsx            — today and the running periods
+    BirthChart.tsx, GrahaChart.tsx — chart details
+    KarmaAshtadal.tsx, KarmaProfile.tsx, RemedyTab.tsx, DharmaMarg.tsx
+    VratCalendar.tsx, MuhurtaCalculator.tsx, TirthaYatra.tsx
+    PrintReport.tsx, FullPrintableReport.tsx — PDF
+android/                       — shows these same screens from bundled files
+                                 (`npm run build:android`), plus native tools: jaap
+                                 counter, meditation timer, mantras, anushthaan,
+                                 karma milan, profiles, settings, updater
 ```
 
 ## Jain Jyotish Rules (NOT Vedic)
@@ -81,12 +88,15 @@ src/
    **Grahas and lagna are computed** (decision of 2026-09-14). Computing where a
    planet was is astronomy, not Vedic practice, and Jain cosmology has its own
    tradition of it (Surya Prajnapti, Tiloyapannatti ch. 7, Ganita Sara Sangraha).
-   What G2-C1 rules out is the interpretive apparatus built on top: Vedic
-   deities, planetary causal agency, aspects, yogas, gemstone remedies. So the
-   engine reports positions and stops. The grahas are Jyotishi Devs and
+   What G2-C1 rules out is Vedic deities, planetary causal agency and gemstone
+   remedies. **Direct readings are given** (owner's decision of 2026-12-26, which
+   replaces "positions only"): strengths, cautions and periods, from BJ-NCS, the
+   jyotish of a Digambar scholar, each with its reasons shown. The text lives in
+   `src/data/jyotishReadings.ts`, the method in `src/lib/readingEngine.ts`, and
+   `check-readings` guards both. The grahas are Jyotishi Devs and
    **nimitta** — indicative, never causal: a graha does not cause a karma, it
    marks one already bound. Enforced by `check-doctrine` D12, which fails the
-   build if a graha is given agency, if a position becomes a prediction, or if
+   build if a graha is given agency or if
    the nimitta frame disappears from the surface the user reads.
 2. **8 Karmas** — Gyanavaraniya, Darshanavaraniya, Vedaniya, Mohaniya, Ayushya, Naam, Gotra, Antaraya
 3. **Pancham Kaal** — We are in 5th Ara (Dusham). NO MOKSHA POSSIBLE. But Samyak Darshan, punya bandh, and Dev-gati ARE possible.
@@ -118,7 +128,10 @@ src/
    panchamrit, not even as an option. Enforced by D17.
    **Navagraha vidhan** — included (same decision), as worship of the 24 Jinas with
    the graha as nimitta. No gemstones, no assured result. Source: NGV. Enforced by D18.
-6. **Language** — All UI text in Hindi (Devanagari). Address user as 'आप', never 'तुम'
+6. **Language** — Hindi is the source; address the user as 'आप', never 'तुम'. English is
+   the second language: every Hindi string needs an entry in `src/i18n/en.json`, or a
+   `{hi, en}` pair. `check-english` renders every screen in English and fails on any
+   Devanagari left. Digits are ASCII in both.
 
 ## What this engine may NOT assert (external audit, 15 Sep 2026)
 

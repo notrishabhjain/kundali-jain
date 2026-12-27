@@ -4,14 +4,13 @@ import YantraSadhana from './YantraSadhana';
 import ViseshPujas from './ViseshPujas';
 import TantraSadhana from './TantraSadhana';
 import { BookOpen, Layers, Flower2, Flame, ShieldCheck } from 'lucide-react';
-import { UserProfile, getTodayContext } from '../lib/engineFacade';
+import { UserProfile } from '../lib/engineFacade';
 import { getKarmaSadhana } from '../data/sadhana';
 import { BHAKTAMAR_SADHANA_CATALOG } from '../data/bhaktamarTraditionalAssignments';
 import { LITURGICAL_STOTRAS, NAMOKAR_CRISIS_PRESCRIPTION } from '../data/liturgicalStotras';
 import { generateRemedies } from '../lib/remedyEngine';
-import { calculateRuleScore } from '../lib/intelligence/ruleScoring';
-import { composeNarrativeBundle } from '../lib/narrativeComposer';
-import DecisionTraceCard from './DecisionTraceCard';
+
+const GRAHA_HI: Record<string, string> = { Mercury: 'बुध', Sun: 'सूर्य', Mars: 'मंगल', Saturn: 'शनि', Rahu: 'राहु', Moon: 'चन्द्र', Jupiter: 'गुरु', Venus: 'शुक्र', Ketu: 'केतु' };
 
 type RemedySubTab = 'samanya' | 'jaap' | 'yantra' | 'puja' | 'tantra';
 
@@ -28,10 +27,6 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
         ? 'bg-white text-orange-900 shadow-sm border border-orange-200' 
         : 'text-orange-700 hover:bg-orange-100/80'
     }`;
-
-  const today = getTodayContext();
-  const decision = calculateRuleScore(profile, today, profile.dominantKarma);
-  const narrative = composeNarrativeBundle(profile, today, decision);
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2 duration-300">
@@ -54,19 +49,15 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
         </button>
       </div>
 
-      <div className="bg-white p-4 sm:p-6 rounded-2xl border border-gray-200 shadow-sm">
+      <div>
         {activeSubTab === 'samanya' && (() => {
           const sadhana = getKarmaSadhana(profile.dominantKarmaEn);
           const combined = generateRemedies(profile);
-          const today = getTodayContext();
-  const decision = calculateRuleScore(profile, today, profile.dominantKarma);
-  const narrative = composeNarrativeBundle(profile, today, decision);
-
-  return (
+          return (
             <div className="space-y-6">
-              <h3 className="text-xl font-bold text-orange-900 border-b border-orange-200 pb-2">दैनिक जैन जीवन-चर्या (आपके प्रबळ कर्म अनुसार)</h3>
+              <h3 className="text-xl font-bold text-orange-900 border-b border-orange-200 pb-2">दैनिक जैन जीवन-चर्या (आपके प्रबल कर्म अनुसार)</h3>
               <p className="text-gray-700">
-                सामान्य उपाय कोई चमत्कार नहीं हैं, बल्कि ये आपके उदय में आए <strong>{profile.dominantKarma}</strong> कर्म की तीव्रता को कम करने के लिए दैनिक जीवन-शैली में सुधार हैं। {sadhana.dailyManifestation}
+                सामान्य उपाय कोई चमत्कार नहीं हैं, बल्कि ये आपके उदय में आए {profile.dominantKarma} कर्म की तीव्रता को कम करने के लिए दैनिक जीवन-शैली में सुधार हैं। {sadhana.dailyManifestation}
               </p>
 
               <div className="grid md:grid-cols-2 gap-6 mt-4">
@@ -99,8 +90,8 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
                 <span className="block text-sm font-bold text-stone-700 uppercase mb-1">सिद्धांत-टिप्पणी (रत्न-धारण पर)</span>
                 <p className="text-stone-800 text-sm leading-relaxed">
                   जैन आगम रत्न-धारण को शमन-उपाय नहीं मानते। रत्न पृथ्वीकाय (स्थावर एकेंद्रिय) जीवों से निकले होते हैं,
-                  अतः इनका खनन/धारण हिंसा का कारक है (मूलाचार, रत्नकरंड श्रावकाचार)। इसलिए यह इंजन आपको केवल
-                  <strong> मंत्र + तप + दान + भावना</strong> के आगम-आधारित उपाय सुझाता है; रत्न या ग्रह-शांति विक्रय वस्तुओं की अनुशंसा नहीं करता।
+                  अतः इनका खनन/धारण हिंसा का कारक है (मूलाचार, रत्नकरंड श्रावकाचार)। इसलिए यह ऐप आपको केवल
+                   मंत्र + तप + दान + भावना के आगम-आधारित उपाय सुझाता है; रत्न या ग्रह-शांति विक्रय वस्तुओं की अनुशंसा नहीं करता।
                 </p>
               </div>
 
@@ -130,7 +121,7 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
                   {combined.bhaktamarPrimary.versePending && (
                     <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-3">
                       इस श्लोक की संस्कृत पंक्ति अभी मुद्रित संस्करण से सत्यापित नहीं है — इसीलिए यहाँ उद्धृत नहीं की गई।
-                      यह इंजन अप्रमाणित पद्य-पाठ नहीं गढ़ता।
+                      यह ऐप अप्रमाणित पद्य-पाठ नहीं गढ़ता।
                     </p>
                   )}
 
@@ -159,12 +150,12 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
 
               {/* Bhaktamar graha-shanti mapping (blueprint §B.4) */}
               <div className="bg-violet-50 p-5 rounded-xl border border-violet-200">
-                <span className="block text-sm font-bold text-violet-700 uppercase mb-3">भक्तामर स्तोत्र — ग्रह-शांति मैपिंग (पारम्परिक)</span>
+                <span className="block text-sm font-bold text-violet-700 uppercase mb-3">भक्तामर स्तोत्र — पारम्परिक ग्रह-सम्बन्ध</span>
                 <div className="space-y-2">
                   {BHAKTAMAR_SADHANA_CATALOG.map(b => (
                     <div key={b.shlokaNumber} className="bg-white p-3 rounded-lg border border-violet-100">
                       <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <span className="font-bold text-sm text-violet-900">श्लोक {b.shlokaNumber} — {b.planetaryTarget === 'All' ? 'सर्व ग्रह' : b.planetaryTarget}</span>
+                        <span className="font-bold text-sm text-violet-900">श्लोक {b.shlokaNumber} — {GRAHA_HI[b.planetaryTarget] ?? 'सर्व ग्रह'}</span>
                         <span className="text-xs font-bold px-2 py-0.5 rounded-full border border-violet-200 bg-white text-violet-700">{b.jaapCount}× जाप</span>
                       </div>
                       <p className="text-xs text-gray-600 mt-1">{b.remedyTarget}</p>
@@ -180,10 +171,10 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
                   <strong>प्रयुक्त व्याख्या (आगम-विधान नहीं):</strong> यह ग्रह-श्लोक सम्बन्ध मानतुंगाचार्य की
                   परम्परागत चिकित्सा-सूची एवं प्रचलित साधक-सामग्री से है — किसी दिगम्बर आगम-ग्रंथ का
                   शब्दशः विधान नहीं। इसे जीवित परम्परा की प्रथा मानें, मूल सिद्धांत नहीं। स्मरण रहे कि
-                  ग्रह <strong>निमित्त</strong> हैं, कारण नहीं — कोई श्लोक ग्रह को नहीं बदलता, वह आपके
+                  ग्रह निमित्त हैं, कारण नहीं — कोई श्लोक ग्रह को नहीं बदलता, वह आपके
                   भाव को बदलता है।
                 </p>
-                <p className="text-[11px] text-violet-700 mt-2">पूर्ण विधि (दिशा/समय/सोमैटिक क्रम) हेतु जाप साधना टैब देखें — वहाँ के पूर्ण प्रवेश प्राथमिक हैं।</p>
+                <p className="text-[11px] text-violet-700 mt-2">पूर्ण विधि (दिशा, समय और क्रम) हेतु जाप साधना टैब देखें।</p>
               </div>
 
               {/* Liturgical remedies (blueprint §B.6) */}
@@ -208,7 +199,7 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
               <div className="bg-white p-5 rounded-xl border border-rose-200 shadow-sm">
                 <span className="block text-sm font-bold text-rose-600 uppercase mb-2">विशेष व्यक्तिगत उपाय ({profile.dominantKarma} कर्म शमन हेतु)</span>
                 <p className="text-gray-800 font-medium text-sm leading-relaxed">{combined.karmaRemedy}</p>
-                <p className="text-rose-800 text-sm mt-2">{narrative.karmaManifestation}</p>
+                <p className="text-rose-800 text-sm mt-2">{sadhana.dailyManifestation}</p>
                 <div className="mt-4 grid sm:grid-cols-2 gap-4">
                   <div className="bg-rose-50 p-3 rounded-lg border border-rose-100">
                     <span className="block text-[11px] font-bold text-rose-500 uppercase mb-1">यंत्र / मंडल स्थापना</span>
@@ -224,7 +215,6 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
                 </p>
               </div>
 
-              <DecisionTraceCard decision={decision} compact />
             </div>
           );
         })()}

@@ -40,7 +40,7 @@
 
 import { generateUserProfile, AnalysisSynthesizer, BirthFormData, type UserProfile } from '../src/lib/analysisSynthesizer';
 import { getTodayContext } from '../src/lib/analysisSynthesizer';
-import { generatePredictions } from '../src/lib/predictionEngine';
+import { getReading } from '../src/lib/reading';
 import { generateRemedies } from '../src/lib/remedyEngine';
 import { readFileSync, readdirSync } from 'node:fs';
 import { NAVAGRAHA_VIDHAN } from '../src/data/navagrahaVidhan';
@@ -57,6 +57,17 @@ import {
 
 const N = Number(process.env.DOCTRINE_N ?? 400);
 const errors: string[] = [];
+/** Every Hindi sentence of the chart reading, as the person sees it. */
+const readingText = (p: UserProfile): string => {
+  const out: string[] = [];
+  const walk = (v: unknown): void => {
+    if (!v || typeof v !== 'object') return;
+    if ('hi' in v && typeof v.hi === 'string') out.push(v.hi);
+    else Object.values(v).forEach(walk);
+  };
+  walk(getReading(p));
+  return out.join('। ');
+};
 let checks = 0;
 
 function violation(rule: string, detail: string) {
@@ -184,11 +195,9 @@ for (let i = 0; i < N; i++) {
     violation('D-render', `${ctx}: generateTodaysMessage threw — ${(e as Error).message}`);
   }
   try {
-    for (const p of generatePredictions(profile)) {
-      surfaces.push([`prediction:${p.domain}`, `${p.prediction}`]);
-    }
+    surfaces.push(['reading', readingText(profile)]);
   } catch (e) {
-    violation('D-render', `${ctx}: generatePredictions threw — ${(e as Error).message}`);
+    violation('D-render', `${ctx}: getReading threw — ${(e as Error).message}`);
   }
 
   let remedies;
@@ -688,7 +697,7 @@ for (let i = 0; i < N; i++) {
       /(रोग|बीमारी)[^।]{0,30}(दूर\s*होगा|ठीक\s*होगा|नष्ट\s*होगा)/,
     ];
     for (const p of auditCharts) {
-      const text = generatePredictions(p).map((x) => x.prediction).join(' ');
+      const text = readingText(p);
       for (const re of ASSURANCE) {
         checks++;
         const m = text.match(re);

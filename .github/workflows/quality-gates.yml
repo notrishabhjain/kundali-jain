@@ -93,6 +93,15 @@ jobs:
       - name: Parva calendar guard
         run: npm run check:calendar
 
+      - name: Readings guard
+        run: npm run check:readings
+
+      - name: English guard
+        run: npm run check:english
+
+      - name: Readability guard
+        run: npm run check:ui
+
       - name: Production build
         run: npm run build
 
@@ -129,5 +138,8 @@ jobs:
             echo "| Entropy guard | ✅ |"
             echo "| Panchang back-test | ✅ |"
             echo "| Doctrinal constraint guard | ✅ |"
+            echo "| Readings | ✅ |"
+            echo "| English on every screen | ✅ |"
+            echo "| Readable colours | ✅ |"
             echo "| Build (vite) | ✅ |"
           } >> "$GITHUB_STEP_SUMMARY"

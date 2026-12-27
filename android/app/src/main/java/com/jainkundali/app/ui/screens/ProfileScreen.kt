@@ -5,7 +5,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -13,8 +12,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.jainkundali.app.ui.components.Panel
+import com.jainkundali.app.ui.components.ScreenBar
+import com.jainkundali.app.ui.i18n.RecitedText
+import com.jainkundali.app.ui.i18n.Text
+import com.jainkundali.app.ui.i18n.tr
 import com.jainkundali.app.data.entities.ProfileEntity
-import com.jainkundali.app.ui.theme.NeoPopCard
 import com.jainkundali.app.ui.viewmodels.ProfileViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -22,30 +25,20 @@ import com.jainkundali.app.ui.viewmodels.ProfileViewModel
 fun ProfileScreen(
     viewModel: ProfileViewModel,
     onNavigateBack: () -> Unit,
-    onNavigateToForm: () -> Unit
+    onOpenProfile: (ProfileEntity) -> Unit,
+    onProfileRemoved: () -> Unit,
+    onNewProfile: () -> Unit
 ) {
     val profiles by viewModel.profiles.collectAsState(initial = emptyList())
     val selectedProfileId by viewModel.selectedProfileId.collectAsState()
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("प्रोफ़ाइल") },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "वापस")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            )
+            ScreenBar("प्रोफ़ाइल", onNavigateBack)
         },
         floatingActionButton = {
-            FloatingActionButton(onClick = onNavigateToForm) {
-                Icon(Icons.Default.Add, contentDescription = "नई कुंडली बनाएं")
+            FloatingActionButton(onClick = onNewProfile) {
+                Icon(Icons.Default.Add, contentDescription = tr("नई कुंडली बनाएं"))
             }
         }
     ) { padding ->
@@ -60,13 +53,13 @@ fun ProfileScreen(
                     Text(
                         text = "कोई प्रोफ़ाइल नहीं है",
                         style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "नई कुंडली बनाने के लिए + बटन दबाएं",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -80,8 +73,11 @@ fun ProfileScreen(
                     ProfileCard(
                         profile = profile,
                         isActive = profile.id == selectedProfileId,
-                        onSelect = { viewModel.selectProfile(profile.id) },
-                        onDelete = { viewModel.deleteProfile(profile) }
+                        onSelect = { viewModel.selectProfile(profile.id); onOpenProfile(profile) },
+                        onDelete = {
+                            viewModel.deleteProfile(profile)
+                            if (profile.id == selectedProfileId) onProfileRemoved()
+                        }
                     )
                 }
             }
@@ -98,10 +94,10 @@ private fun ProfileCard(
 ) {
     var showDeleteDialog by remember { mutableStateOf(false) }
 
-    NeoPopCard(
+    Panel(
         modifier = Modifier.fillMaxWidth(),
         onClick = onSelect,
-        backgroundColor = if (isActive) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
+        color = if (isActive) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surface
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -109,7 +105,7 @@ private fun ProfileCard(
         ) {
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
+                    androidx.compose.material3.Text(
                         text = profile.name,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
@@ -126,19 +122,19 @@ private fun ProfileCard(
                 Text(
                     text = "जन्म: ${profile.dateOfBirth}",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "स्थान: ${profile.birthPlace}",
+                    text = profile.birthPlace,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
             IconButton(onClick = { showDeleteDialog = true }) {
                 Icon(
                     Icons.Default.Delete,
-                    contentDescription = "हटाएं",
+                    contentDescription = tr("हटाएं"),
                     tint = MaterialTheme.colorScheme.error
                 )
             }
@@ -149,7 +145,10 @@ private fun ProfileCard(
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
             title = { Text("प्रोफ़ाइल हटाएं?") },
-            text = { Text("क्या आप ${profile.name} की प्रोफ़ाइल हटाना चाहते हैं?") },
+            text = { Column {
+                androidx.compose.material3.Text(profile.name, fontWeight = FontWeight.Bold)
+                Text("क्या आप यह प्रोफ़ाइल हटाना चाहते हैं?")
+            } },
             confirmButton = {
                 TextButton(onClick = {
                     onDelete()

@@ -36,14 +36,14 @@ class CrashActivity : Activity() {
         }
 
         val title = TextView(this).apply {
-            text = "क्षमा करें — कुछ त्रुटि हुई"
+            text = "क्षमा करें, कुछ त्रुटि हुई\nSorry, something went wrong"
             textSize = 20f
             setTextColor(Color.parseColor("#7A1F1F"))
             setTypeface(typeface, Typeface.BOLD)
         }
 
         val subtitle = TextView(this).apply {
-            text = "कृपया नीचे का विवरण कॉपी करके डेवलपर को भेजें ताकि इसे स्थायी रूप से ठीक किया जा सके।"
+            text = "कृपया नीचे का विवरण कॉपी करके डेवलपर को भेजें।\nPlease copy the details below and send them to the developer."
             textSize = 14f
             setTextColor(Color.parseColor("#333333"))
             setPadding(0, 20, 0, 20)
@@ -59,16 +59,16 @@ class CrashActivity : Activity() {
         val scroll = ScrollView(this).apply { addView(traceView) }
 
         val copyButton = Button(this).apply {
-            text = "विवरण कॉपी करें"
+            text = "कॉपी करें / Copy"
             setOnClickListener {
                 val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                 clipboard.setPrimaryClip(ClipData.newPlainText("JainKundali crash", trace))
-                Toast.makeText(this@CrashActivity, "कॉपी हो गया", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@CrashActivity, "कॉपी हो गया / Copied", Toast.LENGTH_SHORT).show()
             }
         }
 
         val restartButton = Button(this).apply {
-            text = "ऐप पुनः प्रारंभ करें"
+            text = "फिर खोलें / Restart"
             setOnClickListener {
                 val launch = packageManager.getLaunchIntentForPackage(packageName)
                 if (launch != null) {

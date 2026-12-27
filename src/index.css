@@ -1,102 +1,293 @@
 @import "tailwindcss";
+@import "@fontsource-variable/noto-sans-devanagari";
 
 @theme {
-  --color-amber-50: #fffbeb;
-  --color-amber-100: #fef3c7;
-  --color-amber-200: #fde68a;
-  --color-amber-300: #fcd34d;
-  --color-amber-400: #fbbf24;
-  --color-amber-500: #f59e0b;
-  --color-amber-600: #d97706;
-  --color-amber-700: #b45309;
-  --color-amber-800: #92400e;
-  --color-amber-900: #78350f;
-  --color-amber-950: #451a03;
+  /* One warm neutral, one saffron, one brick, one ink-blue and one leaf green.
+     Every hue the components name resolves to one of these five, and every text
+     shade from 400 up clears 4.5:1 on white. Checked by check-ui. */
+  --font-sans: "Noto Sans Devanagari Variable", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-serif: "Noto Sans Devanagari Variable", "Noto Sans Devanagari", system-ui, sans-serif;
 
-  --color-orange-50: #fff7ed;
-  --color-orange-100: #ffedd5;
-  --color-orange-200: #fed7aa;
-  --color-orange-300: #fdba74;
-  --color-orange-400: #fb923c;
-  --color-orange-500: #f97316;
-  --color-orange-600: #ea580c;
-  --color-orange-700: #c2410c;
-  --color-orange-800: #9a3412;
-  --color-orange-900: #7c2d12;
-  --color-orange-950: #431407;
+  /* Devanagari carries marks above and below the line and needs the room. */
+  --text-xs: 0.8125rem;   --text-xs--line-height: 1.6;
+  --text-sm: 0.9375rem;   --text-sm--line-height: 1.7;
+  --text-base: 1.0625rem; --text-base--line-height: 1.75;
+  --text-lg: 1.1875rem;   --text-lg--line-height: 1.65;
+  --text-xl: 1.3125rem;   --text-xl--line-height: 1.5;
+  --text-2xl: 1.5rem;     --text-2xl--line-height: 1.45;
+  --text-3xl: 1.8125rem;  --text-3xl--line-height: 1.4;
 
-  --color-slate-50: #f8fafc;
-  --color-slate-100: #f1f5f9;
-  --color-slate-200: #e2e8f0;
-  --color-slate-300: #cbd5e1;
-  --color-slate-400: #94a3b8;
-  --color-slate-500: #64748b;
-  --color-slate-600: #475569;
-  --color-slate-700: #334155;
-  --color-slate-800: #1e293b;
-  --color-slate-900: #0f172a;
-  --color-slate-950: #020617;
-
-  --color-indigo-50: #eef2ff;
-  --color-indigo-100: #e0e7ff;
-  --color-indigo-200: #c7d2fe;
-  --color-indigo-300: #a5b4fc;
-  --color-indigo-400: #818cf8;
-  --color-indigo-500: #6366f1;
-  --color-indigo-600: #4f46e5;
-  --color-indigo-700: #4338ca;
-  --color-indigo-800: #3730a3;
-  --color-indigo-900: #312e81;
-  --color-indigo-950: #1e1b4b;
-
-  --color-rose-50: #fff1f2;
-  --color-rose-100: #ffe4e6;
-  --color-rose-200: #fecdd3;
-  --color-rose-300: #fda4af;
-  --color-rose-400: #fb7185;
-  --color-rose-500: #f43f5e;
-  --color-rose-600: #e11d48;
-  --color-rose-700: #be123c;
-  --color-rose-800: #9f1239;
-  --color-rose-900: #881337;
-  --color-rose-950: #4c0519;
-  
-  --color-red-50: #fef2f2;
-  --color-red-100: #fee2e2;
-  --color-red-200: #fecaca;
-  --color-red-300: #fca5a5;
-  --color-red-400: #f87171;
-  --color-red-500: #ef4444;
-  --color-red-600: #dc2626;
-  --color-red-700: #b91c1c;
-  --color-red-800: #991b1b;
-  --color-red-900: #7f1d1d;
-  --color-red-950: #450a0a;
-
-  --color-emerald-50: #ecfdf5;
-  --color-emerald-100: #d1fae5;
-  --color-emerald-200: #a7f3d0;
-  --color-emerald-300: #6ee7b7;
-  --color-emerald-400: #34d399;
-  --color-emerald-500: #10b981;
-  --color-emerald-600: #059669;
-  --color-emerald-700: #047857;
-  --color-emerald-800: #065f46;
-  --color-emerald-900: #064e3b;
-  --color-emerald-950: #022c22;
-  
-  --color-gray-50: #f9fafb;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
-  --color-gray-950: #030712;
+  --color-gray-50: #faf7f2;
+  --color-gray-100: #f3ede4;
+  --color-gray-200: #e6dccd;
+  --color-gray-300: #d3c5b1;
+  --color-gray-400: #7a6a58;
+  --color-gray-500: #6b5c4b;
+  --color-gray-600: #574a3c;
+  --color-gray-700: #44392e;
+  --color-gray-800: #302820;
+  --color-gray-900: #1f1a14;
+  --color-gray-950: #14100c;
+  --color-slate-50: #faf7f2;
+  --color-slate-100: #f3ede4;
+  --color-slate-200: #e6dccd;
+  --color-slate-300: #d3c5b1;
+  --color-slate-400: #7a6a58;
+  --color-slate-500: #6b5c4b;
+  --color-slate-600: #574a3c;
+  --color-slate-700: #44392e;
+  --color-slate-800: #302820;
+  --color-slate-900: #1f1a14;
+  --color-slate-950: #14100c;
+  --color-zinc-50: #faf7f2;
+  --color-zinc-100: #f3ede4;
+  --color-zinc-200: #e6dccd;
+  --color-zinc-300: #d3c5b1;
+  --color-zinc-400: #7a6a58;
+  --color-zinc-500: #6b5c4b;
+  --color-zinc-600: #574a3c;
+  --color-zinc-700: #44392e;
+  --color-zinc-800: #302820;
+  --color-zinc-900: #1f1a14;
+  --color-zinc-950: #14100c;
+  --color-stone-50: #faf7f2;
+  --color-stone-100: #f3ede4;
+  --color-stone-200: #e6dccd;
+  --color-stone-300: #d3c5b1;
+  --color-stone-400: #7a6a58;
+  --color-stone-500: #6b5c4b;
+  --color-stone-600: #574a3c;
+  --color-stone-700: #44392e;
+  --color-stone-800: #302820;
+  --color-stone-900: #1f1a14;
+  --color-stone-950: #14100c;
+  --color-neutral-50: #faf7f2;
+  --color-neutral-100: #f3ede4;
+  --color-neutral-200: #e6dccd;
+  --color-neutral-300: #d3c5b1;
+  --color-neutral-400: #7a6a58;
+  --color-neutral-500: #6b5c4b;
+  --color-neutral-600: #574a3c;
+  --color-neutral-700: #44392e;
+  --color-neutral-800: #302820;
+  --color-neutral-900: #1f1a14;
+  --color-neutral-950: #14100c;
+  --color-amber-50: #fff8ec;
+  --color-amber-100: #fdeccf;
+  --color-amber-200: #f8d9a8;
+  --color-amber-300: #efbe75;
+  --color-amber-400: #c97a1f;
+  --color-amber-500: #ad5c0c;
+  --color-amber-600: #99500c;
+  --color-amber-700: #83420a;
+  --color-amber-800: #6b3409;
+  --color-amber-900: #522707;
+  --color-amber-950: #371904;
+  --color-orange-50: #fff8ec;
+  --color-orange-100: #fdeccf;
+  --color-orange-200: #f8d9a8;
+  --color-orange-300: #efbe75;
+  --color-orange-400: #c97a1f;
+  --color-orange-500: #ad5c0c;
+  --color-orange-600: #99500c;
+  --color-orange-700: #83420a;
+  --color-orange-800: #6b3409;
+  --color-orange-900: #522707;
+  --color-orange-950: #371904;
+  --color-yellow-50: #fff8ec;
+  --color-yellow-100: #fdeccf;
+  --color-yellow-200: #f8d9a8;
+  --color-yellow-300: #efbe75;
+  --color-yellow-400: #c97a1f;
+  --color-yellow-500: #ad5c0c;
+  --color-yellow-600: #99500c;
+  --color-yellow-700: #83420a;
+  --color-yellow-800: #6b3409;
+  --color-yellow-900: #522707;
+  --color-yellow-950: #371904;
+  --color-rose-50: #fdf3f0;
+  --color-rose-100: #fae1da;
+  --color-rose-200: #f2c4b8;
+  --color-rose-300: #e49c8a;
+  --color-rose-400: #c2553f;
+  --color-rose-500: #b5432e;
+  --color-rose-600: #9c3422;
+  --color-rose-700: #82291a;
+  --color-rose-800: #6a2115;
+  --color-rose-900: #521a11;
+  --color-rose-950: #370f09;
+  --color-red-50: #fdf3f0;
+  --color-red-100: #fae1da;
+  --color-red-200: #f2c4b8;
+  --color-red-300: #e49c8a;
+  --color-red-400: #c2553f;
+  --color-red-500: #b5432e;
+  --color-red-600: #9c3422;
+  --color-red-700: #82291a;
+  --color-red-800: #6a2115;
+  --color-red-900: #521a11;
+  --color-red-950: #370f09;
+  --color-pink-50: #fdf3f0;
+  --color-pink-100: #fae1da;
+  --color-pink-200: #f2c4b8;
+  --color-pink-300: #e49c8a;
+  --color-pink-400: #c2553f;
+  --color-pink-500: #b5432e;
+  --color-pink-600: #9c3422;
+  --color-pink-700: #82291a;
+  --color-pink-800: #6a2115;
+  --color-pink-900: #521a11;
+  --color-pink-950: #370f09;
+  --color-fuchsia-50: #fdf3f0;
+  --color-fuchsia-100: #fae1da;
+  --color-fuchsia-200: #f2c4b8;
+  --color-fuchsia-300: #e49c8a;
+  --color-fuchsia-400: #c2553f;
+  --color-fuchsia-500: #b5432e;
+  --color-fuchsia-600: #9c3422;
+  --color-fuchsia-700: #82291a;
+  --color-fuchsia-800: #6a2115;
+  --color-fuchsia-900: #521a11;
+  --color-fuchsia-950: #370f09;
+  --color-indigo-50: #f3f3fa;
+  --color-indigo-100: #e4e4f2;
+  --color-indigo-200: #cbcbe4;
+  --color-indigo-300: #a8a8cf;
+  --color-indigo-400: #6c6ca4;
+  --color-indigo-500: #565692;
+  --color-indigo-600: #45457c;
+  --color-indigo-700: #383866;
+  --color-indigo-800: #2d2d52;
+  --color-indigo-900: #232342;
+  --color-indigo-950: #17172c;
+  --color-violet-50: #f3f3fa;
+  --color-violet-100: #e4e4f2;
+  --color-violet-200: #cbcbe4;
+  --color-violet-300: #a8a8cf;
+  --color-violet-400: #6c6ca4;
+  --color-violet-500: #565692;
+  --color-violet-600: #45457c;
+  --color-violet-700: #383866;
+  --color-violet-800: #2d2d52;
+  --color-violet-900: #232342;
+  --color-violet-950: #17172c;
+  --color-purple-50: #f3f3fa;
+  --color-purple-100: #e4e4f2;
+  --color-purple-200: #cbcbe4;
+  --color-purple-300: #a8a8cf;
+  --color-purple-400: #6c6ca4;
+  --color-purple-500: #565692;
+  --color-purple-600: #45457c;
+  --color-purple-700: #383866;
+  --color-purple-800: #2d2d52;
+  --color-purple-900: #232342;
+  --color-purple-950: #17172c;
+  --color-blue-50: #f3f3fa;
+  --color-blue-100: #e4e4f2;
+  --color-blue-200: #cbcbe4;
+  --color-blue-300: #a8a8cf;
+  --color-blue-400: #6c6ca4;
+  --color-blue-500: #565692;
+  --color-blue-600: #45457c;
+  --color-blue-700: #383866;
+  --color-blue-800: #2d2d52;
+  --color-blue-900: #232342;
+  --color-blue-950: #17172c;
+  --color-sky-50: #f3f3fa;
+  --color-sky-100: #e4e4f2;
+  --color-sky-200: #cbcbe4;
+  --color-sky-300: #a8a8cf;
+  --color-sky-400: #6c6ca4;
+  --color-sky-500: #565692;
+  --color-sky-600: #45457c;
+  --color-sky-700: #383866;
+  --color-sky-800: #2d2d52;
+  --color-sky-900: #232342;
+  --color-sky-950: #17172c;
+  --color-emerald-50: #f0f7f1;
+  --color-emerald-100: #dcecdf;
+  --color-emerald-200: #bcd9c1;
+  --color-emerald-300: #91bf9a;
+  --color-emerald-400: #4b8558;
+  --color-emerald-500: #3a7a4a;
+  --color-emerald-600: #2e663c;
+  --color-emerald-700: #265431;
+  --color-emerald-800: #1f4428;
+  --color-emerald-900: #193620;
+  --color-emerald-950: #0f2214;
+  --color-green-50: #f0f7f1;
+  --color-green-100: #dcecdf;
+  --color-green-200: #bcd9c1;
+  --color-green-300: #91bf9a;
+  --color-green-400: #4b8558;
+  --color-green-500: #3a7a4a;
+  --color-green-600: #2e663c;
+  --color-green-700: #265431;
+  --color-green-800: #1f4428;
+  --color-green-900: #193620;
+  --color-green-950: #0f2214;
+  --color-teal-50: #f0f7f1;
+  --color-teal-100: #dcecdf;
+  --color-teal-200: #bcd9c1;
+  --color-teal-300: #91bf9a;
+  --color-teal-400: #4b8558;
+  --color-teal-500: #3a7a4a;
+  --color-teal-600: #2e663c;
+  --color-teal-700: #265431;
+  --color-teal-800: #1f4428;
+  --color-teal-900: #193620;
+  --color-teal-950: #0f2214;
+  --color-cyan-50: #f0f7f1;
+  --color-cyan-100: #dcecdf;
+  --color-cyan-200: #bcd9c1;
+  --color-cyan-300: #91bf9a;
+  --color-cyan-400: #4b8558;
+  --color-cyan-500: #3a7a4a;
+  --color-cyan-600: #2e663c;
+  --color-cyan-700: #265431;
+  --color-cyan-800: #1f4428;
+  --color-cyan-900: #193620;
+  --color-cyan-950: #0f2214;
+  --color-lime-50: #f0f7f1;
+  --color-lime-100: #dcecdf;
+  --color-lime-200: #bcd9c1;
+  --color-lime-300: #91bf9a;
+  --color-lime-400: #4b8558;
+  --color-lime-500: #3a7a4a;
+  --color-lime-600: #2e663c;
+  --color-lime-700: #265431;
+  --color-lime-800: #1f4428;
+  --color-lime-900: #193620;
+  --color-lime-950: #0f2214;
 }
+
+/* Letter-spacing pulls Devanagari conjuncts and matras apart, so it is off. */
+[class*="tracking-"], .uppercase { letter-spacing: 0 !important; }
+
+/* The smallest label sizes were unreadable on a phone. */
+.text-\[8px\], .text-\[9px\], .text-\[10px\], .text-\[11px\] { font-size: 0.8125rem; line-height: 1.55; }
+/* Pale text shades are for tints, not for words. */
+.text-gray-300, .text-slate-300, .text-gray-400, .text-slate-400, .text-orange-400, .text-amber-400,
+.text-violet-400, .text-rose-400 { color: var(--color-gray-500); }
+
+html { background: #faf7f2; }
+body { color: var(--color-gray-800); font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+p, li { overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid var(--color-orange-500); outline-offset: 2px; }
+
+@layer components {
+  .card { background: #fff; border: 1px solid var(--color-gray-200); border-radius: 1rem; padding: 1.125rem; }
+  @media (min-width: 640px) { .card { padding: 1.5rem; } }
+  .card-title { font-size: 1.1875rem; line-height: 1.5; font-weight: 700; color: var(--color-gray-900); }
+  .muted { color: var(--color-gray-600); font-size: 0.9375rem; line-height: 1.7; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px;
+    padding: .5rem 1rem; border-radius: .75rem; font-weight: 600; font-size: .9375rem; }
+  .btn-primary { background: var(--color-rose-800); color: #fff; }
+  .btn-primary:hover { background: var(--color-rose-900); }
+  .btn-quiet { background: #fff; color: var(--color-gray-800); border: 1px solid var(--color-gray-300); }
+  .btn-quiet:hover { background: var(--color-gray-100); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
@@ -253,3 +444,5 @@
   width: 20rem !important;
   min-width: 20rem !important;
 }
+/* The Android app's dark setting. The report is captured below this element, so it stays white. */
+html.dark { background: #fff; filter: invert(1) hue-rotate(180deg); }

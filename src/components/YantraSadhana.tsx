@@ -48,23 +48,23 @@ const siddhachakraYantra: YantraData = {
   subtitle: 'सर्व कर्म विलय की भावना एवं सिद्ध आराधना',
   structure: [
     {
-      name: 'नव पद (Nine Positions)',
+      name: 'नव पद',
       description: 'दिगम्बर परंपरा में: पाँच परमेष्ठी + रत्नत्रय + तप = नव पद',
       items: [
-        'केंद्र: अरिहंत (Center — highest position)',
-        'ऊपर: सिद्ध (Top — North)',
-        'दाहिने: आचार्य (Right — East)',
-        'नीचे: उपाध्याय (Bottom — South)',
-        'बाएँ: साधु (Left — West)',
-        'ऊपर-दाहिना कोना: सम्यग्दर्शन (Right Vision)',
-        'नीचे-दाहिना कोना: सम्यग्ज्ञान (Right Knowledge)',
-        'नीचे-बाँया कोना: सम्यक्चारित्र (Right Conduct)',
-        'ऊपर-बाँया कोना: सम्यक्तप (Right Penance)'
+        'केंद्र: अरिहंत',
+        'ऊपर: सिद्ध',
+        'दाहिने: आचार्य',
+        'नीचे: उपाध्याय',
+        'बाएँ: साधु',
+        'ऊपर-दाहिना कोना: सम्यग्दर्शन',
+        'नीचे-दाहिना कोना: सम्यग्ज्ञान',
+        'नीचे-बाँया कोना: सम्यक्चारित्र',
+        'ऊपर-बाँया कोना: सम्यक्तप'
       ]
     },
     {
-      name: 'यंत्र की परतें (Circles/Valaya)',
-      description: 'यंत्र का बाह्य आवरण और आध्यात्मिक सुरक्षा घेरा',
+      name: 'यंत्र की परतें',
+      description: 'यंत्र का बाह्य आवरण',
       items: [
         '१. केंद्र: नव पद',
         '२. प्रथम पंखुड़ियाँ: 8 अष्टमंगल (शुभ चिह्न)',
@@ -79,31 +79,31 @@ const siddhachakraYantra: YantraData = {
     }
   ],
   pratishtha: {
-    timing: 'पंचमी, दशमी, पूर्णिमा (शुक्ल पक्ष में), कोई तीर्थंकर कल्याणक की तिथि, पर्युषण / दस लक्षण काल',
+    timing: 'पंचमी, दशमी, पूर्णिमा (शुक्ल पक्ष में), कोई तीर्थंकर कल्याणक की तिथि, दस लक्षण काल',
     bestDays: 'सोमवार, बुधवार, शुक्रवार',
     bestNakshatra: 'रोहिणी, उत्तरा फाल्गुनी, उत्तराषाढ़ा',
     steps: [
       {
         name: 'पूर्व तैयारी',
-        action: 'स्वयं स्नान करें, श्वेत वस्त्र धारण करें। पूजन स्थान को गंगाजल (या शुद्ध जल) से शुद्ध करें। यंत्र को नए लाल/पीले वस्त्र पर रखें।'
+        action: 'स्वयं स्नान करें, श्वेत वस्त्र धारण करें। पूजन स्थान को प्रासुक जल से शुद्ध करें। यंत्र को नए लाल/पीले वस्त्र पर रखें।'
       },
       {
-        name: 'आह्वान (Invocation)',
+        name: 'आह्वान',
         action: 'तीन लौंग दोनों हथेलियों के बीच बंद कमल की आकृति में लेकर आकाश से आह्वान करें और लौंगों को यंत्र पर रखें।',
         mantra: 'ॐ ह्रीं नव-पद-परमेष्ठि-रूप-सिद्धचक्र-यंत्राय आगच्छ आगच्छ नमः'
       },
       {
-        name: 'स्थापना (Establishment)',
+        name: 'स्थापना',
         action: 'यंत्र को ऊँचे आसन पर स्थापित करें।',
         mantra: 'ॐ ह्रीं सिद्धचक्र-यंत्र-महायंत्राय स्थापनाय नमः'
       },
       {
-        name: 'सन्निधिकरण (Presence)',
+        name: 'सन्निधिकरण',
         action: 'यह भाव करें कि यंत्र अब आपके हृदय में भी स्थापित हो गया।',
         mantra: 'ॐ ह्रीं सिद्धचक्र-महायंत्राय सन्निधानाय नमः'
       },
       {
-        name: 'अष्ट-दव्य पूजन',
+        name: 'अष्ट-द्रव्य पूजन',
         action: 'जल, चंदन, अक्षत, पुष्प, नैवेद्य, दीप, धूप, फल से क्रमशः पूजन करें।',
         mantra: 'ॐ ह्रीं जलं/चंदनं निर्वपामि स्वाहा'
       },
@@ -134,7 +134,7 @@ const siddhachakraYantra: YantraData = {
       'सिद्धचक्र स्तवन (यदि जानते हों)',
       'क्षमापना और प्रणाम'
     ],
-    special: 'प्रत्येक पंचमी को (पाँचों नव-पद पद में "पाँच" का महत्व देखते हुए) विशेष पूजा करें।'
+    special: 'प्रत्येक पंचमी को विशेष पूजा करें।'
   },
   sadhanaPlan: {
     title: 'सिद्धचक्र साधना — अष्टाह्निका पर्व (८ दिन)',
@@ -155,7 +155,7 @@ const siddhachakraYantra: YantraData = {
   },
   karmaConnections: [
     { pad: 'अरिहंत पद', karma: 'ज्ञानावरणीय + दर्शनावरणीय' },
-    { pad: 'सिद्ध पद', karma: 'आयुष्य + गोत्र (अगले जन्म पर प्रभाव)' },
+    { pad: 'सिद्ध पद', karma: 'आयुष्य + गोत्र' },
     { pad: 'आचार्य पद', karma: 'चारित्र मोहनीय' },
     { pad: 'उपाध्याय पद', karma: 'ज्ञानावरणीय' },
     { pad: 'साधु पद', karma: 'अंतराय' },
@@ -175,10 +175,10 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
       {(!part || part === 1) && (
         <>
           <div className="mb-6 text-gray-800 leading-relaxed bg-orange-50/50 p-6 rounded-xl border border-orange-100">
-        <h2 className="text-xl font-bold text-orange-900 mb-3">यंत्र साधना: आध्यात्मिक ऊर्जा का केंद्र</h2>
+        <h2 className="text-xl font-bold text-orange-900 mb-3">यंत्र साधना: ध्यान का आलम्बन</h2>
         <p>
-          जैन धर्म में यंत्र कोई तांत्रिक जादू-टोना नहीं है। यह आध्यात्मिक शक्तियों की ज्यामितीय संरचना (Geometric Structure) है। 
-          यंत्र में प्रतिष्ठित परमेष्ठी और गुण आपके अंतरंग गुणों को जागृत करने के लिए एक आलंबन (Support) का कार्य करते हैं। 
+          जैन धर्म में यंत्र कोई तांत्रिक जादू-टोना नहीं है। यह आध्यात्मिक शक्तियों की ज्यामितीय संरचना है। 
+          यंत्र में प्रतिष्ठित परमेष्ठी और गुण आपके अंतरंग गुणों को जागृत करने के लिए एक आलंबन का कार्य करते हैं। 
           सिद्धचक्र यंत्र दिगम्बर परंपरा का सर्वोच्च यंत्र है, जो सीधे आपके अष्ट-कर्मों (विशेषकर {profile.dominantKarma}) पर प्रहार कर आत्म-विशुद्धि का मार्ग प्रशस्त करता है।
         </p>
       </div>
@@ -223,7 +223,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
             <div>
               <h4 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
                 <Info className="text-amber-500" /> 
-                नव-पद एवं कर्म-निर्जरा (Why it works)
+                नव-पद एवं कर्म-निर्जरा
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {siddhachakraYantra.karmaConnections.map((conn, idx) => (
@@ -257,7 +257,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
                 {/* Pratishtha Procedure */}
             <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
               <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
-                <h4 className="text-xl font-bold text-amber-900">प्रतिष्ठा विधि (Step-by-Step Installation)</h4>
+                <h4 className="text-xl font-bold text-amber-900">प्रतिष्ठा विधि</h4>
               </div>
               <div className="p-6">
                 <div className="flex flex-wrap gap-4 mb-6">
@@ -377,7 +377,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
                   <span className="text-xs font-bold text-orange-700 uppercase block mb-1">साधना का प्रयोजन</span>
                   <span className="font-medium text-orange-900">{karmaSadhana.yantra.effect}</span>
                   <span className="block text-[11px] text-orange-800 mt-2 leading-relaxed">
-                    यह इस साधना का <strong>प्रयोजन</strong> है, प्रतिफल की गारंटी नहीं। यंत्र-विधि जीवित
+                    यह इस साधना का प्रयोजन है, प्रतिफल की गारंटी नहीं। यंत्र-विधि जीवित
                     परम्परा से है; इसकी प्रतिष्ठा-परम्परा एवं मूल ग्रंथ-प्रमाण यहाँ उपलब्ध नहीं। फल
                     भाव-शुद्धि और पुरुषार्थ के अधीन है — किसी यंत्र के आकार, धातु या दिशा के नहीं।
                   </span>
@@ -385,8 +385,8 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
                 <div className="bg-white rounded-lg border border-amber-100 p-4">
                   <span className="text-xs font-bold text-amber-600 uppercase block mb-1">जन्म-नक्षत्र तीर्थंकर यंत्र</span>
                   <p className="text-sm text-gray-700">
-                    श्री <strong>{profile.tirthankarAffinity}</strong> भगवान का यंत्र। भोजपत्र पर अष्टगंध से निर्माण।
-                    वर्तमान <strong>{profile.currentDasha?.lord_hindi}</strong> दशा में रक्षण हेतु।
+                    श्री {profile.tirthankarAffinity} भगवान का यंत्र। भोजपत्र पर अष्टगंध से निर्माण।
+                    वर्तमान {profile.currentDasha?.lord_hindi} दशा में रक्षण हेतु।
                   </p>
                 </div>
               </div>

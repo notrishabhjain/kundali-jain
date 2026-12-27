@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -18,6 +17,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jainkundali.app.ui.components.Panel
+import com.jainkundali.app.ui.components.ScreenBar
+import com.jainkundali.app.ui.i18n.RecitedText
+import com.jainkundali.app.ui.i18n.Text
+import com.jainkundali.app.ui.i18n.tr
 import com.jainkundali.app.ui.viewmodels.MeditationViewModel
 import com.jainkundali.app.ui.viewmodels.TimerState
 
@@ -46,19 +50,7 @@ fun MeditationTimerScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("ध्यान साधना") },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "वापस")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            )
+            ScreenBar("ध्यान साधना", onNavigateBack)
         }
     ) { padding ->
         Column(

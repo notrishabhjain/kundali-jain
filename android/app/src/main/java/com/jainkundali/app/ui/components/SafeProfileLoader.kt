@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.jainkundali.app.ui.i18n.Text
 import com.jainkundali.app.data.preferences.AppPreferences
 import com.jainkundali.app.data.repository.ProfileRepository
 import com.jainkundali.app.domain.engine.ProfileEngine

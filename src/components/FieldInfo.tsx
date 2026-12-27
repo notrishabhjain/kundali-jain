@@ -74,7 +74,7 @@ export default function FieldInfo({ field, forExport, className = '' }: FieldInf
   // Print/PDF: no interactivity available, so render the whole explanation.
   if (forExport) {
     return (
-      <div className={`mt-2 rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs ${className}`}>
+      <div className={`w-full mt-2 font-normal rounded-lg border border-gray-200 bg-gray-50 p-3 text-xs ${className}`}>
         <div className="flex items-center gap-2 mb-1">
           <span className="font-bold text-gray-800">{d.label}</span>
           <span className={`px-1.5 py-0.5 rounded border text-[10px] font-semibold ${BASIS_STYLE[d.basis]}`}>

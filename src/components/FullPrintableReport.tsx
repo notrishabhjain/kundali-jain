@@ -1,4 +1,6 @@
 import React, { ReactNode } from 'react';
+import Overview from './Overview';
+import LifeReadings from './LifeReadings';
 import VartamanTab from './VartamanTab';
 import BirthChart from './BirthChart';
 import KarmaProfile from './KarmaProfile';
@@ -11,13 +13,11 @@ import VratCalendar from './VratCalendar';
 import TirthaYatra from './TirthaYatra';
 import MuhurtaCalculator from './MuhurtaCalculator';
 import SadhanaDashboard from './SadhanaDashboard';
+import { placeIn } from '../data/cities';
+import { getLang } from '../i18n';
 import { UserProfile } from '../lib/engineFacade';
-import { getTodayContext } from '../lib/engineFacade';
-import { calculateRuleScore } from '../lib/intelligence/ruleScoring';
-import { composeNarrativeBundle } from '../lib/narrativeComposer';
 import { getKarmaSadhana } from '../data/sadhana';
 import { ShieldCheck } from 'lucide-react';
-import DecisionTraceCard from './DecisionTraceCard';
 
 interface Props {
   profile: UserProfile;
@@ -47,7 +47,7 @@ const ReportPage = ({ children, pageNumber, totalPages }: { children: ReactNode,
 
       {/* Footer */}
       {pageNumber && (
-        <div className="absolute bottom-2 left-0 w-full flex justify-between px-8 text-amber-700/60 font-semibold text-sm">
+        <div className="mt-auto pt-6 -mb-4 w-full flex justify-between text-amber-900 font-semibold text-sm">
           <span>दिगम्बर जैन कुण्डली रिपोर्ट</span>
           <span>पृष्ठ {pageNumber} {totalPages && `/ ${totalPages}`}</span>
         </div>
@@ -57,9 +57,6 @@ const ReportPage = ({ children, pageNumber, totalPages }: { children: ReactNode,
 );
 
 const FullPrintableReport = ({ profile, forExport }: Props) => {
-  const today = getTodayContext();
-  const decision = calculateRuleScore(profile, today, profile.dominantKarma);
-  const narrative = composeNarrativeBundle(profile, today, decision);
   return (
     <div className={`${forExport ? 'flex' : 'hidden print:flex'} flex-col bg-white text-black font-sans text-left w-full mx-auto justify-center items-center`} style={{ printColorAdjust: 'exact', WebkitPrintColorAdjust: 'exact', background: '#f1f5f9' }}>
       
@@ -79,7 +76,7 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
              </h2>
              <div className="space-y-6 text-2xl text-amber-950 font-medium">
                <div className="flex justify-between border-b border-amber-100 pb-3"><span className="text-amber-700">नाम:</span> <span>{profile.name}</span></div>
-               <div className="flex justify-between border-b border-amber-100 pb-3"><span className="text-amber-700">जन्म-स्थान:</span> <span>{profile.formData?.place || '-'}</span></div>
+               <div className="flex justify-between border-b border-amber-100 pb-3"><span className="text-amber-700">जन्म-स्थान:</span> <span>{placeIn(profile.formData?.place ?? '-', getLang())}</span></div>
                <div className="flex justify-between border-b border-amber-100 pb-3"><span className="text-amber-700">जन्म-नक्षत्र:</span> <span>{profile.birthNakshatraHindi || profile.birthNakshatra}</span></div>
                <div className="flex justify-between border-b border-amber-100 pb-3"><span className="text-amber-700">नक्षत्र स्वभाव (मुहूर्त):</span> <span>{profile.nakshatraNatureHindi || '-'}</span></div>
                {/* Birth sanctity is printed as its own row, never folded into the
@@ -95,7 +92,7 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
              </div>
           </div>
           
-          <p className="text-amber-700/60 mt-auto pt-20 text-lg font-serif">यह कुण्डली ज्योतिषीय नहीं, अपितु आध्यात्मिक साधना का मार्गदर्शक है।</p>
+          <p className="text-amber-700/60 mt-auto pt-20 text-lg font-serif">ग्रह निमित्त हैं, कर्म आपके अपने हैं। बदलाव आपके पुरुषार्थ से आता है।</p>
         </div>
       </ReportPage>
 
@@ -104,9 +101,9 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
         <div className="py-12 px-8 flex-1 flex flex-col">
           <div className="text-center mb-16">
             <h2 className="text-5xl font-bold text-amber-900 inline-block border-b-4 border-amber-300 pb-4 px-12 relative">
-               <span className="absolute -left-8 top-1/2 -translate-y-1/2 text-2xl text-amber-400">❖</span>
+               <span className="absolute -left-8 top-1/2 -translate-y-1/2 text-2xl text-amber-600">❖</span>
                अनुक्रमणिका
-               <span className="absolute -right-8 top-1/2 -translate-y-1/2 text-2xl text-amber-400">❖</span>
+               <span className="absolute -right-8 top-1/2 -translate-y-1/2 text-2xl text-amber-600">❖</span>
             </h2>
           </div>
           <div className="w-full max-w-3xl mx-auto space-y-6">
@@ -114,7 +111,7 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
               { num: '१', title: 'वर्तमान विश्लेषण', page: '2' },
               { num: '२', title: 'अष्ट-कर्म मंडल', page: '3' },
               { num: '३', title: 'जन्म-नक्षत्र विश्लेषण', page: '5' },
-              { num: '४', title: 'ग्रह एवं योग', page: '6' },
+              { num: '४', title: 'जीवन के क्षेत्र और ग्रह-स्थिति', page: '6' },
               { num: '५', title: 'कर्म मण्डला', page: '8' },
               { num: '६', title: 'दैनिक चर्या एवं जाप', page: '9' },
               { num: '७', title: 'उन्नत जाप साधना भाग १', page: '10' },
@@ -135,7 +132,7 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
               { num: '२२', title: 'निष्कर्ष', page: '26' }
             ].map((item, idx) => (
               <div key={idx} className="flex items-center gap-4 group">
-                <span className="text-xl font-bold text-amber-400 min-w-8">{item.num}.</span>
+                <span className="text-xl font-bold text-amber-700 min-w-8">{item.num}.</span>
                 <span className="text-xl font-bold text-amber-900">{item.title}</span>
                 <div className="flex-1 border-b-2 border-dotted border-amber-200 mt-2 mx-2"></div>
                 <span className="text-xl font-bold text-amber-600">{item.page}</span>
@@ -143,6 +140,10 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
             ))}
           </div>
         </div>
+      </ReportPage>
+
+      <ReportPage>
+        <div className="w-full"><Overview profile={profile} forExport /></div>
       </ReportPage>
 
       <ReportPage pageNumber={2} totalPages={26}>
@@ -162,7 +163,7 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
       </ReportPage>
 
       <ReportPage pageNumber={6} totalPages={26}>
-        <div className="w-full"><BirthChart profile={profile} part={2} /></div>
+        <div className="w-full"><LifeReadings profile={profile} forExport /></div>
       </ReportPage>
 
       {/* Grahas, lagna and bhavas get a page of their own — the table and the
@@ -181,8 +182,8 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
           return (
             <div className="w-full">
               <div className="mb-10 text-center">
-                <h2 className="text-4xl font-bold text-orange-900 border-b-2 border-orange-200 pb-4 inline-block px-8">४. उपाय एवं साधना</h2>
-                <p className="text-xl text-orange-800 mt-4">आपके <strong>{profile.dominantKarma}</strong> कर्म के शमन हेतु अनुशंसित महा-साधनाएँ (विस्तृत)</p>
+                <h2 className="text-4xl font-bold text-orange-900 border-b-2 border-orange-200 pb-4 inline-block px-8">उपाय एवं साधना</h2>
+                <p className="text-xl text-orange-800 mt-4">आपके {profile.dominantKarma} कर्म के शमन हेतु अनुशंसित महा-साधनाएँ (विस्तृत)</p>
               </div>
 
               <div className="space-y-8">
@@ -198,14 +199,10 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
                 </div>
 
                 <div className="bg-amber-50 p-6 rounded-xl border border-amber-200">
-                  <h3 className="text-xl font-bold text-amber-900 mb-3">आज का कर्म-प्रकटन</h3>
-                  <p className="text-lg text-amber-800">{narrative.karmaManifestation}</p>
+                  <h3 className="text-xl font-bold text-amber-900 mb-3">आपके दिन में</h3>
+                  <p className="text-lg text-amber-800">{sadhana.dailyManifestation}</p>
                 </div>
 
-                <div className="space-y-3">
-                  <p className="text-blue-900 text-base">{narrative.coreSummary}</p>
-                  <DecisionTraceCard decision={decision} />
-                </div>
               </div>
             </div>
           );

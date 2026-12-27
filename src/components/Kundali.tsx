@@ -1,5 +1,6 @@
 import React from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import Overview from './Overview';
+import LifeReadings from './LifeReadings';
 import VartamanTab from './VartamanTab';
 import BirthChart from './BirthChart';
 import KarmaProfile from './KarmaProfile';
@@ -10,130 +11,66 @@ import PrintReport from './PrintReport';
 import TirthaYatra from './TirthaYatra';
 import MuhurtaCalculator from './MuhurtaCalculator';
 import SadhanaDashboard from './SadhanaDashboard';
-import { Compass, BarChart2, Scale, Sparkles, Map, Calendar, Printer, Mountain, Clock, Target, AlertCircle } from 'lucide-react';
-import { UserProfile } from '../lib/engineFacade';
-import { generateRemedies } from '../lib/remedyEngine';
-import { getTodayContext } from '../lib/engineFacade';
-import { calculateRuleScore } from '../lib/intelligence/ruleScoring';
-import { composeNarrativeBundle } from '../lib/narrativeComposer';
+import { Calendar, Flower2, LayoutGrid, Sun, UserRound } from 'lucide-react';
+import type { UserProfile } from '../lib/engineFacade';
 import { useKundali } from '../context/KundaliContext';
-import { NeoPopTokens, getPriorityChip } from '../theme/tokens';
 
-type MainTab = 'vartaman' | 'kundali' | 'karma' | 'remedies' | 'dharma' | 'calendar' | 'tirtha' | 'muhurta' | 'sadhana' | 'report';
+type Tab = 'overview' | 'life' | 'vartaman' | 'kundali' | 'karma' | 'remedies' | 'dharma' | 'calendar' | 'tirtha' | 'muhurta' | 'sadhana' | 'report';
 
-interface KundaliProps {
-  profile: UserProfile;
-}
-
-const tabs: { id: MainTab; label: string; icon: React.ReactNode; color: string; bgLight: string }[] = [
-  { id: 'vartaman', label: 'वर्तमान',       icon: <Compass className="w-5 h-5" />,  color: 'bg-amber-600',  bgLight: 'bg-amber-50 text-amber-700' },
-  { id: 'kundali',  label: 'कुण्डली',    icon: <BarChart2 className="w-5 h-5" />, color: 'bg-indigo-600', bgLight: 'bg-indigo-50 text-indigo-700' },
-  { id: 'karma',    label: 'कर्म',              icon: <Scale className="w-5 h-5" />,     color: 'bg-rose-600',   bgLight: 'bg-rose-50 text-rose-700' },
-  { id: 'remedies', label: 'उपाय',           icon: <Sparkles className="w-5 h-5" />,  color: 'bg-orange-600', bgLight: 'bg-orange-50 text-orange-700' },
-  { id: 'dharma',   label: 'धर्म मार्ग', icon: <Map className="w-5 h-5" />,       color: 'bg-emerald-600',bgLight: 'bg-emerald-50 text-emerald-700' },
-  { id: 'calendar', label: 'कैलेंडर',        icon: <Calendar className="w-5 h-5" />,  color: 'bg-blue-600',   bgLight: 'bg-blue-50 text-blue-700' },
-  { id: 'tirtha',   label: 'तीर्थ यात्रा', icon: <Mountain className="w-5 h-5" />,  color: 'bg-teal-600',   bgLight: 'bg-teal-50 text-teal-700' },
-  { id: 'muhurta',  label: 'मुहूर्त',          icon: <Clock className="w-5 h-5" />,     color: 'bg-cyan-600',   bgLight: 'bg-cyan-50 text-cyan-700' },
-  { id: 'sadhana',  label: 'ट्रैकर',        icon: <Target className="w-5 h-5" />,    color: 'bg-yellow-600', bgLight: 'bg-yellow-50 text-yellow-700' },
-  { id: 'report',   label: 'रिपोर्ट',          icon: <Printer className="w-5 h-5" />,   color: 'bg-slate-600',  bgLight: 'bg-slate-50 text-slate-700' },
+/** Five places to go; a place with more than one screen shows them as a row. */
+const GROUPS: { label: string; icon: React.ElementType; tabs: [Tab, string][] }[] = [
+  { label: 'परिचय', icon: UserRound, tabs: [['overview', 'परिचय']] },
+  { label: 'जीवन फल', icon: LayoutGrid, tabs: [['life', 'जीवन के क्षेत्र'], ['kundali', 'कुण्डली विवरण']] },
+  { label: 'वर्तमान', icon: Sun, tabs: [['vartaman', 'वर्तमान']] },
+  { label: 'साधना', icon: Flower2, tabs: [['remedies', 'उपाय'], ['karma', 'कर्म'], ['dharma', 'धर्म मार्ग'], ['sadhana', 'ट्रैकर']] },
+  { label: 'कैलेंडर', icon: Calendar, tabs: [['calendar', 'कैलेंडर'], ['muhurta', 'मुहूर्त'], ['tirtha', 'तीर्थ यात्रा']] },
 ];
 
-export default function Kundali({ profile }: KundaliProps) {
-  const { activeTab: rawTab, setActiveTab } = useKundali();
-  const activeTab = (rawTab as MainTab) || 'vartaman';
-  
-  const remedies = generateRemedies(profile);
-  const today = getTodayContext();
-  const intelligence = calculateRuleScore(profile, today, remedies.primarySadhana);
-  const narrative = composeNarrativeBundle(profile, today, intelligence);
+const VIEWS: Record<Tab, React.ComponentType<{ profile: UserProfile }>> = {
+  overview: Overview, life: LifeReadings, vartaman: VartamanTab, kundali: BirthChart, karma: KarmaProfile, remedies: RemedyTab,
+  dharma: DharmaMarg, calendar: VratCalendar, tirtha: TirthaYatra, muhurta: MuhurtaCalculator, sadhana: SadhanaDashboard, report: PrintReport,
+};
 
-  const chip = getPriorityChip(intelligence.priority);
+export default function Kundali({ profile }: { profile: UserProfile }) {
+  const { activeTab, setActiveTab } = useKundali();
+  const tab: Tab = activeTab in VIEWS ? (activeTab as Tab) : 'overview';
+  const group = GROUPS.find((g) => g.tabs.some(([id]) => id === tab));
+  const View = VIEWS[tab];
+  const go = (id: Tab) => { setActiveTab(id); window.scrollTo({ top: 0 }); };
 
   return (
-    <div className="space-y-6" style={{ borderRadius: NeoPopTokens.radius }}>
+    <div className="pb-24 md:pb-8">
+      <nav aria-label="मुख्य" className="print:hidden fixed md:sticky bottom-0 md:bottom-auto md:top-2 inset-x-0 z-40 md:mb-5 bg-white border-t md:border border-gray-200 md:rounded-2xl md:shadow-sm">
+        <div className="grid grid-cols-5 md:gap-1 md:p-1.5">
+          {GROUPS.map((g) => {
+            const on = g === group;
+            return (
+              <button key={g.label} onClick={() => go(g.tabs[0][0])} aria-current={on ? 'page' : undefined}
+                className={`min-h-16 md:min-h-12 flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[13px] md:text-base font-semibold md:rounded-xl ${on ? 'text-rose-800 md:bg-rose-800 md:text-white' : 'text-gray-700 md:hover:bg-gray-100'}`}>
+                <g.icon className="w-5 h-5" aria-hidden />
+                <span>{g.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      </nav>
 
-      {/* Gandant birth warning (blueprint §B.7) */}
-      {profile.gandantWarning && (
-        <div className="print:hidden bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg shadow-sm">
-          <div className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-            <p className="text-sm text-amber-900 leading-relaxed">
-              <strong>गंडांत सूचना:</strong> {profile.gandantWarning}
-            </p>
-          </div>
+      {group && group.tabs.length > 1 && (
+        <div className="print:hidden flex flex-wrap gap-2 mb-5">
+          {group.tabs.map(([id, label]) => (
+            <button key={id} onClick={() => go(id)} aria-current={id === tab ? 'page' : undefined}
+              className={`min-h-11 px-4 rounded-full text-sm font-semibold border ${id === tab ? 'bg-gray-900 border-gray-900 text-white' : 'bg-white border-gray-300 text-gray-800'}`}>
+              {label}
+            </button>
+          ))}
         </div>
       )}
 
-      {/* Priority Banner */}
-      <div className="bg-orange-900 rounded-xl text-white p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
-        <div className="flex items-center gap-3">
-          <div className="bg-white/20 p-2 rounded-full shrink-0">
-            <AlertCircle className="w-6 h-6 text-white" />
-          </div>
-          <div>
-            <span className={`block text-xs font-bold uppercase tracking-wider mb-1 px-2 py-1 inline-block border ${chip.bg} ${chip.text} ${chip.border}`}>
-              आज की प्राथमिकता साधना ({profile.dominantKarma} कर्म शमन • {intelligence.priority})
-            </span>
-            <span className="font-medium text-sm sm:text-base leading-snug block">
-              {narrative.sadhanaPrescription}
-            </span>
-          </div>
-        </div>
-        <div className="flex gap-2 self-start sm:self-auto shrink-0 flex-wrap">
-          <button 
-            onClick={() => setActiveTab('sadhana')} 
-            className="bg-white text-orange-700 px-4 py-2 rounded-lg text-sm font-bold hover:bg-orange-50 transition-colors whitespace-nowrap"
-          >
-            ट्रैकर खोलें
-          </button>
-          <button 
-            onClick={() => setActiveTab('report')} 
-            className="bg-orange-800 text-orange-50 px-4 py-2 rounded-lg text-sm font-bold hover:bg-orange-900 transition-colors whitespace-nowrap flex items-center gap-1.5"
-          >
-            <Printer className="w-4 h-4" /> PDF डाउनलोड
-          </button>
-        </div>
-      </div>
+      <div data-tab={tab}><View key={tab} profile={profile} /></div>
 
-      {/* Main Navigation */}
-      <div className="print:hidden bg-white p-2 rounded-xl border border-gray-200 shadow-sm sticky top-4 z-50 overflow-x-auto hide-scrollbar">
-        <nav className="flex gap-2 min-w-max">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2.5 rounded-lg font-bold text-sm md:text-base flex items-center justify-center gap-2 transition-all whitespace-nowrap
-                ${activeTab === tab.id ? `${tab.color} text-white shadow-md` : `text-gray-600 hover:${tab.bgLight}`}`}
-            >
-              {tab.icon} {tab.label}
-            </button>
-          ))}
-        </nav>
-      </div>
-
-      {/* Animated Content Area */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.18, ease: 'easeOut' }}
-          className="pt-2"
-        >
-          {activeTab === 'vartaman'  && <VartamanTab profile={profile} />}
-          {activeTab === 'kundali'   && <BirthChart profile={profile} />}
-          {activeTab === 'karma'     && <KarmaProfile profile={profile} />}
-          {activeTab === 'remedies'  && <RemedyTab profile={profile} />}
-          {activeTab === 'dharma'    && <DharmaMarg profile={profile} />}
-          {activeTab === 'calendar'  && <VratCalendar profile={profile} />}
-          {activeTab === 'tirtha'    && <TirthaYatra profile={profile} />}
-          {activeTab === 'muhurta'   && <MuhurtaCalculator profile={profile} />}
-          {activeTab === 'sadhana'   && <SadhanaDashboard profile={profile} />}
-          {activeTab === 'report'    && <PrintReport profile={profile} />}
-        </motion.div>
-      </AnimatePresence>
-
+      {tab !== 'report' && (
+        <button className="btn btn-quiet print:hidden mt-6" onClick={() => go('report')}>पूरी रिपोर्ट (PDF)</button>
+      )}
     </div>
   );
 }

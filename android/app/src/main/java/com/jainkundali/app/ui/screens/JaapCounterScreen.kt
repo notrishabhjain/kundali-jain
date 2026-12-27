@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -26,6 +25,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.jainkundali.app.ui.components.Panel
+import com.jainkundali.app.ui.components.ScreenBar
+import com.jainkundali.app.ui.i18n.RecitedText
+import com.jainkundali.app.ui.i18n.Text
+import com.jainkundali.app.ui.i18n.tr
 import com.jainkundali.app.ui.viewmodels.JaapViewModel
 import kotlin.math.cos
 import kotlin.math.sin
@@ -63,25 +67,11 @@ fun JaapCounterScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = { Text("जाप माला") },
-                navigationIcon = {
-                    IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "वापस")
-                    }
-                },
-                actions = {
-                    IconButton(onClick = { viewModel.reset() }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "रीसेट")
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary,
-                    titleContentColor = MaterialTheme.colorScheme.onPrimary,
-                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
-                    actionIconContentColor = MaterialTheme.colorScheme.onPrimary
-                )
-            )
+            ScreenBar("जाप माला", onNavigateBack) {
+                IconButton(onClick = { viewModel.reset() }) {
+                    Icon(Icons.Default.Refresh, contentDescription = tr("रीसेट"))
+                }
+            }
         }
     ) { padding ->
         Column(
@@ -93,14 +83,9 @@ fun JaapCounterScreen(
         ) {
             // Selected mantra display — full text + Hindi meaning
             selectedMantra?.let { mantra ->
-                var mantraExpanded by remember { mutableStateOf(true) }
-                ElevatedCard(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(16.dp)
-                        .clickable { mantraExpanded = !mantraExpanded }
-                ) {
-                    Column(modifier = Modifier.padding(12.dp)) {
+                var mantraExpanded by remember { mutableStateOf(false) }
+                Panel(modifier = Modifier.fillMaxWidth().padding(16.dp), onClick = { mantraExpanded = !mantraExpanded }) {
+                    Column {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
@@ -110,16 +95,17 @@ fun JaapCounterScreen(
                                 text = mantra.category,
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.weight(1f)
                             )
                             Text(
-                                text = if (mantraExpanded) "▲ छिपाएँ" else "▼ पूरा देखें",
+                                text = if (mantraExpanded) "छिपाएँ" else "पूरा देखें",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.primary
                             )
                         }
                         Spacer(modifier = Modifier.height(8.dp))
-                        Text(
+                        RecitedText(
                             text = mantra.text,
                             style = MaterialTheme.typography.bodyMedium,
                             maxLines = if (mantraExpanded) Int.MAX_VALUE else 4
@@ -130,7 +116,7 @@ fun JaapCounterScreen(
                             Divider()
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = "हिंदी अर्थ",
+                                text = "अर्थ",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
@@ -175,7 +161,7 @@ fun JaapCounterScreen(
                     Text(
                         text = "/ $targetCount",
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f)
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -217,7 +203,7 @@ fun JaapCounterScreen(
             Text(
                 text = "गोले पर टैप करें गिनती बढ़ाने के लिए",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant
             )
 
             Spacer(modifier = Modifier.height(16.dp))

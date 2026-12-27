@@ -65,7 +65,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
     { id: 'm1_jaap',      month: 1, category: 'mantra',   title: `${sadhana.primaryMantra.count} बार नित्य जाप`, description: `${sadhana.primaryMantra.text} — ${sadhana.primaryMantra.timing}, ${sadhana.primaryMantra.maala} माला`, karmaEffect: sadhana.primaryMantra.karmaEffect },
     { id: 'm1_sayam',     month: 1, category: 'vrat',     title: 'सायं-नियम का पालन',                  description: sadhana.saayamNiyam,                                               karmaEffect: 'नव कर्म-बंध में कमी' },
     { id: 'm1_maun',      month: 1, category: 'tapasya',  title: `${dashaLord} संयम — सप्ताह में एक दिन मौन`, description: `${dashaLord} दशा की ऊर्जा को संयम में लाने हेतु मौन व्रत`,   karmaEffect: 'मोहनीय कर्म की निर्जरा' },
-    { id: 'm1_svadhyay',  month: 1, category: 'svadhyay', title: 'प्रतिदिन ५ मिनट जैन शास्त्र पाठ',   description: 'तत्त्वार्थसूत्र या दशवैकालिक सूत्र का पाठ',                         karmaEffect: 'ज्ञानावरणीय कर्म क्षयोपशम' },
+    { id: 'm1_svadhyay',  month: 1, category: 'svadhyay', title: 'प्रतिदिन ५ मिनट जैन शास्त्र पाठ',   description: 'तत्त्वार्थसूत्र या रत्नकरण्ड श्रावकाचार का पाठ',                         karmaEffect: 'ज्ञानावरणीय कर्म क्षयोपशम' },
 
     // Month 2 — Mantra Ascent
     { id: 'm2_stotra',    month: 2, category: 'mantra',   title: `${sadhana.secondaryMantra.stotraName} पाठ`, description: `${sadhana.secondaryMantra.count} बार — ${sadhana.secondaryMantra.timing}`, karmaEffect: `${profile.dominantKarma} कर्म की तीव्रता घटेगी` },

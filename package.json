@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:android": "vite build --base ./ --outDir android/app/src/main/assets/www --emptyOutDir",
     "preview": "vite preview",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
@@ -18,6 +19,9 @@
     "check:backtest": "tsx scripts/check-backtest.ts",
     "check:android-doctrine": "tsx scripts/gen-android-doctrine.ts --check",
     "check:calendar": "tsx scripts/check-calendar.ts",
+    "check:readings": "tsx scripts/check-readings.ts",
+    "check:ui": "tsx scripts/check-ui.ts",
+    "check:english": "tsx scripts/check-english.ts",
     "check:doctrine": "tsx scripts/check-doctrine.ts",
     "check:ephemeris": "tsx scripts/check-ephemeris.ts",
     "check:citations": "tsx scripts/check-citations.ts",
@@ -26,6 +30,7 @@
     "check:bhaktamar": "tsx scripts/check-bhaktamar.ts"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans-devanagari": "^6.0.0",
     "@google/genai": "^1.29.0",
     "@tailwindcss/vite": "^4.1.14",
     "@vitejs/plugin-react": "^5.0.4",
@@ -44,6 +49,8 @@
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
     "tailwindcss": "^4.1.14",
     "tsx": "^4.21.0",

@@ -1,10 +1,13 @@
 import React, { useRef, useState } from 'react';
+import { placeIn } from '../data/cities';
+import { getLang } from '../i18n';
 import { Printer, Download, Fingerprint, Sparkles, Loader2 } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
 import FullPrintableReport from './FullPrintableReport';
 
 import { toJpeg } from 'html-to-image';
 import jsPDF from 'jspdf';
+import { native, saveNativePdf } from '../lib/native';
 
 interface PrintReportProps {
   profile: UserProfile;
@@ -111,7 +114,9 @@ export default function PrintReport({ profile }: PrintReportProps) {
       }
 
       const safeName = profile.name.replace(/[^a-zA-Z0-9ऀ-ॿ]+/g, '_');
-      pdf.save(`Jain_Kundali_${safeName || 'Report'}.pdf`);
+      const fileName = `Jain_Kundali_${safeName || 'Report'}.pdf`;
+      if (native) saveNativePdf(native, fileName, pdf.output('datauristring').split(',')[1]);
+      else pdf.save(fileName);
 
       if (successful.length < captures.length) {
         // Some pages failed
@@ -156,7 +161,7 @@ export default function PrintReport({ profile }: PrintReportProps) {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-slate-50 p-6 rounded-xl border border-slate-200">
           <div>
             <h2 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-              <Printer className="w-6 h-6 text-slate-600" /> कुण्डली सारांश (Printable Report)
+              <Printer className="w-6 h-6 text-slate-600" /> कुण्डली सारांश
             </h2>
             <p className="text-slate-600 mt-1">अपनी सम्पूर्ण जैन आध्यात्मिक कुण्डली को PDF रूप में सुरक्षित करें।</p>
           </div>
@@ -185,14 +190,14 @@ export default function PrintReport({ profile }: PrintReportProps) {
               </h3>
               <div className="space-y-2 text-sm text-slate-700">
                 <div className="flex justify-between"><span className="text-slate-500">नाम:</span> <span className="font-medium">{profile.name}</span></div>
-                <div className="flex justify-between"><span className="text-slate-500">जन्म-स्थान:</span> <span className="font-medium">{profile.formData?.place || '-'}</span></div>
+                <div className="flex justify-between"><span className="text-slate-500">जन्म-स्थान:</span> <span className="font-medium">{placeIn(profile.formData?.place ?? '-', getLang())}</span></div>
                 <div className="flex justify-between"><span className="text-slate-500">जन्म-नक्षत्र:</span> <span className="font-medium text-indigo-700">{profile.birthNakshatraHindi || profile.birthNakshatra}</span></div>
                 <div className="flex justify-between"><span className="text-slate-500">वर्तमान महादशा:</span> <span className="font-medium text-amber-700">{profile.currentDasha?.lord_hindi || profile.currentDashaLegacy}</span></div>
               </div>
             </div>
             <div className="bg-rose-50 p-5 rounded-lg border border-rose-100">
               <h3 className="font-bold text-rose-900 border-b border-rose-200 pb-2 mb-3 flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-rose-600" /> आध्यात्मिक सूचकांक
+                <Sparkles className="w-4 h-4 text-rose-600" /> आध्यात्मिक सारांश
               </h3>
               <div className="space-y-2 text-sm text-rose-800">
                 <div className="flex justify-between"><span className="text-rose-600">प्रबल कर्म:</span> <span className="font-bold">{profile.dominantKarma} कर्म</span></div>
@@ -207,7 +212,7 @@ export default function PrintReport({ profile }: PrintReportProps) {
             </div>
           </div>
 
-          <div className="text-center mt-8">
+          {!native && <div className="text-center mt-8">
             <p className="text-sm text-slate-500 mb-4">
               <strong>नोट:</strong> अगर डाउनलोड बटन काम न करे तो आप सीधे ब्राउज़र से प्रिंट भी कर सकते हैं।
             </p>
@@ -216,9 +221,9 @@ export default function PrintReport({ profile }: PrintReportProps) {
               disabled={isGenerating}
               className="inline-flex items-center gap-2 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-50 text-indigo-700 px-6 py-3 rounded-lg font-bold transition-all border border-indigo-200"
             >
-              <Printer className="w-5 h-5" /> विस्तृत कुण्डली (26 पेज) प्रिंट करें (Browser Print)
+              <Printer className="w-5 h-5" /> विस्तृत कुण्डली (26 पेज) प्रिंट करें
             </button>
-          </div>
+          </div>}
         </div>
       </div>
 
