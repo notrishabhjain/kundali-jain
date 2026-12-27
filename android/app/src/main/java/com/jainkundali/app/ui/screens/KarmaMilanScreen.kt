@@ -408,9 +408,7 @@ private fun calculateCompatibility(profile1: UserProfile, profile2: UserProfile)
     } else {
         sharedSadhana.add("भिन्न इष्ट तीर्थंकर — सम्मिलित अनुष्ठान में दोनों तीर्थंकरों (श्री ${profile1.tirthankarAffinityHindi} एवं श्री ${profile2.tirthankarAffinityHindi}) का अष्टद्रव्य पूजन एक साथ करें।")
     }
-    if (gunDiff >= 2) {
-        sharedSadhana.add("गुणस्थान अंतर ${gunDiff} है — उच्चतर साथी निम्नतर साथी को स्वाध्याय में मार्गदर्शन दें।")
-    }
+    sharedSadhana.add("साथ बैठकर प्रतिदिन १० मिनट स्वाध्याय करें और २७ बार णमोकार जपें।")
     if (sameDashaLord) {
         val dashaSadhana = com.jainkundali.app.domain.data.getDashaSadhana(profile1.currentDasha.lord)
         sharedSadhana.add("समान दशा (${profile1.currentDasha.lordHindi}) — दोनों के लिए: ${dashaSadhana.dashaSadhana}")
