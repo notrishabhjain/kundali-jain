@@ -8,11 +8,11 @@
 //
 // Fails:  any verse field in src/data that is not the verified line for its
 //         number; any defect in the verified table itself.
-// Reports: the remedial-assignment misalignment on the eight-fear verses, which
-//          is an open decision for the project owner, not a text error.
+//         a fear prescribed on a verse that does not name it, web or Android.
 //
 // Source: BKT-DJW — references/extracted/BKT-DJW__bhaktamar_48_digambar.md
 
+import { readFileSync } from 'node:fs';
 import { BHAKTAMAR_DIGAMBAR_TEXT } from '../src/data/bhaktamarDigambarText';
 import { BHAKTAMAR_SHLOKAS } from '../src/data/sadhana';
 import {
@@ -22,7 +22,6 @@ import {
 } from '../src/data/bhaktamarTraditionalAssignments';
 
 const errors: string[] = [];
-const notices: string[] = [];
 let checks = 0;
 const DEV = '०१२३४५६७८९';
 const devnum = (n: number) => String(n).split('').map((c) => DEV[Number(c)]).join('');
@@ -75,47 +74,66 @@ for (const t of BHAKTAMAR_TRADITIONAL_ASSIGNMENTS) {
   }
 }
 
-// ── 4. Open decision: remedial assignments vs the eight-fear verses ────────
-// In the Digambar text, verses 38-46 DESCRIBE the eight fears in their own
-// words, so which fear each addresses is not a matter of lineage. The engine's
-// remedial catalogue places those fears on other verses. Reported, not failed:
-// re-aligning changes which shloka the reading prescribes, which is the
-// project owner's decision.
+// ── 4. Each fear sits on the verse that names it ───────────────────────────
+// Verses 38-46 describe the fears in their own words and 47 lists them all, so
+// a fear on any other verse is wrong. Decided by the owner on 2026-12-27.
 const FEARS: Array<[RegExp, number[], string]> = [
-  [/हाथी|गज|हस्ति/, [38], 'elephant'],
-  [/सिंह/, [39], 'lion'],
-  [/अग्नि|दावानल/, [40], 'forest-fire'],
-  [/सर्प|नाग-विष/, [41], 'serpent'],
-  [/सेना|युद्ध|संग्राम/, [42, 43], 'battle'],
-  [/जल-यात्रा|समुद्र|जल-विपत्ति/, [44], 'ocean'],
-  [/बन्धन|बंधन|कारागार/, [46], 'fetters'],
+  [/हाथी|गज-भय|हस्ति/, [38], 'elephant'],
+  [/सिंह(?!ासन)/, [39], 'lion'],
+  [/अग्नि|दावानल|आग का/, [40], 'forest fire'],
+  [/सर्प|नाग-विष|विष /, [41], 'serpent'],
+  [/सेना|युद्ध|संग्राम|रणभूमि|शत्रु|अस्त्र|अरि-/, [42, 43], 'battle'],
+  [/जल-यात्रा|समुद्र(?!-सम)|जल-विपत्ति|जल-संकट/, [44], 'ocean'],
+  [/जलोदर/, [45], 'dropsy'],
+  [/बन्धन|बंधन|कारागार|कारावास/, [46], 'fetters'],
+  [/चोर|भूत-बाधा|दुर्घटना/, [], 'a fear no verse names'],
 ];
-const named = [
-  ...(BHAKTAMAR_SHLOKAS as Array<{ shlokaNumber: number; name: string }>),
-  ...BHAKTAMAR_TRADITIONAL_ASSIGNMENTS,
+const VERSE_WITH_ALL_FEARS = 47;
+type Themed = { where: string; n: number; text: string };
+const themed: Themed[] = [
+  ...BHAKTAMAR_SHLOKAS.map((e) => ({
+    where: 'sadhana.ts', n: e.shlokaNumber,
+    text: [e.name, e.targetAffliction, e.remedialMantra].join(' | '),
+  })),
+  ...BHAKTAMAR_TRADITIONAL_ASSIGNMENTS.map((e) => ({
+    where: 'traditional', n: e.shlokaNumber, text: [e.name, e.targetAffliction, e.riddhiKey ?? ''].join(' | '),
+  })),
+  ...[...BHAKTAMAR_SADHANA_CATALOG, ...BHAKTAMAR_SADHANA_CATALOG_EXTENDED].map((e) => ({
+    where: 'graha catalog', n: e.shlokaNumber, text: e.remedyTarget,
+  })),
 ];
-const misaligned: string[] = [];
-for (const e of named) {
+const kt = readFileSync('android/app/src/main/java/com/jainkundali/app/domain/data/JainCosmologyData.kt', 'utf8');
+const ktRows = kt.split(/\n\s*BhaktamarShloka\((?=\d)/).slice(1);
+for (const row of ktRows) {
+  // Positional strings: name, affliction, verse line, riddhi, remedial mantra.
+  const q = [...row.replace(/listOf\([^)]*\)/, '').matchAll(/"([^"]*)"/g)].map((m) => m[1]);
+  themed.push({ where: 'Android', n: parseInt(row, 10), text: [q[0], q[1], q[4]].join(' | ') });
+}
+checks++;
+if (ktRows.length === 0) errors.push('no Bhaktamar rows parsed from the Android catalogue, so it was not checked');
+for (const e of themed) {
+  if (e.n === VERSE_WITH_ALL_FEARS) continue;
   for (const [re, verses, fear] of FEARS) {
-    if (re.test(e.name) && !verses.includes(e.shlokaNumber)) {
-      misaligned.push(`${e.shlokaNumber} "${e.name}" (${fear} is verse ${verses.join('/')})`);
+    checks++;
+    if (re.test(e.text.replace(/गुण-समुद्र/g, '')) && !verses.includes(e.n)) {
+      errors.push(`${e.where} verse ${e.n} is given ${fear}${verses.length ? `, which is verse ${verses.join('/')}` : ''}: "${e.text.slice(0, 70)}"`);
     }
   }
 }
-checks++;
-if (misaligned.length) {
-  notices.push(
-    `remedial assignments place ${misaligned.length} of the eight fears on verses whose text is about something else: ` +
-      misaligned.join('; ') +
-      `. The verse text is now correct; which verse is PRESCRIBED for which affliction is an open decision`
-  );
+for (const [, verses, fear] of FEARS) {
+  for (const n of verses) {
+    checks++;
+    const re = FEARS.find((f) => f[2] === fear)![0];
+    if (!themed.some((e) => e.where !== 'graha catalog' && e.n === n && re.test(e.text))) {
+      errors.push(`verse ${n} names ${fear}, but its row does not`);
+    }
+  }
 }
 
 // ── Report ──────────────────────────────────────────────────────────────────
 console.log(`Bhaktamar text guard — ${checks} checks\n`);
 console.log(`  verified Digambar verses   48/48`);
 console.log(`  verse fields in src/data   ${fieldCount} checked\n`);
-notices.forEach((n) => console.log(`  ! ${n}\n`));
 if (errors.length) {
   console.error(`Bhaktamar guard FAILED — ${errors.length}:`);
   errors.forEach((e) => console.error(`- ${e}`));

@@ -90,6 +90,9 @@ jobs:
       - name: Android doctrine tables match the web source
         run: npm run check:android-doctrine
 
+      - name: Parva calendar guard
+        run: npm run check:calendar
+
       - name: Production build
         run: npm run build
 

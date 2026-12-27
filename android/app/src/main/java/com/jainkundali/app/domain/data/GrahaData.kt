@@ -40,7 +40,7 @@ val GRAHAS: List<Graha> = listOf(
         speedDescription = "शीघ्रतम गति — 27.3 दिन में सम्पूर्ण नक्षत्र चक्र",
         jyotishiDevType = "ज्योतिषी देव (Chandra Dev — नक्षत्रों का अधिपति)",
         karmaConnection = "मोहनीय कर्म (स्नेह-मोह) — भावनात्मक आसक्ति",
-        sadhana = "एकासन, एकादशी व्रत, भक्तामर स्तोत्र",
+        sadhana = "एकासन, अष्टमी-चतुर्दशी व्रत, भक्तामर स्तोत्र",
         jainDescription = null
     ),
     Graha(

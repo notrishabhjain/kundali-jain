@@ -53,6 +53,7 @@ src/
   context/KundaliContext.tsx   — shared state (profile + panchang)
   lib/analysisSynthesizer.ts   — Moon calc, dasha calc, narrative gen
   lib/astronomy.ts             — single source of astronomical truth (Meeus)
+  lib/jainCalendar.ts          — which day a tithi, parva or kalyanak is observed
   lib/planets.ts               — 9 grahas (Standish/JPL) + lagna + bhavas
   lib/bhaktamarSelector.ts     — nakshatra-driven shloka selection
   data/
@@ -69,7 +70,7 @@ src/
     KarmaProfile.tsx           — Karma status dashboard
     RemedyTab.tsx              — 5 sub-tabs of remedies
     DharmaMarg.tsx             — 12 vratas + dharma path
-    VratCalendar.tsx           — Panchang calendar
+    VratCalendar.tsx           — Observed fasts, parvas and kalyanaks
     GrahaChart.tsx             — 9 grahas + lagna + whole-sign bhavas (positions only)
     PrintReport.tsx            — PDF export wrapper
     FullPrintableReport.tsx    — PDF content
@@ -150,7 +151,16 @@ interpretive outputs did not. These are now permanent constraints:
 5. **Devotion is not medicine.** No remedy may treat a disease, poison or injury,
    and no mantra may ask a Jina for sons, land or influence. Every fast carries
    "शक्ति अनुसार" and the advice to ask a doctor. Enforced by D19, web and Android.
-6. **No afterlife, faith or vow verdict on a person.** When the stage is unknown the
+6. **Parvas and kalyanaks follow Digambar calendars.** The day comes only from
+   `src/lib/jainCalendar.ts`: a tithi counts if it runs six ghati after sunrise, a
+   lost tithi keeps the day it begins, a doubled one its first day, and an adhika
+   month has no annual parva. So Mahavir Jayanti 2026 is 30 March here, not the
+   civil holiday of 31 March. Fortnightly fasts are ashtami and chaturdashi, never
+   ekadashi. No Svetambara observance. Enforced by `check-calendar`; Android's
+   `SourcedCalendar.kt` is generated.
+7. **Bhaktamar fears stay on verses 38-47**, whose own words name them, as courage
+   and never as protection. Enforced by `check-bhaktamar`.
+8. **No afterlife, faith or vow verdict on a person.** When the stage is unknown the
    predictions use stage-neutral text.
 
 Every constructed layer carries its label: the 8-karma dasha is `sankalita` with

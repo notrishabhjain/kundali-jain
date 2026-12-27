@@ -72,21 +72,8 @@ export interface DashaSadhana {
   bestTithi: string;
 }
 
-export interface JainFestival {
-  name: string;
-  tithi_shukla_krishna: 'shukla' | 'krishna';
-  tithi_num: number;          // start tithi 1-15
-  /** End tithi for multi-day festivals. Source: Master Engineering Specification §7.3 */
-  endTithi?: number;
-  approx_month: string;       // Hindi month name
-  /** Digambara sect qualifier. Source: Master Engineering Specification §7.3 */
-  sect?: 'Digambara' | 'Both';
-  karma_benefit: string;
-  sadhana: string;
-  /** Structured practice list. Source: Master Engineering Specification §7.3 */
-  corePractices?: string[];
-  color: string;
-}
+// The parva table lives in jainFestivals.ts.
+export { JAIN_ANNUAL_FESTIVALS, type JainFestival } from './jainFestivals';
 
 export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
 
@@ -98,7 +85,7 @@ export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
     statusWhenDominant: 'तीव्र उदय — ज्ञान-प्राप्ति में बाधा, स्मृति-भ्रंश, एकाग्रता का अभाव',
     statusWhenNormal: 'तीव्र क्षयोपशम — अध्ययन में रुचि, शास्त्रों में मन लगना',
     samanyaUpaya: 'प्रतिदिन 20 मिनट स्वाध्याय (छढाला या तत्त्वार्थसूत्र) + उपाध्याय परमेष्ठी की भक्ति — यह ज्ञानावरणीय कर्म की परत को प्रतिदिन पतली करता है।',
-    visheshUpaya: '40 दिन की साधना — प्रतिदिन प्रातः स्नान के बाद 108 बार "ॐ ह्रीं श्री उपाध्याय परमेष्ठिने नमः" का जाप। 40वें दिन ज्ञान पंचमी शैली का उपवास। यह जाप सीधे ज्ञानावरणीय कर्म के बंध को तोड़ता है।',
+    visheshUpaya: '40 दिन की साधना — प्रतिदिन प्रातः स्नान के बाद 108 बार "ॐ ह्रीं श्री उपाध्याय परमेष्ठिने नमः" का जाप। 40वें दिन शक्ति अनुसार उपवास। यह जाप सीधे ज्ञानावरणीय कर्म के बंध को तोड़ता है।',
     pratahNiyam: 'सूर्योदय के साथ 5 मिनट "णमो उवज्झायाणं" का मानसिक जाप — यह श्रुत-ज्ञान के द्वार को खोलता है।',
     saayamNiyam: 'सोने से पूर्व दिन में पढ़ी-सुनी 5 मुख्य बातों का मानसिक दोहराव — स्मृति को दृढ़ करता है।',
     primaryMantra: {
@@ -124,20 +111,20 @@ export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
       effect: 'ज्ञान-प्रतिबंध हटाता है, स्मरण-शक्ति बढ़ाता है, शास्त्र-बोध में सहायक'
     },
     puja: {
-      name: 'ज्ञान पंचमी पूजन',
+      name: 'श्रुत पंचमी पूजन',
       tirthankara: 'श्री अजितनाथ भगवान',
-      vidhi: 'ज्ञान पंचमी (कार्तिक शुक्ल ५) को शास्त्र-ग्रंथों का पूजन, 21 लड्डू का नैवेद्य, अजितनाथ की अष्टद्रव्य पूजा',
+      vidhi: 'श्रुत पंचमी (ज्येष्ठ शुक्ल ५) को शास्त्र-ग्रंथों का पूजन, 21 लड्डू का नैवेद्य, अजितनाथ की अष्टद्रव्य पूजा',
       benefit: 'ज्ञान वृद्धि, स्मृति-दोष नाश, शास्त्र में रुचि',
-      tithi: 'कार्तिक शुक्ल ५ (ज्ञान पंचमी)',
+      tithi: 'ज्येष्ठ शुक्ल ५ (श्रुत पंचमी)',
       stotra: 'अजित जिनस्तवन'
     },
     tapasya: {
-      name: 'ज्ञान पंचमी उपवास',
-      description: 'कार्तिक शुक्ल ५ को अन्न-जल का सम्पूर्ण त्याग, शास्त्र-ग्रंथों का पूजन, रात्रि में भक्तामर पाठ',
-      tithi: 'कार्तिक शुक्ल पंचमी',
+      name: 'श्रुत पंचमी उपवास',
+      description: 'ज्येष्ठ शुक्ल ५ को शक्ति अनुसार उपवास, शास्त्र-ग्रंथों का पूजन, रात्रि में भक्तामर पाठ',
+      tithi: 'ज्येष्ठ शुक्ल पंचमी',
       anusthana: 'प्रातः देव-दर्शन → ग्रंथ-पूजन → 108 णमोकार → दिनभर मौन → सायं भक्तामर पाठ → रात्रि कायोत्सर्ग 10 मिनट'
     },
-    shubhaTithi: [5, 11, 20, 26]
+    shubhaTithi: [5, 8, 14, 23, 29]
   },
 
   Darshanavaraniya: {
@@ -248,7 +235,7 @@ export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
     statusWhenDominant: 'तीव्र उदय — राग-द्वेष और पारिवारिक आसक्ति, कषाय का प्रबल प्रकाश',
     statusWhenNormal: 'मध्यम — आसक्ति है किंतु संयम का प्रयास जारी है',
     samanyaUpaya: 'प्रतिदिन 10 मिनट "उत्तम क्षमा" भावना का ध्यान + उवसग्गहरं स्तोत्र का पाठ। मोहनीय कर्म 8 कर्मों में सबसे शक्तिशाली है — इसे केवल निरंतर साधना से शिथिल किया जा सकता है।',
-    visheshUpaya: '40 दिन की साधना — प्रतिदिन गोधूलि बेला में पार्श्वनाथ भगवान के समक्ष उवसग्गहरं स्तोत्र का 27 बार पाठ। प्रत्येक एकादशी को उपवास। मोहनीय की परत धीरे-धीरे पतली होती है — 40 दिन बाद सूक्ष्म अंतर अनुभव होगा।',
+    visheshUpaya: '40 दिन की साधना — प्रतिदिन गोधूलि बेला में पार्श्वनाथ भगवान के समक्ष उवसग्गहरं स्तोत्र का 27 बार पाठ। प्रत्येक अष्टमी और चतुर्दशी को शक्ति अनुसार उपवास। मोहनीय की परत धीरे-धीरे पतली होती है — 40 दिन बाद सूक्ष्म अंतर अनुभव होगा।',
     pratahNiyam: 'प्रातः उठते ही 3 बार "मैं आत्मा हूँ, देह नहीं, संसार की वस्तुएँ मेरी नहीं" — मोहनीय कर्म की जड़ पर प्रहार।',
     saayamNiyam: 'सोने से पूर्व: आज कितनी बार क्रोध, मान, माया या लोभ हुआ? मन ही मन आलोचना और "मिच्छा मि दुक्कडं" (मेरा दोष मिथ्या हो)।',
     primaryMantra: {
@@ -282,12 +269,12 @@ export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
       stotra: 'उवसग्गहरं और पार्श्वनाथ अष्टक'
     },
     tapasya: {
-      name: 'एकादशी उपवास',
-      description: 'प्रत्येक एकादशी (शुक्ल और कृष्ण दोनों) को अन्न का त्याग — केवल जल या फल। मोहनीय कर्म का यह सर्वोत्तम तप है क्योंकि इंद्रिय-निग्रह से मोह की जड़ कटती है।',
-      tithi: 'प्रत्येक एकादशी (शुक्ल ११ और कृष्ण ११)',
+      name: 'अष्टमी-चतुर्दशी उपवास',
+      description: 'प्रत्येक अष्टमी और चतुर्दशी (दोनों पक्ष) को शक्ति अनुसार अन्न का त्याग — केवल जल या फल। मोहनीय कर्म का यह सर्वोत्तम तप है क्योंकि इंद्रिय-निग्रह से मोह की जड़ कटती है।',
+      tithi: 'प्रत्येक अष्टमी और चतुर्दशी (दोनों पक्ष)',
       anusthana: 'प्रातः णमोकार 108 बार → दिनभर मौन का प्रयास → सायं उवसग्गहरं 27 बार → रात्रि कायोत्सर्ग 10 मिनट'
     },
-    shubhaTithi: [10, 11, 25, 26]
+    shubhaTithi: [8, 14, 23, 29]
   },
 
   'Charitra Mohaniya': {
@@ -398,7 +385,7 @@ export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
     statusWhenDominant: 'अशुभ नाम कर्म — शरीर-रोग, सौंदर्य-हीनता की भावना, यश में कमी',
     statusWhenNormal: 'शुभ नाम — यश और सामाजिक प्रतिष्ठा की प्राप्ति हो रही है',
     samanyaUpaya: 'नेमिनाथ का नित्य-स्मरण + जीव-दया का पालन (पशु-पक्षियों को भोजन देना) — नाम कर्म के शुभ बंध का यह सरल मार्ग है।',
-    visheshUpaya: '9 दिन की साधना (नवपद ओली) — प्रतिदिन केवल आयंबिल (बिना नमक के भोजन, एक बार) + 108 बार नेमिनाथ का जाप। यह नाम कर्म के शुभ प्रकृति का बंध करता है।',
+    visheshUpaya: 'अष्टाह्निका के 8 दिन की साधना (आषाढ़, कार्तिक, फाल्गुन शुक्ल ८–१५) — प्रतिदिन शक्ति अनुसार एकासन + 108 बार नेमिनाथ का जाप। यह नाम कर्म के शुभ प्रकृति का बंध करता है।',
     pratahNiyam: 'प्रातः जल पीने से पूर्व — जीवों के प्रति दया की भावना: "सर्व जीव मेरे समान हैं।"',
     saayamNiyam: 'सायंकाल — शरीर की अनित्यता का स्मरण: "यह देह नाम कर्म का फल है, आत्मा इससे परे है।"',
     primaryMantra: {
@@ -476,9 +463,9 @@ export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
     puja: {
       name: 'मल्लिनाथ जलाभिषेक',
       tirthankara: 'श्री मल्लिनाथ',
-      vidhi: 'मार्गशीर्ष शुक्ल एकादशी को केवल प्रासुक जल से अभिषेक, कुल-परंपरा की सुरक्षा की प्रार्थना',
+      vidhi: 'मार्गशीर्ष शुक्ल ११ (मल्लिनाथ जन्म-तप कल्याणक) को केवल प्रासुक जल से अभिषेक, कुल-परंपरा की सुरक्षा की प्रार्थना',
       benefit: 'कुल-गौरव की रक्षा, पारिवारिक सुख-शांति, गोत्र कर्म का शुभ बंध',
-      tithi: 'मार्गशीर्ष शुक्ल एकादशी + प्रत्येक गुरुवार',
+      tithi: 'मार्गशीर्ष शुक्ल ११ (मल्लिनाथ जन्म-तप कल्याणक)',
       stotra: 'मल्लिनाथ जिनस्तवन'
     },
     tapasya: {
@@ -498,7 +485,7 @@ export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
     statusWhenDominant: 'मनुष्य आयु — धर्म साधना का सर्वोत्तम अवसर है, किंतु इसका अपव्यय हो रहा है',
     statusWhenNormal: 'मनुष्य आयु स्थिर — साधना के लिए पर्याप्त समय मिल रहा है',
     samanyaUpaya: 'अरनाथ का नित्य-स्मरण + 5 मिनट मृत्यु-चिंतन (मरण-भावना) — "यह देह नश्वर है, आत्मा अमर है।" यह समय का सदुपयोग करने की प्रेरणा देता है।',
-    visheshUpaya: '9 दिन की सिद्ध-चक्र साधना — प्रतिदिन 108 बार अरनाथ का जाप + नवपद ध्यान। 9वें दिन पूर्ण उपवास। आयुष्य कर्म का यह विशेष तोड़ है।',
+    visheshUpaya: 'अष्टाह्निका के 8 दिन सिद्ध-चक्र साधना — प्रतिदिन 108 बार अरनाथ का जाप + सिद्धों के गुणों का ध्यान। अंतिम दिन शक्ति अनुसार उपवास। आयुष्य कर्म का यह विशेष तोड़ है।',
     pratahNiyam: 'प्रातः उठकर पहला विचार: "आज का दिन साधना में लगाऊँगा — यह दिन फिर नहीं आएगा।"',
     saayamNiyam: 'रात्रि में: "आज का दिन सार्थक रहा या व्यर्थ?" — आत्म-निरीक्षण।',
     primaryMantra: {
@@ -514,7 +501,7 @@ export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
       shloka: 'णमो अरिहंताणं, णमो सिद्धाणं...',
       meaning: 'सिद्ध चक्र के नौ पद — अरिहंत, सिद्ध, आचार्य, उपाध्याय, साधु, दर्शन, ज्ञान, चारित्र, तप — इनका स्मरण आयुष्य कर्म को शुभ करता है। ये नौ पद आत्मा को उच्चतर गति की ओर ले जाते हैं।',
       count: 1,
-      timing: 'अश्विन शुक्ल नवमी को — परिवार सहित'
+      timing: 'अष्टाह्निका (आषाढ़, कार्तिक, फाल्गुन शुक्ल ८–१५) में — परिवार सहित'
     },
     yantra: {
       name: 'आयुष्य यंत्र',
@@ -526,9 +513,9 @@ export const KARMA_SADHANA: Record<string, KarmaSadhana> = {
     puja: {
       name: 'सिद्ध-चक्र पूजन',
       tirthankara: 'श्री अरनाथ + नव-पद',
-      vidhi: 'अश्विन शुक्ल नवमी को केसर-रंजित अक्षत से नवपद की पूजा, अरनाथ का प्रासुक जल से अभिषेक, परिवार सहित',
+      vidhi: 'अष्टाह्निका पर्व में केसर-रंजित अक्षत से नवपद की पूजा, अरनाथ का प्रासुक जल से अभिषेक, परिवार सहित',
       benefit: 'दीर्घायु-रक्षा, आरोग्य, मृत्यु-भय का नाश',
-      tithi: 'अश्विन शुक्ल नवमी (सिद्ध-चक्र पर्व)',
+      tithi: 'आषाढ़, कार्तिक, फाल्गुन शुक्ल ८–१५ (अष्टाह्निका)',
       stotra: 'अरनाथ जिनस्तवन + नवपद स्तुति'
     },
     tapasya: {
@@ -613,7 +600,7 @@ export const DASHA_SADHANA: Record<string, DashaSadhana> = {
     nature_description: 'अकस्मात घटनाएँ, वैराग्य का आह्वान, पूर्व-जन्म कर्म का अकस्मात उदय',
     dashaEffect: 'केतु दशा में आप पाएँगे कि जीवन में अचानक परिवर्तन आते हैं — कभी हानि, कभी वैराग्य की लहर। यह पूर्व-जन्म के संचित कर्मों का तेज़ी से उदय होने का काल है।',
     dashaSadhana: 'णमोकार मंत्र 108 बार प्रतिदिन + "मैं आत्मा हूँ, देह नहीं" की भावना। केतु दशा में वैराग्य का उपयोग करें — यह साधना का स्वर्ण-काल है।',
-    bestTithi: 'चतुर्दशी और अमावस्या'
+    bestTithi: 'अष्टमी और चतुर्दशी (पर्व-तिथियाँ)'
   },
   Shukra: {
     lord: 'Shukra',
@@ -621,7 +608,7 @@ export const DASHA_SADHANA: Record<string, DashaSadhana> = {
     nature_description: 'भौतिक सुख, इंद्रिय-आसक्ति, वेदनीय और मोहनीय कर्म की तीव्रता',
     dashaEffect: 'शुक्र दशा में भौतिक सुख और आसक्ति बढ़ती है — यह मोहनीय कर्म की सबसे अनुकूल भूमि है। इस काल में विशेष सावधानी आवश्यक है।',
     dashaSadhana: 'ब्रह्मचर्य भावना + नेमिनाथ का स्मरण + प्रत्येक शुक्रवार को उपवास या एकासन। परिग्रह-सीमा तय करें।',
-    bestTithi: 'एकादशी (दोनों पक्ष)'
+    bestTithi: 'अष्टमी और चतुर्दशी (पर्व-तिथियाँ)'
   },
   Surya: {
     lord: 'Surya',
@@ -629,15 +616,15 @@ export const DASHA_SADHANA: Record<string, DashaSadhana> = {
     nature_description: 'आत्म-प्रकाश, दर्शन-शक्ति, अहंकार और निर्णय-क्षमता',
     dashaEffect: 'सूर्य दशा आत्म-बल का काल है — दर्शनावरणीय कर्म यहाँ कमज़ोर होता है। किंतु अहंकार (मान कषाय) की सावधानी रखें।',
     dashaSadhana: 'सूर्योदय से पूर्व जागरण + देव-दर्शन + 108 बार "णमो अरिहंताणं"। मान कषाय से बचें — यही इस दशा का मुख्य खतरा है।',
-    bestTithi: 'षष्ठी और तृतीया'
+    bestTithi: 'अष्टमी और चतुर्दशी (पर्व-तिथियाँ)'
   },
   Chandra: {
     lord: 'Chandra',
     lord_hindi: 'चन्द्र',
     nature_description: 'मन की चंचलता, भावनात्मक उतार-चढ़ाव, आसक्ति और मोहनीय का प्रकट होना',
     dashaEffect: 'चन्द्र दशा में मन बहुत चंचल रहता है — भावनाओं के बहाव में बहने की प्रवृत्ति। परिवार और प्रियजनों से आसक्ति का उदय।',
-    dashaSadhana: 'एकासन व्रत + भक्तामर पाठ + चन्द्रप्रभु का स्मरण। एकादशी और पूर्णिमा को विशेष साधना करें।',
-    bestTithi: 'एकादशी और पूर्णिमा'
+    dashaSadhana: 'एकासन व्रत + भक्तामर पाठ + चन्द्रप्रभु का स्मरण। अष्टमी और चतुर्दशी को विशेष साधना करें।',
+    bestTithi: 'अष्टमी और चतुर्दशी (पर्व-तिथियाँ)'
   },
   Mangal: {
     lord: 'Mangal',
@@ -645,7 +632,7 @@ export const DASHA_SADHANA: Record<string, DashaSadhana> = {
     nature_description: 'क्रोध, संघर्ष, ऊर्जा का प्रकोप, अंतराय कर्म की तीव्रता',
     dashaEffect: 'मंगल दशा में क्रोध और अंतराय कर्म दोनों बढ़ते हैं — कार्यों में विघ्न और अकारण संघर्ष। इस ऊर्जा को साधना में लगाएँ।',
     dashaSadhana: 'उत्तम क्षमा भावना प्रतिदिन 10 मिनट + प्रत्येक मंगलवार को उपवास। क्रोध की प्रत्येक घटना के बाद 9 बार णमोकार।',
-    bestTithi: 'अष्टमी और तृतीया'
+    bestTithi: 'अष्टमी और चतुर्दशी (पर्व-तिथियाँ)'
   },
   Rahu: {
     lord: 'Rahu',
@@ -653,7 +640,7 @@ export const DASHA_SADHANA: Record<string, DashaSadhana> = {
     nature_description: 'भ्रम, भटकाव, गलत मान्यताएँ, ज्ञानावरणीय कर्म का तीव्र प्रभाव',
     dashaEffect: 'राहु दशा भ्रम का काल है — विचार अस्थिर रहते हैं, सही-गलत की पहचान मुश्किल होती है। सम्यग्दर्शन इसका उपाय है।',
     dashaSadhana: 'तत्त्वार्थसूत्र का नित्य-पाठ (एक सूत्र प्रतिदिन) + सम्यग्दर्शन की भावना। झूठे विश्वासों की पहचान करें और उन्हें छोड़ें।',
-    bestTithi: 'एकादशी और पंचमी'
+    bestTithi: 'अष्टमी और चतुर्दशी (पर्व-तिथियाँ)'
   },
   Guru: {
     lord: 'Guru',
@@ -661,7 +648,7 @@ export const DASHA_SADHANA: Record<string, DashaSadhana> = {
     nature_description: 'ज्ञान-वृद्धि, आत्म-विकास, गुरु-भक्ति का अनुकूल काल',
     dashaEffect: 'गुरु दशा साधना का स्वर्ण-काल है — ज्ञानावरणीय कर्म का क्षयोपशम होता है, शास्त्र-ज्ञान में रुचि बढ़ती है। इस अवसर का पूरा उपयोग करें।',
     dashaSadhana: 'प्रतिदिन 30 मिनट स्वाध्याय + गुरु-वंदना + प्रत्येक गुरुवार को शास्त्र-श्रवण। यह दशा ज्ञान-संचय का काल है।',
-    bestTithi: 'पंचमी और एकादशी'
+    bestTithi: 'अष्टमी और चतुर्दशी (पर्व-तिथियाँ)'
   },
   Shani: {
     lord: 'Shani',
@@ -669,7 +656,7 @@ export const DASHA_SADHANA: Record<string, DashaSadhana> = {
     nature_description: 'कर्म-फल का धीमा परंतु अवश्यंभावी भोग, विलंब, परीषह-सहन',
     dashaEffect: 'शनि दशा सबसे लंबी (19 वर्ष) और कर्म-फल का सबसे गहरा काल है। विलंब और कष्ट आएँगे — किंतु इन्हें परीषह-जय से सहें।',
     dashaSadhana: 'परीषह-सहन + तप का अभ्यास + प्रत्येक शनिवार को उपवास या एकासन। वैयावृत्य (सेवा) करें — यह शनि दशा का सर्वोत्तम उपाय है।',
-    bestTithi: 'चतुर्दशी और अमावस्या'
+    bestTithi: 'अष्टमी और चतुर्दशी (पर्व-तिथियाँ)'
   },
   Budha: {
     lord: 'Budha',
@@ -677,131 +664,13 @@ export const DASHA_SADHANA: Record<string, DashaSadhana> = {
     nature_description: 'विवेक, तर्कशक्ति, संचार, ज्ञानावरणीय के क्षयोपशम का काल',
     dashaEffect: 'बुध दशा विवेक और तर्कशक्ति का काल है — सही-गलत की पहचान तीव्र होती है। इस विवेक को धर्म-मार्ग में लगाएँ।',
     dashaSadhana: 'सत्य-वचन का कठोर अभ्यास + प्रतिक्रमण + स्वाध्याय। बुध दशा में जो सीखा जाए वह आत्मा में गहरा उतरता है।',
-    bestTithi: 'पंचमी और एकादशी'
+    bestTithi: 'अष्टमी और चतुर्दशी (पर्व-तिथियाँ)'
   },
 
   // Jain karma dasha lords (used by dashaEngine.ts), built from the sourced
   // karma table so the dasha text and the karma doctrine cannot disagree.
   ...Object.fromEntries(KARMA_UDAYA.map((k) => [k.key, karmaDashaRow(k)])),
 };
-
-export const JAIN_ANNUAL_FESTIVALS: JainFestival[] = [
-  {
-    name: 'महावीर जयंती',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 13,
-    approx_month: 'चैत्र',
-    karma_benefit: 'सर्व कर्म निर्जरा — भगवान महावीर के जन्म का उत्सव',
-    sadhana: 'उपवास या एकासन, पार्श्वनाथ/महावीर की विशेष पूजा',
-    color: 'bg-amber-100 text-amber-800 border-amber-200'
-  },
-  {
-    name: 'अक्षय तृतीया',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 3,
-    approx_month: 'वैशाख',
-    karma_benefit: 'ज्ञानावरणीय निर्जरा — ऋषभनाथ की तपस्या पूर्ण होने का दिन',
-    sadhana: 'ऋषभनाथ का प्रासुक जल से अभिषेक और पूजा; इक्षुरस इस दिन आहार-दान का स्मरण है, अभिषेक-द्रव्य नहीं',
-    color: 'bg-orange-100 text-orange-800 border-orange-200'
-  },
-  {
-    name: 'पर्युषण पर्व (प्रारंभ)',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 5,
-    approx_month: 'भाद्रपद',
-    karma_benefit: 'मोहनीय और चारित्र मोहनीय — 8 दिन का महापर्व',
-    sadhana: 'प्रतिदिन सामायिक, प्रतिक्रमण, स्वाध्याय, तप',
-    color: 'bg-rose-100 text-rose-800 border-rose-200'
-  },
-  {
-    name: 'संवत्सरी (क्षमापना)',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 13,
-    approx_month: 'भाद्रपद',
-    karma_benefit: 'चारित्र मोहनीय क्षय — वार्षिक क्षमा-पर्व',
-    sadhana: 'सभी से क्षमा माँगना, सभी को क्षमा देना, उपवास',
-    color: 'bg-emerald-100 text-emerald-800 border-emerald-200'
-  },
-  {
-    name: 'ज्ञान पंचमी',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 5,
-    approx_month: 'कार्तिक',
-    karma_benefit: 'ज्ञानावरणीय क्षय — ज्ञान और शास्त्रों की आराधना',
-    sadhana: 'शास्त्र-पूजन, उपवास, स्वाध्याय, अजितनाथ की पूजा',
-    color: 'bg-blue-100 text-blue-800 border-blue-200'
-  },
-  {
-    name: 'महावीर निर्वाण (दीपावली)',
-    tithi_shukla_krishna: 'krishna',
-    tithi_num: 14,
-    approx_month: 'कार्तिक',
-    karma_benefit: 'सर्व कर्म निर्जरा — भगवान महावीर के मोक्ष का दिन',
-    sadhana: 'दीप-पूजन, उपवास, महावीर स्तवन, रात्रि-जागरण',
-    color: 'bg-yellow-100 text-yellow-800 border-yellow-200'
-  },
-  {
-    name: 'मौन एकादशी',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 11,
-    approx_month: 'मार्गशीर्ष',
-    karma_benefit: 'मोहनीय और ज्ञानावरणीय — मौन से कषाय-शमन',
-    sadhana: 'सम्पूर्ण मौन, उपवास, पार्श्वनाथ की पूजा',
-    color: 'bg-indigo-100 text-indigo-800 border-indigo-200'
-  },
-
-  // ── Additional festivals per Master Engineering Specification §7.3 ─────────
-  {
-    // Source: Master Engineering Specification §7.3
-    name: 'दस लक्षण पर्व (पर्युषण)',
-    sect: 'Digambara',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 5,
-    endTithi: 14,
-    approx_month: 'भाद्रपद',
-    karma_benefit: 'चारित्र मोहनीय क्षय — दश धर्म का आराधन',
-    sadhana: 'प्रतिदिन कठोर उपवास, दश-धर्म चिंतन और प्रतिक्रमण',
-    corePractices: ['Strict_Fasting', 'Ten_Dharma_Contemplations', 'Pratikramana_Daily'],
-    color: 'bg-rose-100 text-rose-900 border-rose-300'
-  },
-  {
-    // Source: Master Engineering Specification §7.3
-    name: 'अष्टान्हिका पर्व',
-    sect: 'Digambara',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 8,
-    endTithi: 15,
-    approx_month: 'कार्तिक',
-    karma_benefit: 'दर्शनावरणीय क्षय — सिद्धचक्र आराधना',
-    sadhana: 'सिद्धचक्र पूजन, मंदिर-दर्शन, नवपद ओली',
-    corePractices: ['Siddhachakra_Aradhana', 'Temple_Worship'],
-    color: 'bg-violet-100 text-violet-800 border-violet-200'
-  },
-  {
-    // Source: Master Engineering Specification §7.3
-    name: 'श्रुत पंचमी',
-    sect: 'Digambara',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 5,
-    approx_month: 'ज्येष्ठ',
-    karma_benefit: 'ज्ञानावरणीय क्षय — श्रुतज्ञान की आराधना',
-    sadhana: 'शास्त्र-पूजन, स्वाध्याय विस्तार, षट्खंडागम पठन',
-    corePractices: ['Scripture_Worship', 'Svadhyaya_Expansion'],
-    color: 'bg-sky-100 text-sky-800 border-sky-200'
-  },
-  {
-    // Source: Master Engineering Specification §7.3
-    name: 'अनंत चतुर्दशी',
-    sect: 'Digambara',
-    tithi_shukla_krishna: 'shukla',
-    tithi_num: 14,
-    approx_month: 'भाद्रपद',
-    karma_benefit: 'आयुष्य कर्म एवं गोत्र — अनंत तीर्थंकर की आराधना',
-    sadhana: 'निराहार उपवास, अनंत तीर्थंकर की विशेष पूजा',
-    corePractices: ['Nirahara_Fasting', 'Worship_Of_Anant_Tirthankara'],
-    color: 'bg-teal-100 text-teal-800 border-teal-200'
-  }
-];
 
 export function getKarmaSadhana(karmaEn: string): KarmaSadhana {
   return KARMA_SADHANA[karmaEn] || KARMA_SADHANA['Mohaniya'];
@@ -848,24 +717,27 @@ export interface BhaktamarShloka {
 // Sanskrit text: every `sanskritVerse` reads from bhaktamarDigambarText.ts (BKT-DJW,
 // verified 48/48). The literal lines this table used to carry were checked on
 // 2026-12-13 and only 4 of 26 were the right verse for their number.
+// Fears belong to verses 38-47, whose own words name them (BKT-DJW). Verses 1, 4,
+// 8-11 and 13-15 used to be filed under fears and enemies; they now carry the
+// theme of their own text. check-bhaktamar fails the build if a fear returns.
 export const BHAKTAMAR_SHLOKAS: BhaktamarShloka[] = [
   {
     shlokaNumber: 1,
-    name: 'मंगलाचरण — भूत-बाधा हरण श्लोक',
+    name: 'मंगलाचरण — जिन-चरण वन्दना श्लोक',
     targetKarma: ['Naam', 'Mohaniya'],
-    targetAffliction: 'भूत-बाधा, अपशकुन, नकारात्मक ऊर्जा, नाम-कर्म का अशुभ उदय',
+    targetAffliction: 'शुभ कार्य के आरम्भ में मन का डगमगाना',
     sanskritVerse: getBhaktamarFirstLine(1)!,
     riddhiMantra: 'ॐ ह्रीं अहं णमो अरहंताणं',
-    remedialMantra: 'ॐ ह्रीं श्रीं क्लीं भूत-बाधा-विनाशिने ऋषभदेवाय नमः स्वाहा',
+    remedialMantra: 'ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः',
     repetitionShloka: 108,
     repetitionRiddhi: 108,
     repetitionMantra: 108,
-    direction: 'उत्तर-पूर्व (ईशान कोण)',
-    timeWindow: 'प्रातः ब्रह्म-मुहूर्त (३:३० - ५:३०)',
-    somaticProtocol: 'घर के मुख्य द्वार पर गाय के गोबर से स्वस्तिक बनाएँ। तत्पश्चात् इस श्लोक का १०८ बार जाप करते हुए घर में धूप-अगरबत्ती करें।',
-    dietaryRestrictions: 'साधना-काल में नमक और तेल का त्याग; सात्विक भोजन',
+    direction: 'पूर्व',
+    timeWindow: 'प्रातःकाल',
+    somaticProtocol: 'शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है; इससे किसी फल का आश्वासन नहीं।',
+    dietaryRestrictions: 'सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें',
     timelineDays: 7,
-    karmaConnection: 'नाम-कर्म का अशुभ-नाम पक्ष और मोहनीय का मिथ्यात्व पक्ष — प्रथम श्लोक का मंगलाचरण समस्त नकारात्मक कर्म-उदय को शमन करता है।'
+    karmaConnection: 'नाम और मोहनीय कर्म का चिन्तन। श्लोक में जिन-चरण संसार-सागर में गिरते जीवों का आलम्बन कहे गए हैं; दैनिक जीवन में काम शुरू करने से पहले घबराहट हो तो यह स्मरण मन को टिकाता है।'
   },
   {
     shlokaNumber: 2,
@@ -905,21 +777,21 @@ export const BHAKTAMAR_SHLOKAS: BhaktamarShloka[] = [
   },
   {
     shlokaNumber: 4,
-    name: 'भय-निवारण श्लोक',
+    name: 'गुण-समुद्र — विनय श्लोक',
     targetKarma: ['Mohaniya', 'Naam'],
-    targetAffliction: 'भय, चिंता, पैनिक-अटैक, मनो-शारीरिक भय-विकार',
+    targetAffliction: 'अपनी बुद्धि का मान',
     sanskritVerse: getBhaktamarFirstLine(4)!,
     riddhiMantra: 'ॐ ह्रीं अहं णमो अरहंताणं सिद्धाणं',
-    remedialMantra: 'ॐ ह्रीं श्रीं क्लीं भय-विनाशिने ऋषभदेवाय नमः स्वाहा',
+    remedialMantra: 'ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः',
     repetitionShloka: 27,
     repetitionRiddhi: 108,
     repetitionMantra: 108,
-    direction: 'उत्तर-पूर्व (ईशान कोण)',
-    timeWindow: 'सोने से पूर्व रात्रि',
-    somaticProtocol: 'जाप के समय हृदय पर हाथ रखें। श्वास को धीमा करते हुए हर श्लोक-पाठ के बाद तीन गहरी श्वासें लें।',
-    dietaryRestrictions: 'चाय, कॉफी, और उत्तेजक पदार्थों का त्याग; दूध पिएँ',
+    direction: 'पूर्व',
+    timeWindow: 'प्रातःकाल',
+    somaticProtocol: 'शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है; इससे किसी फल का आश्वासन नहीं।',
+    dietaryRestrictions: 'सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें',
     timelineDays: 27,
-    karmaConnection: 'मोहनीय का नो-कषाय भय-पक्ष और नाम-कर्म का अस्थिर-नाम पक्ष — मनोविकृत भय को शान्त करता है।'
+    karmaConnection: 'मोहनीय कर्म के मान कषाय का चिन्तन। श्लोक कहता है कि प्रभु के गुण बृहस्पति जैसी बुद्धि भी नहीं कह सकती; दैनिक जीवन में "मैं सब जानता हूँ" का भाव आए तो यह विनय सिखाता है।'
   },
   {
     shlokaNumber: 5,
@@ -977,77 +849,77 @@ export const BHAKTAMAR_SHLOKAS: BhaktamarShloka[] = [
   },
   {
     shlokaNumber: 8,
-    name: 'चोर-भय और सम्पत्ति-रक्षा श्लोक',
+    name: 'अल्प-बुद्धि की भक्ति श्लोक',
     targetKarma: ['Antaraya', 'Gotra'],
-    targetAffliction: 'चोरी, डकैती, धन-हानि, संपत्ति पर खतरा',
+    targetAffliction: 'अपने को छोटा मानकर शुभ कार्य आरम्भ न कर पाना',
     // Verse 8's line was previously not Bhaktamar at all; resolved 2026-12-13
     // against the verified Digambar text (BKT-DJW).
     sanskritVerse: getBhaktamarFirstLine(8)!,
     riddhiMantra: 'ॐ ह्रीं अहं णमो अरहंताणं',
-    remedialMantra: 'ॐ ह्रीं श्रीं क्लीं चोर-भय-निवारणाय धन-संरक्षकाय नमः स्वाहा',
+    remedialMantra: 'ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः',
     repetitionShloka: 21,
     repetitionRiddhi: 108,
     repetitionMantra: 108,
-    direction: 'पश्चिम',
-    timeWindow: 'सूर्यास्त के बाद',
-    somaticProtocol: 'तिजोरी या सुरक्षित स्थान के पास बैठकर जाप करें। जाप के बाद तिजोरी पर स्वस्तिक चिह्न बनाएँ।',
-    dietaryRestrictions: 'एकाशन; नमक का त्याग',
+    direction: 'पूर्व',
+    timeWindow: 'प्रातःकाल',
+    somaticProtocol: 'शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है; इससे किसी फल का आश्वासन नहीं।',
+    dietaryRestrictions: 'सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें',
     timelineDays: 21,
-    karmaConnection: 'अंतराय का लाभ-अंतराय और गोत्र का नीच-गोत्र पक्ष — धन और संपत्ति की हानि को रोकता है।'
+    karmaConnection: 'अंतराय और गोत्र कर्म का चिन्तन। श्लोक में कमल-पत्र पर जल की बूँद भी मोती जैसी दिखती है; दैनिक जीवन में संकोच से रुका हुआ अच्छा काम आरम्भ करने का साहस इससे मिलता है।'
   },
   {
     shlokaNumber: 9,
-    name: 'हाथी-भय — शत्रु-दर्प-निवारण श्लोक',
+    name: 'जिन-कथा श्लोक',
     targetKarma: ['Naam', 'Mohaniya'],
-    targetAffliction: 'शक्तिशाली शत्रुओं का सामना, अहंकारी व्यक्तियों से रक्षा',
+    targetAffliction: 'जिन-कथा और स्वाध्याय में मन न लगना',
     sanskritVerse: getBhaktamarFirstLine(9)!,
     riddhiMantra: 'ॐ ह्रीं अहं णमो णिव्वाणगमणस्स',
-    remedialMantra: 'ॐ ह्रीं श्रीं क्लीं अरि-दर्प-नाशिने आदिनाथाय नमः स्वाहा',
+    remedialMantra: 'ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः',
     repetitionShloka: 9,
     repetitionRiddhi: 108,
     repetitionMantra: 108,
-    direction: 'दक्षिण',
-    timeWindow: 'मंगलवार प्रातःकाल',
-    somaticProtocol: 'शत्रु का नाम या चित्र सामने न रखें। केवल जिनेन्द्र की छवि के सामने जाप करें; शत्रु के प्रति क्षमा-भाव रखें।',
-    dietaryRestrictions: 'एकाशन; माँसाहार, मदिरा का सम्पूर्ण त्याग',
+    direction: 'पूर्व',
+    timeWindow: 'प्रातःकाल',
+    somaticProtocol: 'शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है; इससे किसी फल का आश्वासन नहीं।',
+    dietaryRestrictions: 'सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें',
     timelineDays: 9,
-    karmaConnection: 'नाम-कर्म का अनादेय-नाम और मोहनीय का अनन्तानुबन्धी मान पक्ष — शत्रु के दर्प का क्षय करता है।'
+    karmaConnection: 'नाम और मोहनीय कर्म का चिन्तन। श्लोक कहता है कि प्रभु की कथा भी पापों को हरती है, जैसे दूर का सूर्य कमल खिलाता है; दैनिक जीवन में व्यर्थ चर्चा छोड़कर धर्म-कथा सुनने का अभ्यास करें।'
   },
   {
     shlokaNumber: 10,
-    name: 'सिंह-भय — हिंसा-रक्षा श्लोक',
+    name: 'प्रभु-समान होने की भावना श्लोक',
     targetKarma: ['Ayushya', 'Naam'],
-    targetAffliction: 'हिंसक व्यक्ति से रक्षा, दुर्घटना-भय, जीवन को खतरा',
+    targetAffliction: 'अपने आत्म-स्वरूप पर विश्वास की कमी',
     sanskritVerse: getBhaktamarFirstLine(10)!,
     riddhiMantra: 'ॐ ह्रीं अहं णमो लोगस्सुज्जोअगराणं',
-    remedialMantra: 'ॐ ह्रीं श्रीं क्लीं हिंसा-बाधा-निवारणाय नमः स्वाहा',
+    remedialMantra: 'ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः',
     repetitionShloka: 10,
     repetitionRiddhi: 108,
     repetitionMantra: 108,
-    direction: 'उत्तर-पूर्व (ईशान कोण)',
-    timeWindow: 'प्रातः यात्रा से पूर्व',
-    somaticProtocol: 'यात्रा से पहले इस श्लोक का पाठ करके ताम्र-जल अपने ऊपर छिड़कें। दुर्घटना-स्थल या कार्य-स्थल पर जाने से पूर्व अनिवार्य।',
-    dietaryRestrictions: 'यात्रा के दिन एकाशन या फलाहार',
+    direction: 'पूर्व',
+    timeWindow: 'प्रातःकाल',
+    somaticProtocol: 'शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है; इससे किसी फल का आश्वासन नहीं।',
+    dietaryRestrictions: 'सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें',
     timelineDays: 21,
-    karmaConnection: 'आयुष्य-कर्म की अकाल-मृत्यु सम्भावना और नाम-कर्म का असाधारण प्रभाव — जीवन-रक्षा का मार्ग खोलता है।'
+    karmaConnection: 'आयुष्य और नाम कर्म का चिन्तन। श्लोक कहता है कि गुणों की स्तुति करने वाला प्रभु के समान हो जाता है; दैनिक जीवन में देह और पद की पहचान से आगे आत्मा को देखने का अभ्यास करें।'
   },
   {
     shlokaNumber: 11,
-    name: 'अग्नि-भय — अग्नि-शमन श्लोक',
+    name: 'जिन-दर्शन में तृप्ति श्लोक',
     targetKarma: ['Vedaniya', 'Naam'],
-    targetAffliction: 'अग्नि-दुर्घटना, जलन, बिजली-आग, घर में अग्नि-बाधा',
+    targetAffliction: 'मन का बार-बार विषयों की ओर भागना',
     sanskritVerse: getBhaktamarFirstLine(11)!,
     riddhiMantra: 'ॐ ह्रीं अहं णमो सिद्धाणं',
-    remedialMantra: 'ॐ ह्रीं श्रीं क्लीं अग्नि-शमन-प्रभावाय नमः स्वाहा',
+    remedialMantra: 'ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः',
     repetitionShloka: 11,
     repetitionRiddhi: 108,
     repetitionMantra: 108,
-    direction: 'उत्तर',
-    timeWindow: 'प्रातः रसोई खोलने से पूर्व',
-    somaticProtocol: 'रसोई में या अग्नि-स्रोत के पास जल-कलश रखकर जाप करें। जाप के बाद जल से घर के चारों कोनों को छिड़कें।',
-    dietaryRestrictions: 'तेल और घी का न्यूनतम उपयोग; ठंडे पदार्थों का सेवन',
+    direction: 'पूर्व',
+    timeWindow: 'प्रातःकाल',
+    somaticProtocol: 'शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है; इससे किसी फल का आश्वासन नहीं।',
+    dietaryRestrictions: 'सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें',
     timelineDays: 11,
-    karmaConnection: 'असाता वेदनीय का अग्नि-दाह पक्ष और नाम-कर्म का उपघात-नाम पक्ष — शरीर और गृह को अग्नि से सुरक्षित रखता है।'
+    karmaConnection: 'वेदनीय और नाम कर्म का चिन्तन। श्लोक कहता है कि क्षीरसागर का जल पीकर खारा जल कौन चाहेगा; दैनिक जीवन में नई वस्तु की चाह उठे तो यह सन्तोष की ओर लौटाता है।'
   },
   {
     shlokaNumber: 12,
@@ -1069,57 +941,57 @@ export const BHAKTAMAR_SHLOKAS: BhaktamarShloka[] = [
   },
   {
     shlokaNumber: 13,
-    name: 'बन्धन-मुक्ति — कारागार-मुक्ति श्लोक',
+    name: 'निष्कलंक मुख श्लोक',
     targetKarma: ['Antaraya', 'Naam'],
-    targetAffliction: 'न्यायालय-विवाद, कारावास-बाधा, कानूनी उलझन, असत्य आरोप',
+    targetAffliction: 'रूप और प्रशंसा की तुलना से हीनता या मान',
     sanskritVerse: getBhaktamarFirstLine(13)!,
     riddhiMantra: 'ॐ ह्रीं अहं णमो परमेष्ठिभ्यः',
-    remedialMantra: 'ॐ ह्रीं श्रीं क्लीं बन्धन-मुक्ति-दायिने नेमिनाथाय नमः स्वाहा',
+    remedialMantra: 'ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः',
     repetitionShloka: 13,
     repetitionRiddhi: 108,
     repetitionMantra: 108,
-    direction: 'पश्चिम',
-    timeWindow: 'बुधवार प्रातःकाल',
-    somaticProtocol: 'बन्दी व्यक्ति का नाम लिखकर जिनेन्द्र के चरणों में रखें। जाप पूर्ण होने पर वह पर्ची जल में प्रवाहित करें।',
-    dietaryRestrictions: 'एकाशन; आटे-चावल का न्यूनतम सेवन',
+    direction: 'पूर्व',
+    timeWindow: 'प्रातःकाल',
+    somaticProtocol: 'शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है; इससे किसी फल का आश्वासन नहीं।',
+    dietaryRestrictions: 'सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें',
     timelineDays: 40,
-    karmaConnection: 'अंतराय का वीर्य-अंतराय और नाम-कर्म का बन्धन-नाम पक्ष — कानूनी और शारीरिक बन्धन से मुक्ति का मार्ग।'
+    karmaConnection: 'अंतराय और नाम कर्म का चिन्तन। श्लोक में प्रभु के मुख के आगे चन्द्रमा भी मलिन है; दैनिक जीवन में दूसरों से रूप या यश की तुलना करते समय यह वीतरागता की ओर दृष्टि ले जाता है।'
   },
   {
     shlokaNumber: 14,
-    name: 'अरि-सेना-निवारण — शत्रु-पराजय श्लोक',
+    name: 'त्रिलोक-व्यापी गुण श्लोक',
     targetKarma: ['Naam', 'Antaraya'],
-    targetAffliction: 'शत्रुओं का समूह, सामूहिक विरोध, प्रतिस्पर्धा में पराजय',
+    targetAffliction: 'दूसरों के गुण देखकर ईर्ष्या',
     sanskritVerse: getBhaktamarFirstLine(14)!,
     riddhiMantra: 'ॐ ह्रीं अहं णमो अरहंताणं',
-    remedialMantra: 'ॐ ह्रीं श्रीं क्लीं अरि-दल-विध्वंसिने आदिनाथाय नमः स्वाहा',
+    remedialMantra: 'ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः',
     repetitionShloka: 14,
     repetitionRiddhi: 108,
     repetitionMantra: 108,
-    direction: 'दक्षिण',
-    timeWindow: 'मंगलवार और रविवार प्रातःकाल',
-    somaticProtocol: 'शत्रुओं की संख्या मन में गिनें और हर संख्या के बाद एक फूल चढ़ाएँ। यह संख्या-उपाय ७ दिन तक जारी रखें।',
-    dietaryRestrictions: 'माँस-मदिरा का सम्पूर्ण त्याग; एकाशन',
+    direction: 'पूर्व',
+    timeWindow: 'प्रातःकाल',
+    somaticProtocol: 'शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है; इससे किसी फल का आश्वासन नहीं।',
+    dietaryRestrictions: 'सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें',
     timelineDays: 14,
-    karmaConnection: 'नाम-कर्म का अनादेय-नाम और परघात-नाम पक्ष — शत्रु-समूह के दुष्प्रभाव को निष्क्रिय करता है।'
+    karmaConnection: 'नाम और अंतराय कर्म का चिन्तन। श्लोक में प्रभु के गुण पूर्ण चन्द्र की कलाओं की तरह तीनों लोकों में फैलते हैं; दैनिक जीवन में किसी की प्रशंसा सुनकर मन जले तो गुण-ग्रहण का अभ्यास करें।'
   },
   {
     shlokaNumber: 15,
-    name: 'एकाकी शत्रु-निवारण श्लोक',
+    name: 'अचल मन — संयम श्लोक',
     targetKarma: ['Mohaniya', 'Naam'],
-    targetAffliction: 'एकल शत्रु की ईर्ष्या, किसी विशेष व्यक्ति की शत्रुता',
+    targetAffliction: 'इंद्रिय-विषयों से मन का डिगना',
     sanskritVerse: getBhaktamarFirstLine(15)!,
     riddhiMantra: 'ॐ ह्रीं अहं णमो णिव्वाणगमणस्स',
-    remedialMantra: 'ॐ ह्रीं श्रीं क्लीं शत्रु-निवारणाय नमः स्वाहा',
+    remedialMantra: 'ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः',
     repetitionShloka: 15,
     repetitionRiddhi: 108,
     repetitionMantra: 108,
-    direction: 'पश्चिम',
-    timeWindow: 'शनिवार सायंकाल',
-    somaticProtocol: 'शत्रु के प्रति क्षमा-भाव रखते हुए जाप करें। क्रोध या प्रतिशोध की भावना के साथ यह साधना नहीं करनी चाहिए।',
-    dietaryRestrictions: 'नमक-तेल का त्याग शनिवार को; सात्विक भोजन',
+    direction: 'पूर्व',
+    timeWindow: 'प्रातःकाल',
+    somaticProtocol: 'शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है; इससे किसी फल का आश्वासन नहीं।',
+    dietaryRestrictions: 'सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें',
     timelineDays: 27,
-    karmaConnection: 'मोहनीय का अनन्तानुबन्धी क्रोध-मान पक्ष — दूसरों में हमारे प्रति उठने वाली शत्रुता की भावना को शान्त करता है।'
+    karmaConnection: 'मोहनीय और नाम कर्म का चिन्तन। श्लोक में प्रभु का मन मेरु-शिखर की तरह अचल है; दैनिक जीवन में आकर्षण या क्रोध के क्षण में ठहरने का अभ्यास करें।'
   },
   {
     shlokaNumber: 16,
@@ -1285,7 +1157,7 @@ export const BHAKTAMAR_SHLOKAS: BhaktamarShloka[] = [
   },
   {
     shlokaNumber: 45,
-    name: 'दीर्घ कष्ट में समता श्लोक',
+    name: 'जलोदर आदि रोग-भय में समता श्लोक',
     targetKarma: ['Ayushya', 'Vedaniya'],
     targetAffliction: 'लम्बे रोग में निराशा और भय',
     sanskritVerse: getBhaktamarFirstLine(45)!,

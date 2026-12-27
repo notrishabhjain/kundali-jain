@@ -5,8 +5,9 @@
 // source behind them.
 //
 //   1. Which shlokas address which karma?
-//      ATTESTED. The remedial matrix of the Manatunga tradition assigns each
-//      shloka a target karma and affliction.
+//      PARTLY ATTESTED. For verses 38-47 the fear is in the verse's own words
+//      (BKT-DJW), and fear is a nokashaya of mohaniya (Tattvarthasutra 8/9).
+//      Elsewhere the karma is a lineage list, not the text.
 //      Source: BKT-1 (Manatunga Acharya, ~7th c. CE) via GAP_CLOSING_RESEARCH GR.1.
 //      NOT Agamic — devotional tradition, and labelled as such.
 //
@@ -195,8 +196,8 @@ export function selectBhaktamarForBirth(
     alternates,
     karma,
     provenanceHindi:
-      `पात्रता (कौन-से श्लोक इस कर्म हेतु हैं) मानतुंगाचार्य की परम्परागत भक्तामर ` +
-      `चिकित्सा-सूची से है। किन्तु इनमें से कौन-सा श्लोक आपका प्रमुख है — यह इस ` +
+      `श्लोक ३८ से ४७ में जो भय बताया गया है, वह मानतुंगाचार्य के श्लोक के अपने शब्दों में है। ` +
+      `किस श्लोक पर किस कर्म का चिन्तन करें और इनमें से कौन-सा श्लोक आपका प्रमुख है — यह इस ` +
       `संगणक का अपना संकलित नियम है, किसी शास्त्र का विधान नहीं। ` +
       `शेष ${alternates.length} श्लोक भी आपके ${KARMA_HINDI[karma] ?? karma} कर्म हेतु समान रूप से विहित हैं।`,
   };

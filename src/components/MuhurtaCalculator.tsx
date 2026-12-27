@@ -39,10 +39,8 @@ interface Muhurta {
 }
 
 const VRAT_META: Record<UpcomingVrat['vratType'], { title: string; quality: Quality; timing: string }> = {
-  ekadashi:    { title: 'एकादशी',      quality: 'uttam',   timing: 'ब्रह्म-मुहूर्त प्रातः ४:३०–६:०० बजे' },
+  ashtami:     { title: 'अष्टमी',      quality: 'uttam',   timing: 'प्रातः ४:३०–६:०० बजे' },
   chaturdashi: { title: 'चतुर्दशी',    quality: 'uttam',   timing: 'प्रातः ५:०० या सांयकाल ५:३०–७:०० बजे' },
-  purnima:     { title: 'पूर्णिमा',    quality: 'shubha',  timing: 'चन्द्रोदय के साथ — सांय ६:०० बजे+' },
-  amavasya:    { title: 'अमावस्या',    quality: 'shubha',  timing: 'प्रातःकाल ५:००–८:०० बजे' },
   nakshatra:   { title: 'जन्म-नक्षत्र', quality: 'uttam',  timing: 'प्रातः ५:०० से ८:०० (या दोपहर)' },
 };
 
@@ -81,13 +79,9 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
       const sadhanaText =
         v.vratType === 'nakshatra'
           ? `${nakshatraHindi} नक्षत्र: श्री ${profile.tirthankarAffinity} भगवान की विशेष पूजा + ${sadhana.primaryMantra.count} बार ${sadhana.primaryMantra.text}`
-          : v.vratType === 'ekadashi'
-            ? `उपवास + ${sadhana.primaryMantra.count} बार ${sadhana.primaryMantra.text} (${sadhana.primaryMantra.timing})`
-            : v.vratType === 'chaturdashi'
-              ? `${sadhana.secondaryMantra.stotraName} — ${sadhana.secondaryMantra.count} बार पाठ`
-              : v.vratType === 'purnima'
-                ? `पूर्णिमा व्रत + सिद्धचक्र पूजा। ${sadhana.samanyaUpaya}`
-                : `अमावस्या: णमोकार मंत्र १०८ बार + ${sadhana.samanyaUpaya}`;
+          : v.vratType === 'ashtami'
+            ? `शक्ति अनुसार उपवास + ${sadhana.primaryMantra.count} बार ${sadhana.primaryMantra.text} (${sadhana.primaryMantra.timing})`
+            : `${sadhana.secondaryMantra.stotraName} — ${sadhana.secondaryMantra.count} बार पाठ`;
 
       return {
         date: v.date,
@@ -133,7 +127,7 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
       <div className="flex items-start gap-3 bg-rose-50 p-4 rounded-xl border border-rose-200">
         <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
         <p className="text-sm text-rose-800">
-          <strong>{dashaLord} महादशा</strong> में साधना संकल्प <strong>एकादशी, पूर्णिमा या {nakshatraHindi} नक्षत्र-दिन</strong> पर प्रारंभ करें।
+          <strong>{dashaLord} महादशा</strong> में साधना संकल्प <strong>अष्टमी, चतुर्दशी या {nakshatraHindi} नक्षत्र-दिन</strong> पर प्रारंभ करें।
           दशा स्वामी के <strong>अनुकूल वार:</strong> {DASHA_LORD_DAYS[dashaLordEn] || 'गुरुवार, सोमवार'}।
           {profile.currentDasha?.antardashaInfo?.lord_hindi && (
             <> वर्तमान <strong>{profile.currentDasha.antardashaInfo.lord_hindi} अंतर्दशा</strong> में इन तिथियों की ऊर्जा और प्रबल है।</>
@@ -163,7 +157,7 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
         </h3>
         <div className="grid sm:grid-cols-3 gap-4">
           {fixedWindows.map(w => (
-            <div key={w.key} className={`p-4 rounded-xl border ${
+            <div key={w.hindiName} className={`p-4 rounded-xl border ${
               w.qualityHindi === 'परिहार्य' ? 'bg-gray-50 border-gray-200' : 'bg-indigo-50 border-indigo-200'}`}>
               <div className="flex items-center justify-between mb-1">
                 <h4 className="font-bold text-gray-900 text-sm">{w.hindiName}</h4>
@@ -243,13 +237,13 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
             <h3 className="font-bold text-amber-900">{profile.dominantKarma} कर्म का विशेष काल</h3>
           </div>
           <p className="text-sm text-amber-800 leading-relaxed">
-            <strong>शुभ तिथि:</strong> {sadhana.tapasya?.tithi || 'एकादशी / पूर्णिमा'} — इस तिथि पर <strong>{sadhana.tapasya?.anusthana || sadhana.primaryMantra.text}</strong> का अनुष्ठान करें।
+            <strong>शुभ तिथि:</strong> {sadhana.tapasya?.tithi || 'अष्टमी और चतुर्दशी'} — इस तिथि पर <strong>{sadhana.tapasya?.anusthana || sadhana.primaryMantra.text}</strong> का अनुष्ठान करें।
           </p>
         </div>
         <div className="bg-indigo-50 p-5 rounded-xl border border-indigo-200">
           <h3 className="font-bold text-indigo-900 mb-2">महायोग</h3>
           <p className="text-sm text-indigo-800 leading-relaxed">
-            जब <strong>{nakshatraHindi} नक्षत्र</strong> और <strong>एकादशी</strong> एक ही दिन पड़ें — वह दिन महा-अनुष्ठान का दिन है।
+            जब <strong>{nakshatraHindi} नक्षत्र</strong> और <strong>अष्टमी</strong> एक ही दिन पड़ें — वह दिन महा-अनुष्ठान का दिन है।
             उस दिन <strong>{sadhana.primaryMantra.count} × २</strong> बार जाप करें।
           </p>
         </div>

@@ -10,6 +10,7 @@
 //  - Three-layer dashā synthesis (mahā → antar → pratyantar): MP-§D2.
 //  - Tirthankara affinity weaving: MP-§C1 + MP-§C2.
 //
+import { getObservedTithis, tithiName, toDateStr, type ObservedTithi } from './jainCalendar';
 import { computeGrahaChart, type GrahaChart } from './planets';
 import {
   NAKSHATRAS, getNakshatraByDegree, getNakshatraPada,
@@ -18,7 +19,7 @@ import {
 } from '../data/nakshatras';
 import { calculateIshtakaal, calculateJainZodiacProjection, type IshtakaalResult, type JainZodiacProjection } from '../data/jainCosmology';
 import { calculateApparentSunTimes } from './sunriseEngine';
-import { resolveShadGhatiTithi, getGandantStatus } from './calendarEngine';
+import { getGandantStatus } from './calendarEngine';
 // Single source of astronomical truth — see src/lib/astronomy.ts. This file
 // previously carried its own 16-term lunar truncation that disagreed with
 // calendarEngine's 10-term one by up to 8.8 arcmin.
@@ -367,7 +368,7 @@ export function getTodayContext(): DayContext {
 
 // ─── Upcoming vrat dates computation ─────────────────────────────────────────
 
-export type VratType = 'ekadashi' | 'chaturdashi' | 'purnima' | 'amavasya' | 'nakshatra';
+export type VratType = 'ashtami' | 'chaturdashi' | 'nakshatra';
 
 export interface UpcomingVrat {
   date: Date;
@@ -378,91 +379,53 @@ export interface UpcomingVrat {
   nakshatraIndex: number;  // 0-26
   vratType: VratType;
   name: string;
-  /** true when the Shad-Ghati rule moved this vrat to the preceding civil day */
-  shadGhatiAdjusted?: boolean;
   /** present when a Kshaya (lost) tithi was detected around this date */
   kshayaNote?: string;
 }
 
-const TITHI_NAMES_HINDI = [
-  'प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी',
-  'षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी',
-  'एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा'
-];
-
-
-export function getUpcomingVratDates(birthNakshatraIndex: number, daysAhead = 60): UpcomingVrat[] {
-  const SPECIAL_TITHIS = new Set([10, 13, 14, 25, 28, 29]);
-  const today = new Date();
+/**
+ * Ashtami and chaturdashi of both pakshas, plus the days the Moon is in the
+ * birth nakshatra at sunrise (this app's own personal reminder).
+ *
+ * Source: RK §106, §140 (the four monthly parvas of proshadhopavasa). Ekadashi,
+ * Purnima and Amavasya are not among them; ekadashi used to be listed here and
+ * ashtami left out. The day follows the six-ghati rule in jainCalendar.ts.
+ */
+export function getUpcomingVratDates(birthNakshatraIndex: number, daysAhead = 60, from = new Date()): UpcomingVrat[] {
   const results: UpcomingVrat[] = [];
-
-  let prevTithiRaw = -1;
   let prevNakshatraIdx = -1;
 
   for (let i = 0; i < daysAhead; i++) {
-    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-    const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-    const jde = toJulianDay(dateStr, '06:00');
+    const d = new Date(from.getFullYear(), from.getMonth(), from.getDate() + i);
+    const dateStr = toDateStr(d);
+    const sidereal = getSiderealLongitude(toJulianDay(dateStr, '06:00'));
+    const nakshatraIdx = Math.min(Math.floor(normDeg(sidereal) / (360 / 27)), 26);
+    const tithis = getObservedTithis(dateStr);
 
-    const moonTropical = getMoonTropicalLongitude(jde);
-    const sunLong = getSunLongitude(jde);
-    const elongation = normDeg(moonTropical - sunLong);
-    const tithiRaw = Math.floor(elongation / 12);   // 0-29
-    const paksha: 'shukla' | 'krishna' = elongation < 180 ? 'shukla' : 'krishna';
-    const tithiNum = tithiRaw < 15 ? tithiRaw + 1 : tithiRaw - 14;
-    const tithiHindi = tithiRaw === 29
-      ? 'अमावस्या'
-      : (TITHI_NAMES_HINDI[tithiNum - 1] || 'एकादशी');
+    const base = (t: ObservedTithi) => ({
+      date: d,
+      tithiRaw: t.index,
+      paksha: (t.index < 15 ? 'shukla' : 'krishna') as 'shukla' | 'krishna',
+      tithiNum: t.num,
+      tithiHindi: tithiName(t.index),
+      nakshatraIndex: nakshatraIdx,
+    });
 
-    const sidereal = getSiderealLongitude(jde);
-    const nakshatraIdx = Math.min(Math.floor(normDeg(sidereal) / 13.333333), 26);
-
-    // Tithi-based vrats — record when tithi changes to a special value.
-    // Shad-Ghati rule (GAP_CLOSING_RESEARCH GP.8/GP.9 — Jain panchang parva-nirnay):
-    // a tithi present at sunrise must survive ≥6 ghatis after sunrise; otherwise the
-    // vrat is observed on the PRECEDING day. Kshaya (lost) tithi also shifts earlier.
-    if (tithiRaw !== prevTithiRaw && SPECIAL_TITHIS.has(tithiRaw)) {
-      const resolution = resolveShadGhatiTithi(dateStr, '06:00', i > 0 ? prevTithiRaw : undefined);
-      const shadGhatiAdjusted = !resolution.shadGhatiValid;
-
-      let vratType: VratType;
-      let name: string;
-      if (tithiRaw === 10)  { vratType = 'ekadashi';    name = 'शुक्ल एकादशी'; }
-      else if (tithiRaw === 25) { vratType = 'ekadashi'; name = 'कृष्ण एकादशी'; }
-      else if (tithiRaw === 13) { vratType = 'chaturdashi'; name = 'शुक्ल चतुर्दशी'; }
-      else if (tithiRaw === 28) { vratType = 'chaturdashi'; name = 'कृष्ण चतुर्दशी'; }
-      else if (tithiRaw === 14) { vratType = 'purnima';  name = 'पूर्णिमा'; }
-      else                       { vratType = 'amavasya'; name = 'अमावस्या'; }
-
-      if (shadGhatiAdjusted) {
-        name += ' (षड्-घटि: पूर्व दिन संपन्न)';
-      }
-
-      // Under the Shad-Ghati shift the vrat belongs to the preceding civil day.
-      const eventDate = shadGhatiAdjusted ? new Date(d.getTime() - 24 * 60 * 60 * 1000) : new Date(d);
-
+    for (const t of tithis) {
+      if (t.repeat || (t.num !== 8 && t.num !== 14)) continue;
       results.push({
-        date: eventDate,
-        tithiRaw, paksha, tithiNum, tithiHindi,
-        nakshatraIndex: nakshatraIdx,
-        vratType, name,
-        shadGhatiAdjusted,
-        kshayaNote: resolution.kshayaDetected
-          ? 'क्षय तिथि — तिथि सूर्योदय के मध्य ही समाप्त; व्रत पूर्व दिन अथवा इसी दिन प्रातः संपन्न करें।'
-          : undefined
+        ...base(t),
+        vratType: t.num === 8 ? 'ashtami' : 'chaturdashi',
+        name: `${t.paksha} ${tithiName(t.index)}`,
+        kshayaNote: t.kshaya ? 'क्षय तिथि — सूर्योदय के बाद छह घड़ी नहीं रहती, इसलिए आरम्भ के दिन मान्य' : undefined,
       });
     }
-
-    // Nakshatra-based vrat — record when moon enters birth nakshatra
     if (nakshatraIdx === birthNakshatraIndex && prevNakshatraIdx !== birthNakshatraIndex) {
-      results.push({ date: new Date(d), tithiRaw, paksha, tithiNum, tithiHindi, nakshatraIndex: nakshatraIdx, vratType: 'nakshatra', name: 'जन्म नक्षत्र व्रत' });
+      results.push({ ...base(tithis[0]), vratType: 'nakshatra', name: 'जन्म नक्षत्र व्रत' });
     }
-
-    prevTithiRaw = tithiRaw;
     prevNakshatraIdx = nakshatraIdx;
   }
-
-  return results.sort((a, b) => a.date.getTime() - b.date.getTime());
+  return results;
 }
 
 // ─── Narrative generator ──────────────────────────────────────────────────────

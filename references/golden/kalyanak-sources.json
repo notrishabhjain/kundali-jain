@@ -1,0 +1,1423 @@
+{
+ "note": "Kalyanak tithis by source. TLP Tiloyapannatti 4, HP Harivamshapurana 60, MP Mahapurana/Uttarapurana (all three via the JainKosh Tirthankara table), EOJ Digambar kalyanak calendar 2024. S shukla, K krishna, K30 Amavasya.",
+ "tithis": {
+  "1-garbha": {
+   "MP": [
+    "Ashadha K2"
+   ],
+   "EOJ": [
+    "Ashadha K2"
+   ]
+  },
+  "1-janma": {
+   "HP": [
+    "Chaitra K9"
+   ],
+   "MP": [
+    "Chaitra K9"
+   ],
+   "TLP": [
+    "Chaitra K9"
+   ],
+   "EOJ": [
+    "Chaitra K9"
+   ]
+  },
+  "1-jnan": {
+   "TLP": [
+    "Phalguna K11"
+   ],
+   "HP": [
+    "Phalguna K11"
+   ],
+   "MP": [
+    "Phalguna K11"
+   ]
+  },
+  "1-moksha": {
+   "HP": [
+    "Magha K14"
+   ],
+   "MP": [
+    "Magha K14"
+   ],
+   "TLP": [
+    "Magha K14"
+   ]
+  },
+  "1-tap": {
+   "HP": [
+    "Chaitra K9"
+   ],
+   "MP": [
+    "Chaitra K9"
+   ],
+   "TLP": [
+    "Chaitra K9"
+   ],
+   "EOJ": [
+    "Chaitra K9"
+   ]
+  },
+  "2-garbha": {
+   "MP": [
+    "Jyeshtha K30"
+   ],
+   "EOJ": [
+    "Jyeshtha K30"
+   ]
+  },
+  "2-janma": {
+   "HP": [
+    "Magha S10"
+   ],
+   "MP": [
+    "Magha S10"
+   ],
+   "TLP": [
+    "Magha S10"
+   ]
+  },
+  "2-jnan": {
+   "TLP": [
+    "Pausha S14"
+   ],
+   "HP": [
+    "Phalguna K11"
+   ],
+   "MP": [
+    "Pausha S11"
+   ]
+  },
+  "2-moksha": {
+   "HP": [
+    "Chaitra S5"
+   ],
+   "MP": [
+    "Chaitra S5"
+   ],
+   "TLP": [
+    "Chaitra S5"
+   ],
+   "EOJ": [
+    "Chaitra S5"
+   ]
+  },
+  "2-tap": {
+   "HP": [
+    "Magha S9"
+   ],
+   "MP": [
+    "Magha S9"
+   ],
+   "TLP": [
+    "Magha S9"
+   ]
+  },
+  "3-garbha": {
+   "MP": [
+    "Phalguna S8"
+   ],
+   "EOJ": [
+    "Phalguna S8"
+   ]
+  },
+  "3-janma": {
+   "MP": [
+    "Kartika S15"
+   ],
+   "TLP": [
+    "Margashirsha S15"
+   ],
+   "HP": [
+    "Margashirsha S15"
+   ],
+   "EOJ": [
+    "Kartika S15"
+   ]
+  },
+  "3-jnan": {
+   "TLP": [
+    "Kartika K5"
+   ],
+   "HP": [
+    "Kartika K5"
+   ],
+   "MP": [
+    "Kartika K4"
+   ],
+   "EOJ": [
+    "Kartika K4"
+   ]
+  },
+  "3-moksha": {
+   "HP": [
+    "Chaitra S6"
+   ],
+   "MP": [
+    "Chaitra S6"
+   ],
+   "TLP": [
+    "Chaitra S6"
+   ],
+   "EOJ": [
+    "Chaitra S6"
+   ]
+  },
+  "3-tap": {
+   "TLP": [
+    "Margashirsha S15"
+   ],
+   "HP": [
+    "Margashirsha S15"
+   ],
+   "EOJ": [
+    "Margashirsha S15"
+   ]
+  },
+  "4-garbha": {
+   "MP": [
+    "Vaishakha S6"
+   ],
+   "EOJ": [
+    "Vaishakha S6"
+   ]
+  },
+  "4-janma": {
+   "HP": [
+    "Magha S12"
+   ],
+   "MP": [
+    "Magha S12"
+   ],
+   "TLP": [
+    "Magha S12"
+   ]
+  },
+  "4-jnan": {
+   "TLP": [
+    "Kartika S5"
+   ],
+   "HP": [
+    "Pausha S15"
+   ],
+   "MP": [
+    "Pausha S14"
+   ]
+  },
+  "4-moksha": {
+   "HP": [
+    "Vaishakha S7"
+   ],
+   "TLP": [
+    "Vaishakha S7"
+   ],
+   "MP": [
+    "Vaishakha S6"
+   ],
+   "EOJ": [
+    "Vaishakha S6"
+   ]
+  },
+  "4-tap": {
+   "HP": [
+    "Magha S12"
+   ],
+   "MP": [
+    "Magha S12"
+   ],
+   "TLP": [
+    "Magha S12"
+   ]
+  },
+  "5-garbha": {
+   "MP": [
+    "Shravana S2"
+   ],
+   "EOJ": [
+    "Shravana S2"
+   ]
+  },
+  "5-janma": {
+   "MP": [
+    "Chaitra S11"
+   ],
+   "TLP": [
+    "Shravana S11"
+   ],
+   "HP": [
+    "Shravana S11"
+   ],
+   "EOJ": [
+    "Chaitra S11"
+   ]
+  },
+  "5-jnan": {
+   "TLP": [
+    "Pausha S15"
+   ],
+   "HP": [
+    "Chaitra S10"
+   ],
+   "MP": [
+    "Chaitra S11"
+   ],
+   "EOJ": [
+    "Chaitra S11"
+   ]
+  },
+  "5-moksha": {
+   "HP": [
+    "Chaitra S10"
+   ],
+   "TLP": [
+    "Chaitra S10"
+   ],
+   "MP": [
+    "Chaitra S11"
+   ],
+   "EOJ": [
+    "Chaitra S11"
+   ]
+  },
+  "5-tap": {
+   "HP": [
+    "Vaishakha S9"
+   ],
+   "MP": [
+    "Vaishakha S9"
+   ],
+   "TLP": [
+    "Vaishakha S9"
+   ],
+   "EOJ": [
+    "Vaishakha S9"
+   ]
+  },
+  "6-garbha": {
+   "MP": [
+    "Magha K6"
+   ]
+  },
+  "6-janma": {
+   "HP": [
+    "Kartika K13"
+   ],
+   "MP": [
+    "Kartika K13"
+   ],
+   "TLP": [
+    "Ashvina K13"
+   ],
+   "EOJ": [
+    "Kartika K13"
+   ]
+  },
+  "6-jnan": {
+   "TLP": [
+    "Vaishakha S10"
+   ],
+   "HP": [
+    "Chaitra S10"
+   ],
+   "MP": [
+    "Chaitra S15"
+   ],
+   "EOJ": [
+    "Chaitra S15"
+   ]
+  },
+  "6-moksha": {
+   "HP": [
+    "Phalguna K4"
+   ],
+   "MP": [
+    "Phalguna K4"
+   ],
+   "TLP": [
+    "Phalguna K4"
+   ]
+  },
+  "6-tap": {
+   "HP": [
+    "Kartika K13"
+   ],
+   "MP": [
+    "Kartika K13"
+   ],
+   "TLP": [
+    "Kartika K13"
+   ],
+   "EOJ": [
+    "Kartika K13"
+   ]
+  },
+  "7-garbha": {
+   "MP": [
+    "Bhadrapada S6"
+   ],
+   "EOJ": [
+    "Bhadrapada S6"
+   ]
+  },
+  "7-janma": {
+   "HP": [
+    "Jyeshtha S12"
+   ],
+   "MP": [
+    "Jyeshtha S12"
+   ],
+   "EOJ": [
+    "Jyeshtha S12"
+   ]
+  },
+  "7-jnan": {
+   "TLP": [
+    "Phalguna K7"
+   ],
+   "HP": [
+    "Phalguna K7"
+   ],
+   "MP": [
+    "Phalguna K6"
+   ]
+  },
+  "7-moksha": {
+   "HP": [
+    "Phalguna K6"
+   ],
+   "TLP": [
+    "Phalguna K6"
+   ],
+   "MP": [
+    "Phalguna S7"
+   ]
+  },
+  "7-tap": {
+   "HP": [
+    "Jyeshtha S12"
+   ],
+   "MP": [
+    "Jyeshtha S12"
+   ],
+   "TLP": [
+    "Jyeshtha S12"
+   ],
+   "EOJ": [
+    "Jyeshtha S12"
+   ]
+  },
+  "8-garbha": {
+   "MP": [
+    "Chaitra K5"
+   ],
+   "EOJ": [
+    "Chaitra K5"
+   ]
+  },
+  "8-janma": {
+   "HP": [
+    "Pausha K11"
+   ],
+   "MP": [
+    "Pausha K11"
+   ],
+   "TLP": [
+    "Pausha K11"
+   ],
+   "EOJ": [
+    "Pausha K11"
+   ]
+  },
+  "8-jnan": {
+   "TLP": [
+    "Phalguna K7"
+   ],
+   "HP": [
+    "Phalguna K7"
+   ],
+   "MP": [
+    "Phalguna K7"
+   ]
+  },
+  "8-moksha": {
+   "HP": [
+    "Bhadrapada S7"
+   ],
+   "TLP": [
+    "Bhadrapada S7"
+   ],
+   "MP": [
+    "Phalguna S7"
+   ],
+   "EOJ": [
+    "Phalguna S7"
+   ]
+  },
+  "8-tap": {
+   "HP": [
+    "Pausha K11"
+   ],
+   "MP": [
+    "Pausha K11"
+   ],
+   "TLP": [
+    "Pausha K11"
+   ],
+   "EOJ": [
+    "Pausha K11"
+   ]
+  },
+  "9-garbha": {
+   "MP": [
+    "Phalguna K9"
+   ]
+  },
+  "9-janma": {
+   "HP": [
+    "Margashirsha S1"
+   ],
+   "MP": [
+    "Margashirsha S1"
+   ],
+   "TLP": [
+    "Margashirsha S1"
+   ],
+   "EOJ": [
+    "Margashirsha S1"
+   ]
+  },
+  "9-jnan": {
+   "TLP": [
+    "Kartika S3"
+   ],
+   "HP": [
+    "Kartika S3"
+   ],
+   "MP": [
+    "Kartika S2"
+   ],
+   "EOJ": [
+    "Kartika S2"
+   ]
+  },
+  "9-moksha": {
+   "TLP": [
+    "Ashvina S8"
+   ],
+   "HP": [
+    "Bhadrapada S8"
+   ],
+   "MP": [
+    "Bhadrapada S8"
+   ],
+   "EOJ": [
+    "Bhadrapada S8"
+   ]
+  },
+  "9-tap": {
+   "HP": [
+    "Margashirsha S1"
+   ],
+   "MP": [
+    "Margashirsha S1"
+   ],
+   "TLP": [
+    "Pausha S11"
+   ],
+   "EOJ": [
+    "Margashirsha S1"
+   ]
+  },
+  "10-garbha": {
+   "MP": [
+    "Chaitra K8"
+   ],
+   "EOJ": [
+    "Chaitra K8"
+   ]
+  },
+  "10-janma": {
+   "HP": [
+    "Magha K12"
+   ],
+   "MP": [
+    "Magha K12"
+   ],
+   "TLP": [
+    "Magha K12"
+   ]
+  },
+  "10-jnan": {
+   "TLP": [
+    "Pausha K14"
+   ],
+   "HP": [
+    "Pausha K14"
+   ],
+   "MP": [
+    "Pausha K14"
+   ]
+  },
+  "10-moksha": {
+   "TLP": [
+    "Kartika S5"
+   ],
+   "HP": [
+    "Ashvina S5"
+   ],
+   "MP": [
+    "Ashvina S8"
+   ]
+  },
+  "10-tap": {
+   "HP": [
+    "Margashirsha K12"
+   ],
+   "MP": [
+    "Margashirsha K12"
+   ],
+   "TLP": [
+    "Margashirsha K12"
+   ]
+  },
+  "11-garbha": {
+   "MP": [
+    "Jyeshtha K6"
+   ],
+   "EOJ": [
+    "Jyeshtha K6"
+   ]
+  },
+  "11-janma": {
+   "HP": [
+    "Phalguna K11"
+   ],
+   "MP": [
+    "Phalguna K11"
+   ],
+   "TLP": [
+    "Phalguna K11"
+   ]
+  },
+  "11-jnan": {
+   "TLP": [
+    "Magha K30"
+   ],
+   "HP": [
+    "Magha K30"
+   ],
+   "MP": [
+    "Magha K30"
+   ]
+  },
+  "11-moksha": {
+   "HP": [
+    "Shravana S15"
+   ],
+   "MP": [
+    "Shravana S15"
+   ],
+   "TLP": [
+    "Shravana S15"
+   ],
+   "EOJ": [
+    "Shravana S15"
+   ]
+  },
+  "11-tap": {
+   "HP": [
+    "Phalguna K11"
+   ],
+   "MP": [
+    "Phalguna K11"
+   ],
+   "TLP": [
+    "Phalguna K11"
+   ]
+  },
+  "12-garbha": {
+   "MP": [
+    "Ashadha K6"
+   ],
+   "EOJ": [
+    "Ashadha K6"
+   ]
+  },
+  "12-janma": {
+   "HP": [
+    "Phalguna K14"
+   ],
+   "MP": [
+    "Phalguna K14"
+   ],
+   "TLP": [
+    "Phalguna S14"
+   ]
+  },
+  "12-jnan": {
+   "TLP": [
+    "Magha S2"
+   ],
+   "HP": [
+    "Magha S2"
+   ],
+   "MP": [
+    "Magha S2"
+   ]
+  },
+  "12-moksha": {
+   "HP": [
+    "Phalguna K5"
+   ],
+   "TLP": [
+    "Phalguna K5"
+   ],
+   "MP": [
+    "Bhadrapada S14"
+   ],
+   "EOJ": [
+    "Bhadrapada S14"
+   ]
+  },
+  "12-tap": {
+   "HP": [
+    "Phalguna K14"
+   ],
+   "MP": [
+    "Phalguna K14"
+   ],
+   "TLP": [
+    "Phalguna K14"
+   ]
+  },
+  "13-garbha": {
+   "MP": [
+    "Jyeshtha K10"
+   ],
+   "EOJ": [
+    "Jyeshtha K10"
+   ]
+  },
+  "13-janma": {
+   "MP": [
+    "Magha S14",
+    "Magha S4"
+   ],
+   "TLP": [
+    "Magha S14"
+   ],
+   "HP": [
+    "Magha S14"
+   ]
+  },
+  "13-jnan": {
+   "TLP": [
+    "Pausha S10"
+   ],
+   "HP": [
+    "Pausha S10"
+   ],
+   "MP": [
+    "Magha S6"
+   ]
+  },
+  "13-moksha": {
+   "HP": [
+    "Ashadha S8"
+   ],
+   "MP": [
+    "Ashadha S8"
+   ],
+   "TLP": [
+    "Ashadha S8"
+   ],
+   "EOJ": [
+    "Ashadha K8"
+   ]
+  },
+  "13-tap": {
+   "HP": [
+    "Magha S4"
+   ],
+   "MP": [
+    "Magha S4"
+   ],
+   "TLP": [
+    "Magha S4"
+   ]
+  },
+  "14-garbha": {
+   "MP": [
+    "Kartika K1"
+   ],
+   "EOJ": [
+    "Kartika K1"
+   ]
+  },
+  "14-janma": {
+   "HP": [
+    "Jyeshtha K12"
+   ],
+   "MP": [
+    "Jyeshtha K12"
+   ],
+   "TLP": [
+    "Jyeshtha K12"
+   ],
+   "EOJ": [
+    "Jyeshtha K12"
+   ]
+  },
+  "14-jnan": {
+   "TLP": [
+    "Chaitra K30"
+   ],
+   "HP": [
+    "Chaitra K30"
+   ],
+   "MP": [
+    "Chaitra K30"
+   ],
+   "EOJ": [
+    "Chaitra K30"
+   ]
+  },
+  "14-moksha": {
+   "EOJ": [
+    "Chaitra K30"
+   ]
+  },
+  "14-tap": {
+   "HP": [
+    "Jyeshtha K12"
+   ],
+   "MP": [
+    "Jyeshtha K12"
+   ],
+   "TLP": [
+    "Jyeshtha K12"
+   ],
+   "EOJ": [
+    "Jyeshtha K12"
+   ]
+  },
+  "15-garbha": {
+   "MP": [
+    "Vaishakha S13"
+   ],
+   "EOJ": [
+    "Vaishakha S13"
+   ]
+  },
+  "15-janma": {
+   "HP": [
+    "Magha S13"
+   ],
+   "MP": [
+    "Magha S13"
+   ],
+   "TLP": [
+    "Magha S13"
+   ]
+  },
+  "15-jnan": {
+   "TLP": [
+    "Pausha S15"
+   ],
+   "HP": [
+    "Pausha S15"
+   ],
+   "MP": [
+    "Pausha S15"
+   ]
+  },
+  "15-moksha": {
+   "TLP": [
+    "Jyeshtha K14"
+   ],
+   "HP": [
+    "Jyeshtha S4"
+   ],
+   "MP": [
+    "Jyeshtha S4"
+   ],
+   "EOJ": [
+    "Jyeshtha S4"
+   ]
+  },
+  "15-tap": {
+   "HP": [
+    "Magha S13"
+   ],
+   "MP": [
+    "Magha S13"
+   ],
+   "TLP": [
+    "Bhadrapada S13"
+   ]
+  },
+  "16-garbha": {
+   "MP": [
+    "Bhadrapada K7"
+   ],
+   "EOJ": [
+    "Bhadrapada K7"
+   ]
+  },
+  "16-janma": {
+   "HP": [
+    "Jyeshtha K14"
+   ],
+   "MP": [
+    "Jyeshtha K14"
+   ],
+   "TLP": [
+    "Jyeshtha S12"
+   ],
+   "EOJ": [
+    "Jyeshtha K14"
+   ]
+  },
+  "16-jnan": {
+   "TLP": [
+    "Pausha S11"
+   ],
+   "HP": [
+    "Pausha S11"
+   ],
+   "MP": [
+    "Pausha S10"
+   ]
+  },
+  "16-moksha": {
+   "HP": [
+    "Jyeshtha K14"
+   ],
+   "MP": [
+    "Jyeshtha K14"
+   ],
+   "TLP": [
+    "Jyeshtha K14"
+   ],
+   "EOJ": [
+    "Jyeshtha K14"
+   ]
+  },
+  "16-tap": {
+   "MP": [
+    "Jyeshtha K14"
+   ],
+   "TLP": [
+    "Jyeshtha K14"
+   ],
+   "HP": [
+    "Jyeshtha K13"
+   ],
+   "EOJ": [
+    "Jyeshtha K14"
+   ]
+  },
+  "17-garbha": {
+   "MP": [
+    "Shravana K10"
+   ],
+   "EOJ": [
+    "Shravana K10"
+   ]
+  },
+  "17-janma": {
+   "HP": [
+    "Vaishakha S1"
+   ],
+   "MP": [
+    "Vaishakha S1"
+   ],
+   "TLP": [
+    "Vaishakha S1"
+   ],
+   "EOJ": [
+    "Vaishakha K30"
+   ]
+  },
+  "17-jnan": {
+   "TLP": [
+    "Chaitra S3"
+   ],
+   "HP": [
+    "Chaitra S3"
+   ],
+   "MP": [
+    "Chaitra S3"
+   ],
+   "EOJ": [
+    "Chaitra S3"
+   ]
+  },
+  "17-moksha": {
+   "HP": [
+    "Vaishakha S1"
+   ],
+   "MP": [
+    "Vaishakha S1"
+   ],
+   "TLP": [
+    "Vaishakha S1"
+   ],
+   "EOJ": [
+    "Vaishakha K30"
+   ]
+  },
+  "17-tap": {
+   "HP": [
+    "Vaishakha S1"
+   ],
+   "MP": [
+    "Vaishakha S1"
+   ],
+   "TLP": [
+    "Vaishakha S1"
+   ],
+   "EOJ": [
+    "Vaishakha K30"
+   ]
+  },
+  "18-garbha": {
+   "MP": [
+    "Phalguna K3"
+   ]
+  },
+  "18-janma": {
+   "HP": [
+    "Margashirsha S14"
+   ],
+   "MP": [
+    "Margashirsha S14"
+   ],
+   "TLP": [
+    "Margashirsha S14"
+   ],
+   "EOJ": [
+    "Margashirsha S14"
+   ]
+  },
+  "18-jnan": {
+   "TLP": [
+    "Kartika S12"
+   ],
+   "HP": [
+    "Kartika S12"
+   ],
+   "MP": [
+    "Kartika S12"
+   ],
+   "EOJ": [
+    "Kartika S12"
+   ]
+  },
+  "18-moksha": {
+   "HP": [
+    "Chaitra K30"
+   ],
+   "MP": [
+    "Chaitra K30"
+   ],
+   "TLP": [
+    "Chaitra K30"
+   ],
+   "EOJ": [
+    "Chaitra K30"
+   ]
+  },
+  "18-tap": {
+   "HP": [
+    "Margashirsha S10"
+   ],
+   "MP": [
+    "Margashirsha S10"
+   ],
+   "TLP": [
+    "Margashirsha S10"
+   ],
+   "EOJ": [
+    "Margashirsha S10"
+   ]
+  },
+  "19-garbha": {
+   "MP": [
+    "Chaitra S1"
+   ],
+   "EOJ": [
+    "Chaitra S1"
+   ]
+  },
+  "19-janma": {
+   "HP": [
+    "Margashirsha S11"
+   ],
+   "MP": [
+    "Margashirsha S11"
+   ],
+   "TLP": [
+    "Margashirsha S11"
+   ],
+   "EOJ": [
+    "Margashirsha S11"
+   ]
+  },
+  "19-jnan": {
+   "TLP": [
+    "Phalguna K12"
+   ],
+   "HP": [
+    "Phalguna K12"
+   ],
+   "MP": [
+    "Margashirsha S11"
+   ],
+   "EOJ": [
+    "Pausha K2"
+   ]
+  },
+  "19-moksha": {
+   "HP": [
+    "Phalguna K5"
+   ],
+   "TLP": [
+    "Phalguna K5"
+   ],
+   "MP": [
+    "Phalguna S7"
+   ]
+  },
+  "19-tap": {
+   "MP": [
+    "Margashirsha S11"
+   ],
+   "TLP": [
+    "Margashirsha S11"
+   ],
+   "HP": [
+    "Margashirsha S1"
+   ],
+   "EOJ": [
+    "Margashirsha S11"
+   ]
+  },
+  "20-garbha": {
+   "MP": [
+    "Shravana K2"
+   ],
+   "EOJ": [
+    "Shravana K2"
+   ]
+  },
+  "20-janma": {
+   "TLP": [
+    "Ashvina S12"
+   ],
+   "HP": [
+    "Magha K12"
+   ],
+   "EOJ": [
+    "Vaishakha K12"
+   ]
+  },
+  "20-jnan": {
+   "TLP": [
+    "Phalguna K6"
+   ],
+   "HP": [
+    "Margashirsha S5"
+   ],
+   "MP": [
+    "Chaitra K10"
+   ],
+   "EOJ": [
+    "Vaishakha K9"
+   ]
+  },
+  "20-moksha": {
+   "TLP": [
+    "Phalguna K12"
+   ],
+   "HP": [
+    "Magha S13"
+   ],
+   "MP": [
+    "Magha S13"
+   ]
+  },
+  "20-tap": {
+   "MP": [
+    "Vaishakha K10"
+   ],
+   "TLP": [
+    "Vaishakha K10"
+   ],
+   "HP": [
+    "Shravana S7",
+    "Vaishakha K9"
+   ],
+   "EOJ": [
+    "Vaishakha K10"
+   ]
+  },
+  "21-garbha": {
+   "MP": [
+    "Ashvina K2"
+   ],
+   "EOJ": [
+    "Ashvina K2"
+   ]
+  },
+  "21-janma": {
+   "HP": [
+    "Ashadha K10"
+   ],
+   "MP": [
+    "Ashadha K10"
+   ],
+   "TLP": [
+    "Ashadha S10"
+   ],
+   "EOJ": [
+    "Ashadha K10"
+   ]
+  },
+  "21-jnan": {
+   "TLP": [
+    "Chaitra S3"
+   ],
+   "HP": [
+    "Chaitra S3"
+   ],
+   "MP": [
+    "Margashirsha S11"
+   ],
+   "EOJ": [
+    "Margashirsha S11"
+   ]
+  },
+  "21-moksha": {
+   "HP": [
+    "Vaishakha K14"
+   ],
+   "MP": [
+    "Vaishakha K14"
+   ],
+   "TLP": [
+    "Vaishakha K14"
+   ],
+   "EOJ": [
+    "Vaishakha K14"
+   ]
+  },
+  "21-tap": {
+   "MP": [
+    "Ashadha K10"
+   ],
+   "TLP": [
+    "Ashadha K10"
+   ],
+   "HP": [
+    "Shravana S4"
+   ],
+   "EOJ": [
+    "Ashadha K10"
+   ]
+  },
+  "22-garbha": {
+   "MP": [
+    "Kartika S6"
+   ],
+   "EOJ": [
+    "Kartika S6"
+   ]
+  },
+  "22-janma": {
+   "MP": [
+    "Shravana S6"
+   ],
+   "TLP": [
+    "Vaishakha S13"
+   ],
+   "HP": [
+    "Vaishakha S13"
+   ],
+   "EOJ": [
+    "Shravana S6"
+   ]
+  },
+  "22-jnan": {
+   "TLP": [
+    "Ashvina S1"
+   ],
+   "HP": [
+    "Ashvina S1"
+   ],
+   "MP": [
+    "Ashvina K1"
+   ],
+   "EOJ": [
+    "Ashvina S1"
+   ]
+  },
+  "22-moksha": {
+   "TLP": [
+    "Ashadha K8"
+   ],
+   "HP": [
+    "Ashadha S8"
+   ],
+   "MP": [
+    "Ashadha S7"
+   ],
+   "EOJ": [
+    "Ashadha S7"
+   ]
+  },
+  "22-tap": {
+   "HP": [
+    "Shravana S6"
+   ],
+   "MP": [
+    "Shravana S6"
+   ],
+   "TLP": [
+    "Magha S11"
+   ],
+   "EOJ": [
+    "Shravana S6"
+   ]
+  },
+  "23-garbha": {
+   "MP": [
+    "Vaishakha K2"
+   ],
+   "EOJ": [
+    "Vaishakha K2"
+   ]
+  },
+  "23-janma": {
+   "HP": [
+    "Pausha K11"
+   ],
+   "MP": [
+    "Pausha K11"
+   ],
+   "TLP": [
+    "Pausha K11"
+   ],
+   "EOJ": [
+    "Pausha K11"
+   ]
+  },
+  "23-jnan": {
+   "TLP": [
+    "Chaitra K4"
+   ],
+   "HP": [
+    "Chaitra K4"
+   ],
+   "MP": [
+    "Chaitra K13"
+   ],
+   "EOJ": [
+    "Chaitra K14"
+   ]
+  },
+  "23-moksha": {
+   "HP": [
+    "Shravana S7"
+   ],
+   "MP": [
+    "Shravana S7"
+   ],
+   "TLP": [
+    "Shravana S7"
+   ],
+   "EOJ": [
+    "Shravana S7"
+   ]
+  },
+  "23-tap": {
+   "HP": [
+    "Pausha K11"
+   ],
+   "MP": [
+    "Pausha K11"
+   ],
+   "TLP": [
+    "Pausha K11"
+   ],
+   "EOJ": [
+    "Pausha K11"
+   ]
+  },
+  "24-garbha": {
+   "MP": [
+    "Ashadha S6"
+   ],
+   "EOJ": [
+    "Ashadha S6"
+   ]
+  },
+  "24-janma": {
+   "HP": [
+    "Chaitra S13"
+   ],
+   "MP": [
+    "Chaitra S13"
+   ],
+   "TLP": [
+    "Chaitra S13"
+   ],
+   "EOJ": [
+    "Chaitra S13"
+   ]
+  },
+  "24-jnan": {
+   "TLP": [
+    "Vaishakha S10"
+   ],
+   "HP": [
+    "Vaishakha S10"
+   ],
+   "MP": [
+    "Vaishakha S10"
+   ],
+   "EOJ": [
+    "Vaishakha S10"
+   ]
+  },
+  "24-moksha": {
+   "HP": [
+    "Kartika K14"
+   ],
+   "MP": [
+    "Kartika K14"
+   ],
+   "TLP": [
+    "Kartika K14"
+   ],
+   "EOJ": [
+    "Kartika K30"
+   ]
+  },
+  "24-tap": {
+   "HP": [
+    "Margashirsha K10"
+   ],
+   "MP": [
+    "Margashirsha K10"
+   ],
+   "TLP": [
+    "Margashirsha K10"
+   ],
+   "EOJ": [
+    "Margashirsha K10"
+   ]
+  }
+ }
+}

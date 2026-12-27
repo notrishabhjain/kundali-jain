@@ -121,6 +121,8 @@ export function getAnchoredTithi(
  * udaya rule.
  * Source: GAP_CLOSING_RESEARCH §GP.8; standard Digambar observance.
  */
+// These anchors test one tithi at one moment (check-backtest). The day a parva is
+// OBSERVED on follows the six-ghati rule in jainCalendar.ts, which can be a day earlier.
 export const PARVA_ANCHORS: Record<string, TithiAnchor> = {
   // Mahāvīra attained nirvāṇa in the early hours before dawn and the Nirvāṇa
   // Laḍḍū is offered on the MORNING of Dīpāvalī, so the Jain observance is

@@ -1,0 +1,1182 @@
+{
+ "note": "Dates printed by two Digambar calendars. Regenerate nothing here from the engine: this file exists to test it. Sources: references/sources.md SNG-2026, EOJ-2024.",
+ "days": [
+  {
+   "date": "2024-03-16",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 7,
+   "masa": "Phalguna"
+  },
+  {
+   "date": "2024-03-17",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 8,
+   "masa": "Phalguna"
+  },
+  {
+   "date": "2024-03-26",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 1,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-03-30",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 5,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-02",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 8,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-03",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 9,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-07",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 14,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-08",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 15,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-08",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 15,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-09",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 1,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-11",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 3,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-13",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 5,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-14",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 6,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-19",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 11,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-21",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 13,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-22",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 14,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-23",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 15,
+   "masa": "Chaitra"
+  },
+  {
+   "date": "2024-04-24",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 1,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-04-25",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 2,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-02",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 9,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-03",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 10,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-05",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 12,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-07",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 14,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-08",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 15,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-10",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 3,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-13",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 6,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-16",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 9,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-18",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 10,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-20",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 12,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-21",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 13,
+   "masa": "Vaishakha"
+  },
+  {
+   "date": "2024-05-29",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 6,
+   "masa": "Jyeshtha"
+  },
+  {
+   "date": "2024-06-01",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 10,
+   "masa": "Jyeshtha"
+  },
+  {
+   "date": "2024-06-03",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 12,
+   "masa": "Jyeshtha"
+  },
+  {
+   "date": "2024-06-05",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 14,
+   "masa": "Jyeshtha"
+  },
+  {
+   "date": "2024-06-06",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 15,
+   "masa": "Jyeshtha"
+  },
+  {
+   "date": "2024-06-11",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 5,
+   "masa": "Jyeshtha"
+  },
+  {
+   "date": "2024-06-18",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 12,
+   "masa": "Jyeshtha"
+  },
+  {
+   "date": "2024-06-23",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 2,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-06-27",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 6,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-06-29",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 8,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-07-01",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 10,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-07-03",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 13,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-07-12",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 6,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-07-13",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 7,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-07-14",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 8,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-07-20",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 14,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-07-21",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 15,
+   "masa": "Ashadha"
+  },
+  {
+   "date": "2024-07-23",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 2,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-07-25",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 5,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-07-30",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 10,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-07-31",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 11,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-08-06",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 2,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-08-10",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 6,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-08-11",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 7,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-08-16",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 11,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-08-17",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 13,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-08-19",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 15,
+   "masa": "Shravana"
+  },
+  {
+   "date": "2024-08-20",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 1,
+   "masa": "Bhadrapada"
+  },
+  {
+   "date": "2024-08-25",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 7,
+   "masa": "Bhadrapada"
+  },
+  {
+   "date": "2024-08-27",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 9,
+   "masa": "Bhadrapada"
+  },
+  {
+   "date": "2024-09-08",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 5,
+   "masa": "Bhadrapada"
+  },
+  {
+   "date": "2024-09-09",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 6,
+   "masa": "Bhadrapada"
+  },
+  {
+   "date": "2024-09-11",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 8,
+   "masa": "Bhadrapada"
+  },
+  {
+   "date": "2024-09-17",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 14,
+   "masa": "Bhadrapada"
+  },
+  {
+   "date": "2024-09-19",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 2,
+   "masa": "Ashvina"
+  },
+  {
+   "date": "2024-09-23",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 6,
+   "masa": "Ashvina"
+  },
+  {
+   "date": "2024-10-03",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 1,
+   "masa": "Ashvina"
+  },
+  {
+   "date": "2024-10-17",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 15,
+   "masa": "Ashvina"
+  },
+  {
+   "date": "2024-10-18",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 1,
+   "masa": "Kartika"
+  },
+  {
+   "date": "2024-10-20",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 4,
+   "masa": "Kartika"
+  },
+  {
+   "date": "2024-10-21",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 5,
+   "masa": "Kartika"
+  },
+  {
+   "date": "2024-10-30",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 13,
+   "masa": "Kartika"
+  },
+  {
+   "date": "2024-11-01",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 15,
+   "masa": "Kartika"
+  },
+  {
+   "date": "2024-11-03",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 2,
+   "masa": "Kartika"
+  },
+  {
+   "date": "2024-11-07",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 6,
+   "masa": "Kartika"
+  },
+  {
+   "date": "2024-11-13",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 12,
+   "masa": "Kartika"
+  },
+  {
+   "date": "2024-11-15",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 15,
+   "masa": "Kartika"
+  },
+  {
+   "date": "2024-11-17",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 2,
+   "masa": "Margashirsha"
+  },
+  {
+   "date": "2024-11-25",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 10,
+   "masa": "Margashirsha"
+  },
+  {
+   "date": "2024-12-02",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 1,
+   "masa": "Margashirsha"
+  },
+  {
+   "date": "2024-12-10",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 10,
+   "masa": "Margashirsha"
+  },
+  {
+   "date": "2024-12-11",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 11,
+   "masa": "Margashirsha"
+  },
+  {
+   "date": "2024-12-11",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 11,
+   "masa": "Margashirsha"
+  },
+  {
+   "date": "2024-12-14",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 14,
+   "masa": "Margashirsha"
+  },
+  {
+   "date": "2024-12-15",
+   "source": "EOJ-2024",
+   "paksha": "S",
+   "num": 15,
+   "masa": "Margashirsha"
+  },
+  {
+   "date": "2024-12-17",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 2,
+   "masa": "Pausha"
+  },
+  {
+   "date": "2024-12-26",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 11,
+   "masa": "Pausha"
+  },
+  {
+   "date": "2024-12-26",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 11,
+   "masa": "Pausha"
+  },
+  {
+   "date": "2024-12-29",
+   "source": "EOJ-2024",
+   "paksha": "K",
+   "num": 14,
+   "masa": "Pausha"
+  },
+  {
+   "date": "2025-10-06",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2025-10-14",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2025-10-20",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2025-10-30",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2025-11-04",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2025-11-12",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2025-11-18",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2025-11-28",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2025-12-03",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2025-12-12",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2025-12-18",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2025-12-28",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-01-02",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-01-10",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-01-17",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-01-26",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-01-31",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-02-09",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-02-16",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-02-24",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-03-02",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-03-11",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-03-17",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-03-26",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-03-31",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-04-10",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-04-16",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-04-24",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-04-30",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-05-10",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-05-15",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-05-23",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-05-30",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-06-08",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-06-14",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-06-22",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-06-28",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-07-08",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-07-13",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-07-21",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-07-28",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-08-06",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-08-11",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-08-20",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-08-26",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-09-04",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-09-10",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-09-19",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-09-25",
+   "source": "SNG-2026",
+   "num": 14
+  },
+  {
+   "date": "2026-10-03",
+   "source": "SNG-2026",
+   "num": 8
+  },
+  {
+   "date": "2026-10-09",
+   "source": "SNG-2026",
+   "num": 14
+  }
+ ],
+ "festivals": [
+  {
+   "source": "SNG-2026",
+   "key": "ashtahnika",
+   "start": "2025-10-29",
+   "end": "2025-11-05"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "dashalakshan",
+   "start": "2026-01-22",
+   "end": "2026-01-31"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "ashtahnika",
+   "start": "2026-02-24",
+   "end": "2026-03-03"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "dashalakshan",
+   "start": "2026-03-22",
+   "end": "2026-03-31"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "mahavir_janma",
+   "start": "2026-03-30",
+   "end": "2026-03-30"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "akshaya_tritiya",
+   "start": "2026-04-19",
+   "end": "2026-04-19"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "shrut_panchami",
+   "start": "2026-06-19",
+   "end": "2026-06-19"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "ashtahnika",
+   "start": "2026-07-21",
+   "end": "2026-07-29"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "veer_shasan",
+   "start": "2026-07-30",
+   "end": "2026-07-30"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "raksha_bandhan",
+   "start": "2026-08-28",
+   "end": "2026-08-28"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "dashalakshan",
+   "start": "2026-09-15",
+   "end": "2026-09-25"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "sugandh_dashami",
+   "start": "2026-09-21",
+   "end": "2026-09-21"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "ratnatraya",
+   "start": "2026-09-24",
+   "end": "2026-09-26"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "anant_chaturdashi",
+   "start": "2026-09-25",
+   "end": "2026-09-25"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "kshamavani",
+   "start": "2026-09-27",
+   "end": "2026-09-27"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "mahavir_nirvana",
+   "start": "2025-10-21",
+   "end": "2025-10-21"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "mahavir_nirvana",
+   "start": "2026-11-09",
+   "end": "2026-11-09"
+  },
+  {
+   "source": "SNG-2026",
+   "key": "ashtahnika",
+   "start": "2026-11-17",
+   "end": "2026-11-24"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "solahkaran",
+   "start": "2024-03-26",
+   "end": "2024-04-24"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "adinath_janma",
+   "start": "2024-04-03",
+   "end": "2024-04-03"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "dashalakshan",
+   "start": "2024-04-13",
+   "end": "2024-04-22"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "mahavir_janma",
+   "start": "2024-04-21",
+   "end": "2024-04-21"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "akshaya_tritiya",
+   "start": "2024-05-10",
+   "end": "2024-05-10"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "shrut_panchami",
+   "start": "2024-06-11",
+   "end": "2024-06-11"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "ashtahnika",
+   "start": "2024-07-14",
+   "end": "2024-07-21"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "mukut_saptami",
+   "start": "2024-08-11",
+   "end": "2024-08-11"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "raksha_bandhan",
+   "start": "2024-08-19",
+   "end": "2024-08-19"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "dashalakshan",
+   "start": "2024-09-08",
+   "end": "2024-09-17"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "anant_chaturdashi",
+   "start": "2024-09-17",
+   "end": "2024-09-17"
+  },
+  {
+   "source": "EOJ-2024",
+   "key": "mahavir_nirvana",
+   "start": "2024-11-01",
+   "end": "2024-11-01"
+  }
+ ],
+ "excluded": [
+  {
+   "date": "2024-04-12",
+   "source": "EOJ-2024",
+   "reason": "printed \"Chaitra Shukla Chaturdashi\" between Tritiya (11 Apr) and Panchami (13 Apr); it is Chaturthi"
+  },
+  {
+   "date": "2024-06-10",
+   "source": "EOJ-2024",
+   "reason": "printed \"Jyeshtha Krishna Chaturthi\" after Jyeshtha Amavasya (6 Jun) and before Shukla Panchami (11 Jun); it is Shukla Chaturthi"
+  },
+  {
+   "date": "2024-11-02",
+   "source": "EOJ-2024",
+   "reason": "printed \"Kartik Krishna Ekam\" on the day after Amavasya; it is Shukla Ekam"
+  },
+  {
+   "date": "2026-10-17",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-11-01",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-10-25",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-11-16",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-11-08",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-11-30",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-11-23",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-12-16",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-12-07",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-12-30",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2026-12-23",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2027-01-15",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2027-01-06",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2027-01-28",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2027-01-21",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2027-02-13",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2027-02-05",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2027-02-27",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2027-02-19",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  },
+  {
+   "date": "2027-03-07",
+   "source": "SNG-2026",
+   "reason": "after the Oct 2026 year-end the list is estimated and contradicts itself: Kartika ashtami is 16 Nov in this table and 17 Nov (\"Estimated\") in the festival list"
+  }
+ ]
+}

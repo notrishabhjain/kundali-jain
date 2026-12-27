@@ -29,11 +29,12 @@ import {
   getMoonTropicalLongitude,
   getElongation,
   toJulianDay,
-  lastNewMoonBefore,
-  nextNewMoonAfter,
-  sankrantiInInterval,
   normDeg,
 } from './astronomy';
+import { getLunarMonth, type MasaScheme } from './lunarMonth';
+import { getFestivalLine } from './jainCalendar';
+
+export { getLunarMonth, type MasaScheme } from './lunarMonth';
 
 function toRad(deg: number): number { return (deg * Math.PI) / 180; }
 
@@ -84,65 +85,7 @@ export function getGandantStatus(siderealDeg: number): GandantStatus {
   return best as GandantStatus;
 }
 
-// ─── Shad-Ghati (षड्-घटी) tithi resolution (GP.8/GP.9) ────────────────────────
-// Source: GAP_CLOSING_RESEARCH GP.8 + GP.9 — VERIFIED (Jain panchang parva-nirnay):
-//   A tithi prevailing at sunrise must run for AT LEAST 6 ghatis after sunrise;
-//   otherwise its vrat/festival is observed on the PRECEDING day.
-//   Kshaya (lost) tithi: begins+ends within one sunrise-to-sunrise span — both
-//   neighbours share the day; vrat shifts earlier. Vriddhi (expanded): spans two
-//   sunrises; vrat observed on the FIRST of the two days.
-
-/** Mean elongation growth rate: Moon ~13.17639°/day − Sun ~0.9856°/day. */
-const ELONGATION_RATE_DEG_PER_DAY = 13.17639 - 0.9856;
-
-export interface ShadGhatiTithiResolution {
-  /** raw tithi index 0–29 present at sunrise */
-  tithiRawAtSunrise: number;
-  paksha: 'शुक्ल' | 'कृष्ण';
-  tithiNum: number;              // 1–15 within the paksha
-  /** ghatis remaining of this tithi AFTER sunrise */
-  ghatisRemainingAfterSunrise: number;
-  /** true when the tithi survives ≥6 ghatis past sunrise → valid for today's vrat */
-  shadGhatiValid: boolean;
-  /** true when the previous day's tithi was skipped entirely between sunrises */
-  kshayaDetected: boolean;
-}
-
-/**
- * Resolves the Shad-Ghati rule for a given civil date.
- * @param dateStr  YYYY-MM-DD
- * @param sunriseHHMM local apparent sunrise (defaults 06:00)
- * @param prevTithiRawAtSunrise tithi raw at YESTERDAY'S sunrise (for kshaya detection); omit to skip
- */
-export function resolveShadGhatiTithi(
-  dateStr: string,
-  sunriseHHMM = '06:00',
-  prevTithiRawAtSunrise?: number
-): ShadGhatiTithiResolution {
-  const jde = toJulianDay(dateStr, sunriseHHMM);
-  const elongation = normDeg(getMoonTropicalLongitude(jde) - getSunLongitude(jde));
-  const tithiRawAtSunrise = Math.floor(elongation / 12);
-
-  // degrees remaining until the next 12° boundary → hours remaining → ghatis (1 ghati = 24 min)
-  const degIntoTithi = elongation - tithiRawAtSunrise * 12;
-  const degRemaining = Math.max(0, 12 - degIntoTithi);
-  const daysRemaining = degRemaining / ELONGATION_RATE_DEG_PER_DAY;
-  const ghatisRemainingAfterSunrise = daysRemaining * 60; // 1 day = 60 ghatis
-
-  const kshayaDetected =
-    typeof prevTithiRawAtSunrise === 'number'
-      ? ((tithiRawAtSunrise - prevTithiRawAtSunrise + 30) % 30) >= 2
-      : false;
-
-  return {
-    tithiRawAtSunrise,
-    paksha: elongation < 180 ? 'शुक्ल' : 'कृष्ण',
-    tithiNum: tithiRawAtSunrise < 15 ? tithiRawAtSunrise + 1 : tithiRawAtSunrise - 14,
-    ghatisRemainingAfterSunrise: Math.round(ghatisRemainingAfterSunrise * 10) / 10,
-    shadGhatiValid: ghatisRemainingAfterSunrise >= 6,
-    kshayaDetected
-  };
-}
+// The six-ghati day rule lives in jainCalendar.ts.
 
 export interface JainPanchang {
   tithi: string;
@@ -166,55 +109,6 @@ export interface JainPanchang {
 
 const VARAS = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
 const TITHI_NAMES = ['', 'प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा/अमावस्या'];
-const MASAS = ['चैत्र', 'वैशाख', 'ज्येष्ठ', 'आषाढ़', 'श्रावण', 'भाद्रपद', 'आश्विन', 'कार्तिक', 'मार्गशीर्ष', 'पौष', 'माघ', 'फाल्गुन'];
-
-/**
- * Name of the lunar month containing `jde`.
- *
- * Source: GAP_CLOSING_RESEARCH §GS.4. A lunar month is named for the rāśi the
- * Sun ENTERS during that lunation (Sun enters Meṣa → Chaitra). A lunation with
- * NO solar ingress is an adhika (intercalary) month.
- *
- * This replaces a same-day bucket of tropical solar longitude
- * (`Math.floor(sunLong / 30)`), which was wrong twice over: it used the tropical
- * frame where the sidereal one is required, and a lunar month is not a function
- * of the Sun's position on a single day at all. Substituting sidereal longitude
- * alone does NOT fix it — that yields Phālguna where Chaitra is correct.
- *
- * `scheme` selects the month-boundary convention:
- *   purnimanta — month ends at the full moon; a kṛṣṇa pakṣa carries the FOLLOWING
- *                month's name. Standard across North and Central India, which is
- *                where most Digambar Jain panchāngs are published, and the
- *                convention under which Dīpāvalī is "Kārtika Kṛṣṇa Amāvasyā".
- *   amanta     — month ends at the new moon. Used in Deccan/Karnataka Digambar
- *                communities.
- * Against the back-test corpus: purnimanta 9/9, amanta 7/9 (the two differing
- * rows are both Dīpāvalī, exactly where the conventions diverge).
- */
-export type MasaScheme = 'purnimanta' | 'amanta';
-
-export function getLunarMonth(
-  jde: number,
-  scheme: MasaScheme = 'purnimanta'
-): { name: string; index: number; isAdhika: boolean } {
-  const newMoonStart = lastNewMoonBefore(jde);
-  const newMoonEnd = nextNewMoonAfter(newMoonStart);
-  const ingress = sankrantiInInterval(newMoonStart, newMoonEnd);
-
-  if (!ingress) {
-    // No sankranti in the lunation — adhika masa. Named for the month it
-    // precedes, per standard panchang practice.
-    const following = sankrantiInInterval(newMoonEnd, nextNewMoonAfter(newMoonEnd));
-    const idx = following ? following.rashi : 0;
-    return { name: `अधिक ${MASAS[idx]}`, index: idx, isAdhika: true };
-  }
-
-  let index = ingress.rashi;
-  if (scheme === 'purnimanta' && getElongation(jde) >= 180) {
-    index = (index + 1) % 12;
-  }
-  return { name: MASAS[index], index, isAdhika: false };
-}
 
 export function getJainPanchang(date: Date, scheme: MasaScheme = 'purnimanta'): JainPanchang {
   const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -233,15 +127,9 @@ export function getJainPanchang(date: Date, scheme: MasaScheme = 'purnimanta'): 
   const lunarMonth = getLunarMonth(jde, scheme);
   const masa = lunarMonth.name;
 
-  // Jain Festivals & Vrats
-  let jainFestival = null;
-  if ((masa === 'चैत्र' || masa === 'आषाढ़' || masa === 'कार्तिक') && paksha === 'शुक्ल' && tithiNum >= 8 && tithiNum <= 15) {
-    jainFestival = 'अष्टान्हिका महापर्व (सिद्धचक्र विधान)';
-  } else if ((masa === 'चैत्र' || masa === 'भाद्रपद' || masa === 'माघ') && paksha === 'शुक्ल' && tithiNum >= 5 && tithiNum <= 14) {
-    jainFestival = 'दशलक्षण महापर्व';
-  } else if (paksha === 'शुक्ल' && tithiNum === 11) {
-    jainFestival = 'निर्वाण/मोक्ष कल्याणक (अनेक तीर्थंकरों का)';
-  }
+  // Parvas belong to the civil day, not to the clock time of `date`.
+  // Source: jainFestivals.ts and jainCalendar.ts, which cite each parva and the day rule.
+  const jainFestival = getFestivalLine(dateStr);
 
   // Today's Moon nakshatra from the sidereal longitude (unified Lahiri ayanamsa).
   const todayNakshatra = getNakshatraByDegree(getSiderealLongitude(jde));

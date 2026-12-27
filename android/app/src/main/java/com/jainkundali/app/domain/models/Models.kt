@@ -167,13 +167,26 @@ data class DashaSadhana(
 )
 
 data class JainFestival(
+    val key: String,
     val name: String,
+    val months: List<String>,
     val tithiShuklaKrishna: String,
     val tithiNum: Int,
-    val approxMonth: String,
+    val endTithi: Int?,
+    val endsNextPratipada: Boolean,
+    val fullDays: Int?,
+    val kalyanakOf: Int?,
+    val source: String,
     val karmaBenefit: String,
-    val sadhana: String,
-    val color: String
+    val sadhana: String
+)
+
+data class KalyanakDate(
+    val tirthankaraId: Int,
+    val nameHindi: String,
+    val masa: String,
+    val paksha: String,
+    val tithiNum: Int
 )
 
 data class AntardashaInfo(

@@ -61,15 +61,18 @@ const panchKalyanaks: Kalyanak[] = [
   }
 ];
 
+// Source: references/golden/kalyanak-sources.json, and jainFestivals.ts
 const importantDates = [
-  { date: 'Kartik Krishna 30 (Amavasya)', name: 'Mahavira', event: 'Nirvana (Diwali)' },
-  { date: 'Margashirsha Krishna 10', name: 'Mahavira', event: 'Diksha' },
-  { date: 'Chaitra Shukla 13', name: 'Mahavira', event: 'Janma (Mahavir Jayanti)' },
-  { date: 'Paush Krishna 10', name: 'Parshvanatha', event: 'Janma (Paush Dashmi)' },
-  { date: 'Chaitra Krishna 4', name: 'Parshvanatha', event: 'Diksha + Kevalgyan' },
-  { date: 'Jyeshtha Shukla 5', name: 'Shantinatha', event: 'Nirvana' },
-  { date: 'Margashirsha Shukla 11', name: 'Multiple', event: '(Maun Agiyaras)' },
-  { date: 'Vaishakha Shukla 3', name: 'Rishabhdev', event: 'Akshaya Tritiya' },
+  { date: 'कार्तिक कृष्ण अमावस्या', name: 'महावीर स्वामी', event: 'मोक्ष कल्याणक (दीपावली)' },
+  { date: 'मार्गशीर्ष कृष्ण १०', name: 'महावीर स्वामी', event: 'तप कल्याणक' },
+  { date: 'चैत्र शुक्ल १३', name: 'महावीर स्वामी', event: 'जन्म कल्याणक' },
+  { date: 'पौष कृष्ण ११', name: 'पार्श्वनाथ', event: 'जन्म और तप कल्याणक' },
+  { date: 'चैत्र कृष्ण ४', name: 'पार्श्वनाथ', event: 'ज्ञान कल्याणक' },
+  { date: 'श्रावण शुक्ल ७', name: 'पार्श्वनाथ', event: 'मोक्ष कल्याणक (मुकुट सप्तमी)' },
+  { date: 'ज्येष्ठ कृष्ण १४', name: 'शांतिनाथ', event: 'जन्म, तप और मोक्ष कल्याणक' },
+  { date: 'मार्गशीर्ष शुक्ल ११', name: 'मल्लिनाथ', event: 'जन्म और तप कल्याणक' },
+  { date: 'चैत्र कृष्ण ९', name: 'ऋषभदेव', event: 'जन्म और तप कल्याणक' },
+  { date: 'वैशाख शुक्ल ३', name: 'ऋषभदेव', event: 'प्रथम आहार (अक्षय तृतीया)' },
 ];
 
 export default function ViseshPujas({ profile, part }: ViseshPujasProps) {

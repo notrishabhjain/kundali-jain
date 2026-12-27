@@ -6,7 +6,9 @@
 > **A.** Karma dasha stays. Its lengths now come from Gommatasara Karmakanda; the parts with no text are labelled on screen.
 > **B.** Abhisheka is plain water only. **C.** The Navagraha vidhan is in.
 > Also fixed from §12: disease and poison remedies, attraction and gift-seeking mantras, afterlife and vow verdicts, Android karma percentages, gunasthana and Bhaktamar verse text.
-> **Still open:** festival months and dates, verse benefits, Svetambara terms, karma → Tirthankara / yantra / tirth pairings, nakshatra lords, Android calendar errors, fasting order. The tables below describe the app as it was on 26 December.
+> **Also done on 27 December:** festival months and dates and Svetambara observances (web and Android), the kalyanak dates of Appendix A, and the eight fears of Bhaktamar 38–47. The rule used for the observed day is in `references/extracted/SNG-2026__digambar_calendar.md`.
+>
+> **Still open:** benefits of the other Bhaktamar verses, karma → Tirthankara / yantra / tirth pairings, nakshatra lords, yaksha and yakshini names, heights and lifespans, fasting order. The tables below describe the app as it was on 26 December.
 
 "Convergence" in the request was read as "Digambar" (dictation).
 
@@ -369,6 +371,8 @@ Items 1 and 2 need no doctrinal decision from you. These do:
 ---
 
 ## Appendix A. The 30 kalyanak dates matching no source
+
+**Resolved 27 December:** 26 replaced. Four stay, because the Hastinapur calendar (EOJ-2024) observes them: Vimalanatha moksha, Munisuvrata janma and kevalajnana, Mahavira moksha.
 
 S = Shukla, K = Krishna, K30 = Amavasya. The JainKosh table may contain its own slips, so check a printed edition before changing the data.
 

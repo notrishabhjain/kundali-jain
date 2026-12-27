@@ -42,7 +42,7 @@ export const NAMOKAR_CRISIS_PRESCRIPTION = {
   totalJap: 12500,
   spanDays: 9,
   dailyJap: Math.ceil(12500 / 9),
-  occasionHindi: 'नवरात्रि अथवा दशलक्षण पर्व की ९ दिन',
+  occasionHindi: 'दशलक्षण पर्व के कोई ९ दिन',
   purposeHindi: 'गंडांत-जन्य बृहत् ग्रह-संकट का निवारण'
 } as const;
 

@@ -96,7 +96,7 @@ const TIRTHA_KSHETRAS: TirthaKshetra[] = [
     karmasAddressed: ['Gyanavaraniya', 'Darshanavaraniya'],
     significance: 'तीन तीर्थंकरों की जन्मभूमि। जैन जम्बूद्वीप रचना और सुमेरु मंदिर स्थित है। ज्ञानावरणीय और दर्शनावरणीय कर्म की निर्जरा हेतु उत्तम।',
     sadhana: 'जम्बूद्वीप में सुमेरु की परिक्रमा। सिद्धायतन में ध्यान। श्रुत पंचमी पर विशेष पूजा।',
-    bestTiming: 'भादों शुक्ल पंचमी (श्रुत पंचमी)',
+    bestTiming: 'ज्येष्ठ शुक्ल पंचमी (श्रुत पंचमी)',
     priority: 'ati'
   },
   {
