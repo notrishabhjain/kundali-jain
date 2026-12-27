@@ -86,11 +86,11 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
             {profile.name} जी, पंचम काल (दुषम काल) में हम पूर्ण मोक्ष प्राप्त नहीं कर सकते। किंतु सम्यग्दर्शन — जो मोक्ष की प्रथम सीढ़ी है — वह आज भी पूर्ण रूप से संभव है। 
           </p>
           <p>
-            आपके कर्म-चित्र का अध्ययन स्पष्ट बताता है कि <strong>{sadhana.karmaHindi}</strong> कर्म की प्रबलता आपके जीवन में इस रूप में प्रकट होती है: <em>{sadhana.dailyManifestation}</em> 
-            {nakshatraHindi} नक्षत्र और <strong>{dashaLord}</strong> दशा के संयोग में यह ऊर्जा विशिष्ट रूप लेती है।
+            आपके कर्म-चित्र का अध्ययन स्पष्ट बताता है कि {sadhana.karmaHindi} कर्म की प्रबलता आपके जीवन में इस रूप में प्रकट होती है: {sadhana.dailyManifestation}{' '}
+            {nakshatraHindi} नक्षत्र और {dashaLord} दशा के संयोग में यह ऊर्जा विशिष्ट रूप लेती है।
           </p>
           <p>
-            यह कोई चारित्रिक दोष नहीं है, यह केवल पूर्व संचित <strong>{profile.dominantKarma}</strong> कर्म का तीव्र उदय है। इसे तोड़ने के लिए १२-माह का रोडमैप और प्रायश्चित्त विधि नीचे दी गई है।
+            यह कोई चारित्रिक दोष नहीं है, यह केवल पूर्व संचित {profile.dominantKarma} कर्म का तीव्र उदय है। इसे तोड़ने के लिए १२-माह का रोडमैप और प्रायश्चित्त विधि नीचे दी गई है।
           </p>
         </div>
       </section>}
@@ -148,7 +148,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
       </section>}
 
       {/* Deep Dive: Prayashchitta & 90-Day Plan & 12 Vratas */}
-      {(!part || part === 2) && <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {(!part || part === 2) && <div className={part ? 'space-y-6' : 'grid md:grid-cols-2 lg:grid-cols-3 gap-6'}>
         
         {/* 12 Vratas — full data-driven from VRATAS */}
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm md:col-span-2 lg:col-span-1">
@@ -208,18 +208,18 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
           <div className="flex items-center gap-3 mb-4 border-b border-gray-100 pb-3">
             <FileWarning className="text-rose-600 w-6 h-6" />
-            <h3 className="text-xl font-bold text-gray-900">प्रायश्चित्त विधि (आगम आधारित)</h3>
+            <h3 className="text-xl font-bold text-gray-900">प्रायश्चित्त की विधि</h3>
           </div>
           <p className="text-sm text-gray-600 mb-4">यदि नियम टूट जाए या कषाय तीव्र हो जाए, तो आत्मा को शल्य-रहित करने की विधि:</p>
           <ul className="space-y-3 text-sm text-gray-700">
             <li>
-              <strong className="text-gray-900">१. आलोचना (दोष-स्वीकार):</strong> गुरु के समक्ष या भगवान के सामने निश्छल भाव से अपना दोष स्वीकार करना। <em className="text-gray-500">"मुझसे यह त्रुटि हुई है।"</em>
+              <strong className="text-gray-900">१. आलोचना (दोष-स्वीकार):</strong> गुरु के समक्ष या भगवान के सामने निश्छल भाव से अपना दोष स्वीकार करना। "मुझसे यह त्रुटि हुई है।"
             </li>
             <li>
-              <strong className="text-gray-900">२. प्रतिक्रमण (दोष-निवृत्ति संकल्प):</strong> 'मिच्छामि दुक्कडं' कहकर उस पाप से स्वयं को अलग करना और भविष्य में न करने का संकल्प।
+              <strong className="text-gray-900">२. प्रतिक्रमण (दोष-निवृत्ति संकल्प):</strong> 'मिच्छा मे दुक्कडं' कहकर उस पाप से स्वयं को अलग करना और भविष्य में न करने का संकल्प।
             </li>
             <li>
-              <strong className="text-gray-900">३. कायोत्सर्ग:</strong> दोष की गंभीरता अनुसार १० से ३० मिनट तक स्थिर बैठकर 'उवसग्गहरं' या 'णमोकार' का ध्यान।
+              <strong className="text-gray-900">३. कायोत्सर्ग:</strong> दोष की गंभीरता अनुसार १० से ३० मिनट तक स्थिर बैठकर 'णमोकार' का ध्यान।
             </li>
             <li className="bg-rose-50 p-3 rounded-lg border border-rose-100 mt-2">
               <strong className="text-rose-800 block mb-1">विशिष्ट प्रायश्चित्त ({profile.dominantKarma}):</strong>
@@ -249,7 +249,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
               <div className="bg-amber-100 text-amber-800 font-bold px-3 py-1 rounded-lg shrink-0 h-min text-xs mt-0.5">दिन ३१-६०</div>
               <div className="text-sm text-gray-700">
                 <strong className="block text-gray-900 mb-1">मंत्र साधना का उदय:</strong>
-                {sadhana.primaryMantra.timing} पर {sadhana.primaryMantra.count} बार {sadhana.primaryMantra.text} जाप आरंभ करें।
+                जाप आरंभ करें: {sadhana.primaryMantra.text}, {sadhana.primaryMantra.count} बार। समय: {sadhana.primaryMantra.timing}।
               </div>
             </div>
             
@@ -257,7 +257,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
               <div className="bg-orange-100 text-orange-800 font-bold px-3 py-1 rounded-lg shrink-0 h-min text-xs mt-0.5">दिन ६१-९०</div>
               <div className="text-sm text-gray-700">
                 <strong className="block text-gray-900 mb-1">तप की अग्नि:</strong>
-                इस अवधि में {sadhana.tapasya.description} और <strong>{sadhana.puja.name}</strong> का अनुष्ठान करें।
+                इस अवधि का तप: {sadhana.tapasya.description}। पूजा: {sadhana.puja.name}।
               </div>
             </div>
           </div>

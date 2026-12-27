@@ -24,7 +24,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
   const sadhanaPhases: SadhanaPhase[] = [
     {
       days: 'दिन १-१०',
-      title: 'Foundation — नींव',
+      title: 'नींव',
       goal: 'दैनिक 108 जाप की आदत बनाना',
       jaap: '108 बार णमोकार मंत्र, माला पर',
       details: [
@@ -35,7 +35,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
     },
     {
       days: 'दिन ११-२०',
-      title: 'Deepening — गहराई',
+      title: 'गहराई',
       goal: 'अर्थ के साथ जाप',
       jaap: '108 बार — प्रत्येक पद के अर्थ पर ध्यान दें',
       details: [
@@ -47,7 +47,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
     },
     {
       days: 'दिन २१-३३',
-      title: 'Integration — अनुभव',
+      title: 'अनुभव',
       goal: 'मानसिक जाप जोड़ें',
       jaap: '108 वाचिक + 108 मानसिक (होंठ बिना हिलाए)',
       details: [
@@ -58,7 +58,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
     },
     {
       days: 'दिन ३४-४०',
-      title: 'First Milestone — प्रथम सोपान',
+      title: 'प्रथम सोपान',
       goal: 'जाप की सघनता बढ़ाना',
       jaap: `${sadhana.primaryMantra.count} × 3 = ${sadhana.primaryMantra.count * 3} (तीन बैठकों में)`,
       details: [
@@ -69,7 +69,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
     },
     {
       days: 'दिन ४१-६७',
-      title: 'Continuity — निरंतरता',
+      title: 'निरंतरता',
       goal: `${sadhana.karmaHindi} कर्म-उदय का प्रतिकार`,
       jaap: `प्रतिदिन ${sadhana.primaryMantra.count} (न्यूनतम)`,
       details: [
@@ -80,7 +80,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
     },
     {
       days: 'दिन ६८-८१',
-      title: 'Deepening — आगे',
+      title: 'आगे',
       goal: 'उर्ध्वारोहण',
       jaap: `प्रतिदिन ${sadhana.primaryMantra.count}`,
       details: [
@@ -91,7 +91,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
     },
     {
       days: 'दिन ८२-१०७',
-      title: 'Final Stretch — अंतिम चरण',
+      title: 'अंतिम चरण',
       goal: 'पूर्ण समर्पण',
       jaap: `प्रतिदिन ${sadhana.primaryMantra.count} वाचिक + ${sadhana.primaryMantra.count} मानसिक (अनिवार्य)`,
       details: [
@@ -102,7 +102,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
     },
     {
       days: 'दिन १०८',
-      title: 'समापन — Completion',
+      title: 'समापन',
       goal: 'साधना की पूर्णता',
       jaap: `${sadhana.primaryMantra.count * 9} बार ${sadhana.primaryMantra.text}`,
       details: [
@@ -173,7 +173,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
             <div>
               <h4 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2 border-b border-gray-200 pb-2">
                 <Clock className="text-red-500" />
-                साधना क्रम (Day-by-Day Progression)
+                साधना क्रम
               </h4>
               
               <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-red-200 before:via-rose-300 before:to-red-200">
@@ -181,7 +181,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
                 {sadhanaPhases.map((phase, idx) => (
                   <div key={idx} className={`relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active`}>
                     
-                    <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-red-500 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                    <div className="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-red-700 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                       <span className="text-xs font-bold">{idx + 1}</span>
                     </div>
 
@@ -226,7 +226,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
             <div className="grid md:grid-cols-2 gap-8">
               <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
                 <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <ShieldAlert className="text-rose-500" /> आचार-नियम (Conduct)
+                  <ShieldAlert className="text-rose-500" /> आचार-नियम
                 </h4>
                 <ul className="space-y-3">
                   {[
@@ -247,7 +247,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
 
               <div className="bg-emerald-50 p-6 rounded-xl border border-emerald-100">
                 <h4 className="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
-                  <Zap className="text-emerald-500" /> प्रगति के संकेत (Indicators)
+                  <Zap className="text-emerald-500" /> प्रगति के संकेत
                 </h4>
                 <p className="text-sm text-emerald-800 mb-4 font-medium">
                   ये जैन परंपरा में वर्णित ज्ञानावरणीय और मोहनीय कर्म के क्षयोपशम के प्रत्यक्ष संकेत हैं:

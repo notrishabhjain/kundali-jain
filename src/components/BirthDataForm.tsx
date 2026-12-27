@@ -1,5 +1,9 @@
-import React, { useState, useCallback } from 'react';
-import { Calendar, Clock, MapPin, Navigation, User, Loader2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Loader2, MapPin } from 'lucide-react';
+import { CITIES } from '../data/cities';
+import { getLang } from '../i18n';
+import { native } from '../lib/native';
+import LanguageToggle from './LanguageToggle';
 import { BirthFormData } from '../lib/engineFacade';
 import { getJainPanchang, getVarjitYogas, isSiddhaCombo } from '../lib/calendarEngine';
 
@@ -17,270 +21,153 @@ async function geocodeCity(cityName: string): Promise<{ lat: string; lng: string
     if (data.length > 0) {
       const lat = parseFloat(data[0].lat).toFixed(4);
       const lng = parseFloat(data[0].lon).toFixed(4);
-      return { lat: `${lat}° N`, lng: `${lng}° E` };
+      return { lat: String(lat), lng: String(lng) };
     }
   } catch { /* network error — return null, user fills manually */ }
   return null;
 }
 
+const norm = (s: string) => s.trim().toLowerCase();
+type City = (typeof CITIES)[number];
+/** A city from the offline list, named with its state when two share the name. */
+const cityLabel = (c: City) => {
+  const i = getLang() === 'en' ? 0 : 1;
+  return CITIES.filter((x) => x[i] === c[i]).length > 1 ? `${c[i]} (${c[2]})` : c[i];
+};
+const citiesLike = (q: string) =>
+  norm(q).length < 2 ? [] : CITIES.filter((c) => norm(c[0]).startsWith(norm(q)) || c[1].startsWith(q.trim())).slice(0, 6);
+
+const FIELD = 'w-full min-h-12 px-4 py-2.5 bg-white border border-gray-400 rounded-xl text-gray-900';
+
 export default function BirthDataForm({ onSubmit }: BirthDataFormProps) {
-  const [formData, setFormData] = useState<BirthFormData>({
-    fullName: '',
-    dob: '',
-    time: '',
-    place: '',
-    lat: '',
-    lng: '',
-    gender: 'पुरुष'
-  });
+  const [data, setData] = useState<BirthFormData>({ fullName: '', dob: '', time: '', place: '', lat: '', lng: '', gender: 'पुरुष' });
+  const [looking, setLooking] = useState(false);
+  const [manual, setManual] = useState(false);
+  const [error, setError] = useState('');
+  const set = (patch: Partial<BirthFormData>) => setData((d) => ({ ...d, ...patch }));
 
-  const [geocoding, setGeocoding] = useState(false);
-  const [geocodeError, setGeocodeError] = useState(false);
-  const [showManualCoords, setShowManualCoords] = useState(false);
-
-  const handlePlaceChange = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const newPlace = e.target.value;
-    setFormData(prev => ({ ...prev, place: newPlace, lat: '', lng: '' }));
-    setGeocodeError(false);
-
-    if (newPlace.trim().length < 3) return;
-
-    // Debounce: geocode after user stops typing
-    const timer = setTimeout(async () => {
-      setGeocoding(true);
-      const coords = await geocodeCity(newPlace.trim());
-      setGeocoding(false);
-      if (coords) {
-        setFormData(prev => ({ ...prev, lat: coords.lat, lng: coords.lng }));
-        setShowManualCoords(false);
-        setGeocodeError(false);
-      } else {
-        setGeocodeError(true);
-        setShowManualCoords(true);
-      }
-    }, 800);
-
-    return () => clearTimeout(timer);
-  }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (formData.fullName && formData.dob && formData.time && formData.place && formData.gender) {
-      // If no coords yet, use defaults for India center (Ujjain — traditional Jyotish meridian)
-      const submitData: BirthFormData = {
-        ...formData,
-        lat: formData.lat || '23.1765° N',
-        lng: formData.lng || '75.7885° E'
-      };
-      onSubmit(submitData);
-    }
+  // Look the place up once the typing stops; a later answer never overwrites a newer place.
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const latest = useRef('');
+  useEffect(() => () => clearTimeout(timer.current), []);
+  const pick = (c: City) => {
+    clearTimeout(timer.current);
+    latest.current = cityLabel(c);
+    setLooking(false);
+    setManual(false);
+    setError('');
+    set({ place: cityLabel(c), lat: String(c[3]), lng: String(c[4]) });
+  };
+  const onPlace = (place: string) => {
+    set({ place, lat: '', lng: '' });
+    setError('');
+    latest.current = place;
+    clearTimeout(timer.current);
+    setLooking(false);
+    setManual(false);
+    if (place.trim().length < 3 || citiesLike(place).length) return;
+    timer.current = setTimeout(async () => {
+      setLooking(true);
+      const found = await geocodeCity(place.trim());
+      if (latest.current !== place) return;
+      setLooking(false);
+      if (found) set(found);
+      setManual(!found);
+    }, 700);
   };
 
+  const submit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const typed = data.lat ? undefined : citiesLike(data.place).find((c) => norm(c[0]) === norm(data.place) || c[1] === data.place.trim());
+    const form = typed ? { ...data, lat: String(typed[3]), lng: String(typed[4]) } : data;
+    const lat = parseFloat(form.lat);
+    const lng = parseFloat(form.lng);
+    // The rising sign and every house depend on the place, so none is guessed.
+    if (!(Math.abs(lat) <= 66) || !(Math.abs(lng) <= 180)) {
+      setManual(true);
+      setError('जन्म-स्थान के अक्षांश और देशान्तर चाहिए। शहर का नाम फिर से लिखें या संख्याएँ स्वयं भरें।');
+      return;
+    }
+    onSubmit(form);
+  };
+
+  const panchang = data.dob ? getJainPanchang(new Date(`${data.dob}T${data.time || '06:00'}:00+05:30`)) : null;
+  const varjit = panchang && getVarjitYogas(panchang.varaIndex, panchang.tithiNum);
+
   return (
-    <div className="min-h-screen flex items-center justify-center p-4" style={{ backgroundColor: '#FFFBEB' }}>
-      <div className="bg-white max-w-xl w-full rounded-2xl shadow-xl overflow-hidden border border-orange-100">
-
-        {/* Header */}
-        <div className="bg-gradient-to-b from-orange-50 to-white pt-8 pb-6 px-8 text-center border-b border-orange-100">
-          <h1 className="text-xl md:text-2xl font-bold text-red-900 mb-2 font-serif">॥ जय जिनेन्द्र ॥</h1>
-          <h2 className="text-3xl md:text-4xl font-bold text-orange-600 mb-2">दिगम्बर जैन ज्योतिष कुण्डली</h2>
-          <p className="text-orange-900/70 font-medium">अपना जन्म विवरण भरें / Enter your birth details</p>
+    <div className="min-h-screen px-4 py-6 md:py-12">
+      <div className="max-w-xl mx-auto">
+        <div className="flex flex-wrap justify-end gap-2 mb-6">
+          <LanguageToggle />
+          {native && <button type="button" className="btn btn-quiet" onClick={() => native?.openTools()}>जाप और अन्य</button>}
         </div>
+        <p className="font-semibold text-rose-800">जय जिनेन्द्र</p>
+        <h1 className="text-3xl font-bold text-gray-900">दिगम्बर जैन कुण्डली</h1>
+        <p className="mt-1 text-gray-700">जन्म का विवरण भरें। सब कुछ आपके इसी फ़ोन या कंप्यूटर पर रहता है; सूची में न मिलने वाले शहर का केवल नाम स्थान खोजने के लिए भेजा जाता है।</p>
 
-        <form onSubmit={handleSubmit} className="p-8 space-y-6">
-
-          {/* Field 1: Full Name */}
-          <div>
-            <label className="block mb-1.5">
-              <span className="text-gray-900 font-bold text-lg">पूरा नाम</span>
-              <span className="text-gray-500 text-sm ml-2 font-normal">(Full Name)</span>
+        <form onSubmit={submit} className="card mt-6 space-y-5">
+          <label className="block">
+            <span className="block mb-1 font-semibold text-gray-900">पूरा नाम</span>
+            <input type="text" required autoComplete="name" className={FIELD} value={data.fullName} onChange={(e) => set({ fullName: e.target.value })} />
+          </label>
+          <div className="grid sm:grid-cols-2 gap-5">
+            <label className="block">
+              <span className="block mb-1 font-semibold text-gray-900">जन्म तिथि</span>
+              <input type="date" required className={FIELD} value={data.dob} onChange={(e) => set({ dob: e.target.value })} />
             </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <User className="text-orange-400 w-5 h-5" />
-              </div>
-              <input
-                type="text"
-                required
-                placeholder="आपका पूरा नाम"
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all text-gray-800"
-                value={formData.fullName}
-                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-              />
-            </div>
+            <label className="block">
+              <span className="block mb-1 font-semibold text-gray-900">जन्म समय (भारतीय समय)</span>
+              <input type="time" required className={FIELD} value={data.time} onChange={(e) => set({ time: e.target.value })} />
+            </label>
           </div>
-
-          {/* Field 2: Date of Birth */}
-          <div>
-            <label className="block mb-1.5">
-              <span className="text-gray-900 font-bold text-lg">जन्म तिथि</span>
-              <span className="text-gray-500 text-sm ml-2 font-normal">(Date of Birth)</span>
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Calendar className="text-orange-400 w-5 h-5" />
-              </div>
-              <input
-                type="date"
-                required
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all text-gray-800"
-                value={formData.dob}
-                onChange={(e) => setFormData({ ...formData, dob: e.target.value })}
-              />
+          {panchang && (
+            <div className="rounded-xl bg-orange-50 p-3 text-sm text-gray-800">
+              <p><strong>उस दिन का पंचांग: </strong><span>{panchang.masa}, {panchang.tithi}, {panchang.vara}</span></p>
+              <p>करण: {panchang.karanaHindi}{panchang.isVishtiKarana ? ' (भद्रा)' : ''}</p>
+              {varjit?.summaryHindi && <p>{varjit.summaryHindi}</p>}
+              {isSiddhaCombo(panchang.varaIndex, panchang.tithiNum) && <p>सिद्ध योग</p>}
+              {panchang.jainFestival && <p className="font-semibold">{panchang.jainFestival}</p>}
             </div>
-            {formData.dob && (() => {
-              const panchang = getJainPanchang(new Date(formData.dob));
-              return (
-                <div className="mt-3 p-3 bg-indigo-50 border border-indigo-100 rounded-lg text-sm">
-                  <span className="block font-bold text-indigo-900 mb-1 flex items-center gap-1.5"><Calendar className="w-4 h-4" /> जैन पंचांग (Live Preview)</span>
-                  <div className="grid grid-cols-2 gap-2 text-indigo-800">
-                    <div><strong>तिथि:</strong> {panchang.tithi}</div>
-                    <div><strong>मास:</strong> {panchang.masa}</div>
-                    <div><strong>वार:</strong> {panchang.vara}</div>
-                    <div>
-                      <strong>करण:</strong> {panchang.karanaHindi}
-                      {panchang.isVishtiKarana && (
-                        <span className="ml-1 text-rose-600 font-bold">(भद्रा — नवारंभ वर्जित)</span>
-                      )}
-                    </div>
-                    {(() => {
-                      const varjit = getVarjitYogas(panchang.varaIndex, panchang.tithiNum);
-                      const siddha = isSiddhaCombo(panchang.varaIndex, panchang.tithiNum);
-                      return (
-                        <>
-                          {varjit.summaryHindi && (
-                            <div className="col-span-2 text-rose-600 font-bold">⚠ {varjit.summaryHindi} — शुभ कार्य वर्जित</div>
-                          )}
-                          {siddha && (
-                            <div className="col-span-2 text-emerald-700 font-bold">✓ सिद्ध योग — सफलता-दायक संयोग</div>
-                          )}
-                        </>
-                      );
-                    })()}
-                    {panchang.jainFestival && <div className="col-span-2 text-rose-600 font-bold mt-1">✨ {panchang.jainFestival}</div>}
-                  </div>
-                </div>
-              );
-            })()}
-            <p className="text-xs text-gray-400 mt-1 ml-1">सटीक नक्षत्र गणना के लिए सही तिथि आवश्यक है</p>
-          </div>
-
-          {/* Field 3: Time of Birth */}
+          )}
           <div>
-            <label className="block mb-1.5">
-              <span className="text-gray-900 font-bold text-lg">जन्म समय</span>
-              <span className="text-gray-500 text-sm ml-2 font-normal">(Time of Birth — IST)</span>
+            <label className="block">
+              <span className="block mb-1 font-semibold text-gray-900">जन्म स्थान</span>
+              <input type="text" required placeholder="शहर का नाम" className={FIELD} value={data.place} onChange={(e) => onPlace(e.target.value)} />
             </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Clock className="text-orange-400 w-5 h-5" />
-              </div>
-              <input
-                type="time"
-                required
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all text-gray-800"
-                value={formData.time}
-                onChange={(e) => setFormData({ ...formData, time: e.target.value })}
-              />
-            </div>
-          </div>
-
-          {/* Field 4: Place of Birth */}
-          <div>
-            <label className="block mb-1.5">
-              <span className="text-gray-900 font-bold text-lg">जन्म स्थान</span>
-              <span className="text-gray-500 text-sm ml-2 font-normal">(Place of Birth)</span>
-            </label>
-            <div className="relative mb-2">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                {geocoding
-                  ? <Loader2 className="text-orange-400 w-5 h-5 animate-spin" />
-                  : <MapPin className="text-orange-400 w-5 h-5" />
-                }
-              </div>
-              <input
-                type="text"
-                required
-                placeholder="शहर का नाम (City, e.g. Mumbai)"
-                className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all text-gray-800"
-                value={formData.place}
-                onChange={handlePlaceChange}
-              />
-            </div>
-
-            {/* Geocoded coordinates display */}
-            {formData.lat && formData.lng && !geocodeError && (
-              <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-100">
-                <Navigation className="w-3 h-3 shrink-0" />
-                अक्षांश: {formData.lat}, देशांतर: {formData.lng}
+            {!data.lat && !manual && citiesLike(data.place).length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-2" data-no-translate="">
+                {citiesLike(data.place).map((c) => (
+                  <button key={`${c[0]}${c[2]}`} type="button" onClick={() => pick(c)} className="min-h-11 px-4 rounded-full border border-gray-400 bg-white text-gray-900">{cityLabel(c)}</button>
+                ))}
               </div>
             )}
-
-            {/* Geocode error + manual input */}
-            {geocodeError && (
-              <div className="text-xs text-amber-700 bg-amber-50 px-3 py-2 rounded-lg border border-amber-100 mb-2">
-                शहर नहीं मिला। नीचे अक्षांश/देशांतर मैन्युअल भरें (वैकल्पिक)।
-              </div>
-            )}
-            {showManualCoords && (
-              <div className="grid grid-cols-2 gap-2 mt-2">
-                <input
-                  type="text"
-                  placeholder="अक्षांश (Lat, e.g. 19.076)"
-                  className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700 focus:ring-1 focus:ring-orange-400"
-                  value={formData.lat}
-                  onChange={(e) => setFormData({ ...formData, lat: e.target.value })}
-                />
-                <input
-                  type="text"
-                  placeholder="देशांतर (Lng, e.g. 72.877)"
-                  className="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-700 focus:ring-1 focus:ring-orange-400"
-                  value={formData.lng}
-                  onChange={(e) => setFormData({ ...formData, lng: e.target.value })}
-                />
+            <p className="mt-1.5 min-h-6 text-sm text-gray-700 flex items-center gap-1.5" aria-live="polite">
+              {looking && <><Loader2 className="w-4 h-4 animate-spin" /><span>स्थान खोज रहे हैं</span></>}
+              {!looking && !manual && data.lat && <><MapPin className="w-4 h-4 text-emerald-700" /><span>स्थान मिल गया: {data.lat}, {data.lng}</span></>}
+              {!looking && manual && <span>स्थान नहीं मिला। अक्षांश और देशान्तर भरें।</span>}
+            </p>
+            {manual && (
+              <div className="grid grid-cols-2 gap-3">
+                <label className="block text-sm"><span className="block mb-1">अक्षांश</span>
+                  <input inputMode="decimal" placeholder="28.61" className={FIELD} value={data.lat} onChange={(e) => set({ lat: e.target.value })} /></label>
+                <label className="block text-sm"><span className="block mb-1">देशान्तर</span>
+                  <input inputMode="decimal" placeholder="77.21" className={FIELD} value={data.lng} onChange={(e) => set({ lng: e.target.value })} /></label>
               </div>
             )}
           </div>
-
-          {/* Field 5: Gender */}
-          <div>
-            <label className="block mb-2">
-              <span className="text-gray-900 font-bold text-lg">लिंग</span>
-              <span className="text-gray-500 text-sm ml-2 font-normal">(Gender)</span>
-            </label>
-            <div className="flex gap-4">
-              {['पुरुष', 'स्त्री', 'अन्य'].map(g => (
-                <label
-                  key={g}
-                  className={`flex-1 cursor-pointer border rounded-xl p-3 flex items-center gap-2 transition-all ${
-                    formData.gender === g
-                      ? 'bg-orange-50 border-orange-500 text-orange-900'
-                      : 'bg-gray-50 border-gray-200 text-gray-600 hover:border-orange-300'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="gender"
-                    value={g}
-                    checked={formData.gender === g}
-                    onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
-                    className="text-orange-600 focus:ring-orange-500"
-                  />
-                  <span className="font-medium text-base">
-                    {g} <span className="text-xs opacity-70 ml-1">({g === 'पुरुष' ? 'Male' : g === 'स्त्री' ? 'Female' : 'Other'})</span>
-                  </span>
+          <fieldset>
+            <legend className="mb-1 font-semibold text-gray-900">लिंग</legend>
+            <div className="grid grid-cols-3 gap-2">
+              {['पुरुष', 'स्त्री', 'अन्य'].map((g) => (
+                <label key={g} className={`min-h-12 flex items-center justify-center rounded-xl border font-semibold cursor-pointer focus-within:outline-3 focus-within:outline-orange-500 ${data.gender === g ? 'bg-rose-800 border-rose-800 text-white' : 'bg-white border-gray-400 text-gray-800'}`}>
+                  <input type="radio" name="gender" value={g} checked={data.gender === g} onChange={() => set({ gender: g })} className="sr-only" />
+                  <span>{g}</span>
                 </label>
               ))}
             </div>
-          </div>
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            className="w-full mt-4 bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-xl py-4 rounded-xl shadow-lg shadow-orange-500/30 transition-all transform hover:-translate-y-0.5"
-          >
-            कुण्डली बनाएँ <span className="text-orange-100 text-lg font-normal ml-1">/ Generate Kundali</span>
-          </button>
+          </fieldset>
+          {error && <p role="alert" className="text-rose-800 font-semibold">{error}</p>}
+          <button type="submit" disabled={looking} className="btn btn-primary w-full min-h-13 text-lg">कुण्डली बनाएँ</button>
         </form>
       </div>
     </div>

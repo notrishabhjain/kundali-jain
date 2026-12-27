@@ -4,6 +4,21 @@ Records architecture-level DOCTRINE verdicts from the gap-closing research
 (`GAP_CLOSING_RESEARCH`, 2026-08-23) so future contributors don't re-litigate
 them. Confidence markers follow the research file convention.
 
+## Direct readings from the chart (2026-12-26, owner's request)
+
+The earlier decision was "positions plus lagna only". The owner has since asked
+for direct interpretation and prediction, so this replaces it, and replaces the
+exclusion of lagna and Vimshottari below.
+
+- Source: BJ-NCS, by a Digambar scholar. Rules, omissions and the app's own parts
+  are in `references/extracted/BJ-NCS__graha_bhava_dasha_phala.md`.
+- Every verdict shows the reasons it rests on.
+- The graha stays nimitta. Vimshottari sits beside the eight-karma dasha and does
+  not replace it.
+- Still excluded: percentages of karma, a gunasthana from the chart, the next
+  birth, length of life, disease, gemstones, and any assured result.
+  Enforced by `check-readings` and `check-doctrine`.
+
 ## EXCLUDE — never implement (Vedic constructs / doctrinal violations)
 
 | Verdict | Topic | Rationale |

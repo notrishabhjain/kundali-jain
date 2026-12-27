@@ -1053,7 +1053,7 @@ private fun KarmaUdayaCard(lord: String) {
 private fun NavagrahaVidhanCard() {
     ElevatedCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("नवग्रह-अरिष्ट-निवारक विधान", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            Text("नवग्रह विधान (चौबीस जिनेन्द्र की पूजा)", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
             Text(NAVAGRAHA_NIMITTA, style = MaterialTheme.typography.bodySmall)
             NAVAGRAHA_STEPS.forEachIndexed { i, (title, text) ->
                 Text("${i + 1}. $title: $text", style = MaterialTheme.typography.bodySmall)

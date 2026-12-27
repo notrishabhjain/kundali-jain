@@ -16,7 +16,7 @@ export const LITURGICAL_STOTRAS: LiturgicalStotra[] = [
     hindiName: 'उवसग्गहारं स्तोत्र',
     attribution: 'आचार्य भद्रबाहु',
     application: 'शान्त चित्त से १०८ बार पाठ करें। यह भक्ति है, उपचार नहीं; रोग या विष में तुरन्त चिकित्सक के पास जाएँ।',
-    target: 'अशुभ वेदनीय (उपसर्ग/विष) और ग्रह-पीड़ा का शमन',
+    target: 'उपसर्ग के समय धैर्य और पार्श्वनाथ का स्मरण',
     defaultCount: 108
   },
   {
@@ -24,7 +24,7 @@ export const LITURGICAL_STOTRAS: LiturgicalStotra[] = [
     hindiName: 'कल्याणमंदिर स्तोत्र (४४ श्लोक)',
     attribution: 'आचार्य कुमुदचंद्र',
     application: 'प्रभात-काल में नित्य पाठ।',
-    target: 'अज्ञान-अंधकार दूर, कार्य/विवाह-बाधा निवारण',
+    target: 'अज्ञान दूर करने और विघ्न में धैर्य की भावना',
     defaultCount: 1
   },
   {
@@ -43,7 +43,7 @@ export const NAMOKAR_CRISIS_PRESCRIPTION = {
   spanDays: 9,
   dailyJap: Math.ceil(12500 / 9),
   occasionHindi: 'दशलक्षण पर्व के कोई ९ दिन',
-  purposeHindi: 'गंडांत-जन्य बृहत् ग्रह-संकट का निवारण'
+  purposeHindi: 'गंडांत-जन्म में मन की शान्ति के लिए'
 } as const;
 
 export function getCrisisDailySchedule(): { dayHindi: string; jap: number }[] {

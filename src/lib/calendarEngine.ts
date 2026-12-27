@@ -110,7 +110,15 @@ export interface JainPanchang {
 const VARAS = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
 const TITHI_NAMES = ['', 'प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी', 'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी', 'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा/अमावस्या'];
 
-export function getJainPanchang(date: Date, scheme: MasaScheme = 'purnimanta'): JainPanchang {
+/**
+ * The instant `d` as an Indian wall clock, readable with the local getters. The
+ * engine reckons in Indian time, so a phone set to another zone must not have
+ * its own clock read as if it were Indian.
+ */
+export const asIndianClock = (d: Date): Date => new Date(d.getTime() + (d.getTimezoneOffset() + 330) * 60000);
+
+export function getJainPanchang(at: Date, scheme: MasaScheme = 'purnimanta'): JainPanchang {
+  const date = asIndianClock(at);
   const dateStr = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
   const jde = toJulianDay(
     dateStr,
@@ -148,7 +156,7 @@ export function getJainPanchang(date: Date, scheme: MasaScheme = 'purnimanta'): 
       // calculateKarana takes the tithi index within the LUNAR MONTH (1-30), not
       // within the paksha (1-15). This used to pass tithiNum, the paksha-relative
       // number, so every Krishna-paksha karana was 15 tithis (30 halves) early.
-      // Caught by an external audit: 1993-09-05 01:25 IST reported Vanija where
+      // Caught by an external audit: a Krishna-paksha birth reported Vanija where
       // the correct karana is Bava. Source: GAP_CLOSING_RESEARCH GP.2.
       const tithiInMonth = tithiRaw + 1;
       const karana = calculateKarana(tithiInMonth, degInto >= 6);

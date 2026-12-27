@@ -13,13 +13,13 @@
 import { getObservedTithis, tithiName, toDateStr, type ObservedTithi } from './jainCalendar';
 import { computeGrahaChart, type GrahaChart } from './planets';
 import {
-  NAKSHATRAS, getNakshatraByDegree, getNakshatraPada,
+  NAKSHATRAS, getNakshatraByDegree, getNakshatraByName, getNakshatraPada,
   getBirthSanctity, getBirthSanctityHindi, describeNakshatraStanding,
   type BirthSanctity
 } from '../data/nakshatras';
 import { calculateIshtakaal, calculateJainZodiacProjection, type IshtakaalResult, type JainZodiacProjection } from '../data/jainCosmology';
 import { calculateApparentSunTimes } from './sunriseEngine';
-import { getGandantStatus } from './calendarEngine';
+import { asIndianClock, getGandantStatus } from './calendarEngine';
 // Single source of astronomical truth — see src/lib/astronomy.ts. This file
 // previously carried its own 16-term lunar truncation that disagreed with
 // calendarEngine's 10-term one by up to 8.8 arcmin.
@@ -46,9 +46,7 @@ export type { AntardashaInfo, PratyantardashInfo, DashaInfo } from './dashaEngin
 import { calculateDasha } from './dashaEngine';
 import type { DashaInfo } from './dashaEngine';
 import { estimateGunasthana, estimateGunasthanaWithConfidence } from './gunasthanaClassifier';
-import { calculateKarmaProfile } from './karmaEngine';
-import { generatePredictions } from './predictionEngine';
-import { generateRemedies } from './remedyEngine';
+import { getKarmaUdaya } from '../data/karmaUdaya';
 
 export interface UserProfile {
   name: string;
@@ -285,7 +283,7 @@ export function generateUserProfile(data: BirthFormData): UserProfile {
   try {
     const g = getGandantStatus(siderealDeg);
     if (g.inGandant) {
-      gandantWarning = `गंडांत-क्षेत्र जन्म (${g.junctionHindi} संधि, ${g.distanceGhatis} घटी दूरी): मूल-शांति के रूप में णमोकार महामंत्र का विशेष जाप नियत करें।`;
+      gandantWarning = `आपका जन्म दो नक्षत्रों की सन्धि (${g.junctionHindi}) पर है। प्रतिदिन प्रातः १०८ बार णमोकार का नियम रखें।`;
     }
   } catch {
     // never block profile generation on the advisory path
@@ -334,7 +332,7 @@ export interface DayContext {
 }
 
 export function getTodayContext(): DayContext {
-  const now = new Date();
+  const now = asIndianClock(new Date());
 
   // Vara (day of week in Hindi)
   const varas = ['रविवार', 'सोमवार', 'मंगलवार', 'बुधवार', 'गुरुवार', 'शुक्रवार', 'शनिवार'];
@@ -431,22 +429,15 @@ export function getUpcomingVratDates(birthNakshatraIndex: number, daysAhead = 60
 // ─── Narrative generator ──────────────────────────────────────────────────────
 
 export class AnalysisSynthesizer {
+  /** Today in a few plain lines: the day, the period, and what to work on. */
   static generateTodaysMessage(profile: UserProfile, day: DayContext): string {
-    const greeting = `जय जिनेंद्र।\n\n`;
-
-    const tithiOpening = `आज ${day.tithi} की पावन तिथि है, वार ${day.vara} है। आत्म-निरीक्षण और इंद्रिय-संयम का यह विशेष अवसर है। `;
-
-    const astrologicalContext = `आपका जन्म ${profile.birthNakshatraHindi} नक्षत्र (${profile.nakshatraNatureHindi} प्रकृति, पाद ${profile.nakshatraPada}) में हुआ है। यह ${profile.birthRashi} का नक्षत्र है। वर्तमान में आप ${profile.currentDasha.lord_hindi} महादशा में हैं (शेष ${profile.currentDasha.yearsRemaining} वर्ष)। ${profile.currentDasha.antardasha_hindi} अंतर्दशा चल रही है।\n\n`;
-
-    // Fetch dynamic karma narrative from engines
-    const karmaProfile = calculateKarmaProfile(profile.dominantKarmaEn, profile.currentDasha.lord, profile.gunasthana);
-    const dominant = karmaProfile.find(k => k.karmaEn === profile.dominantKarmaEn) || karmaProfile[0];
-    
-    const karmaNarrative = `${profile.birthNakshatraHindi} नक्षत्र में जन्मे जातकों में ${dominant.karmaHindi} कर्म का विशेष प्रभाव रहता है। ${profile.currentDasha.lord_hindi} दशा में यह कर्म इस रूप में प्रकट होता है: ${dominant.manifestation}\n\n`;
-
-    const remedies = generateRemedies(profile);
-    const prescription = `${day.tithi} की इस ऊर्जा में आज आपके लिए विशेष साधना है: ${remedies.primarySadhana}\n\nआज ${profile.currentDasha.lord_hindi} दशा की चंचलता को सम्यग्दर्शन की दृढ़ता में बदलने का अवसर है। ${remedies.dashaRemedy}`;
-
-    return greeting + tithiOpening + astrologicalContext + karmaNarrative + prescription;
+    const karma = getKarmaUdaya(profile.currentDasha.lord);
+    const nak = getNakshatraByName(profile.birthNakshatra);
+    return [
+      `जय जिनेन्द्र। आज ${day.tithi}, ${day.vara} है।`,
+      `आप ${profile.birthNakshatraHindi} नक्षत्र में जन्मे हैं; ${nak?.spiritual_traits ?? 'साधना'} आपके स्वाभाविक गुण हैं।`,
+      `इस समय आपकी साधना का विषय ${profile.currentDasha.lord_hindi} कर्म है।`,
+      karma ? `आज इन पर ध्यान दें: ${karma.dailyHindi}` : '',
+    ].filter(Boolean).join('\n');
   }
 }

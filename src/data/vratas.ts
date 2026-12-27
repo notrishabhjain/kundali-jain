@@ -295,7 +295,7 @@ export const VRATAS: Vrata[] = [
     categoryEn: 'Shikshavrata',
     categoryHindi: 'शिक्षाव्रत',
     vrataClass: 'Śikṣāvrata',
-    nameHindi: 'पौषधोपवास',
+    nameHindi: 'प्रोषधोपवास',
     nameEn: 'Paushadhopavas',
     sanskritName: 'Pauṣadhopavāsa-Vrata',
     englishName: 'Ascetic Day Vow',
@@ -303,7 +303,7 @@ export const VRATAS: Vrata[] = [
     descriptionHindi:
       'अष्टमी और चतुर्दशी (पक्ष में दो बार) पर मुनि-जीवन का अभ्यास। उपवास, सामायिक, स्वाध्याय और भूमि पर शयन।',
     dailyPracticeHindi:
-      'महीने में कम से कम दो बार पौषध। सूर्योदय से अगले सूर्योदय तक भोजन का पूर्ण त्याग।',
+      'महीने में कम से कम दो बार शक्ति अनुसार प्रोषध। रोग, गर्भ या दवा की स्थिति में पहले चिकित्सक से पूछें।',
     aticharas: [
       { hindi: 'शरीर-सत्कार — शरीर-श्रृंगार करना' },
       { hindi: 'अवलेखन — आयुधादि से सफाई' },

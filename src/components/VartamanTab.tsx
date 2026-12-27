@@ -1,13 +1,13 @@
 import KarmaUdayaPrinciples from './KarmaUdayaPrinciples';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { CurrentPeriod } from './LifeReadings';
+import { getKarmaUdaya } from '../data/karmaUdaya';
+import { fmtDate } from '../i18n';
 import { AnalysisSynthesizer, UserProfile, getTodayContext } from '../lib/engineFacade';
 import { KarmaAshtadal, KarmaPetalData } from './KarmaAshtadal';
 import { KARMA_SADHANA } from '../data/sadhana';
 
 import { calculateKarmaProfile } from '../lib/karmaEngine';
-import { buildIntelligenceDecision } from '../lib/intelligence/finalDecision';
-import type { IntelligenceDecision } from '../lib/intelligence/types';
-import DecisionTraceCard from './DecisionTraceCard';
 import { PANCH_SAMVAY } from '../data/jainCosmology';
 import FieldInfo from './FieldInfo';
 
@@ -39,21 +39,15 @@ function GunasthanaDescription({ name, gunasthana, dominantKarma, dashaLord }: {
   const data = GUNASTHANA_DATA[g];
   return (
     <p>
-      {name} जी, शास्त्रों के आलोक में आपकी वर्तमान कर्म स्थिति को देखते हुए, आप <strong>{data.name}</strong> की भूमिका में विचरण कर रहे हैं।{' '}
+      {name} जी, शास्त्रों के आलोक में आपकी वर्तमान कर्म स्थिति को देखते हुए, आप {data.name} की भूमिका में विचरण कर रहे हैं।{' '}
       {data.description}{' '}
-      <strong>{dominantKarma}</strong> कर्म का उदय और वर्तमान <strong>{dashaLord} दशा</strong> इस स्थिति को प्रभावित कर रहे हैं।{' '}
+      {dominantKarma} कर्म का उदय और वर्तमान {dashaLord} दशा इस स्थिति को प्रभावित कर रहे हैं।{' '}
       <span className="block mt-3 text-base text-orange-800"><strong>मार्गदर्शन:</strong> {data.advice}</span>
     </p>
   );
 }
 
 
-const PRIORITY_UI: Record<IntelligenceDecision['priority'], { label: string; badge: string; hint: string }> = {
-  urgent: { label: 'अति-प्राथमिक', badge: 'bg-red-100 text-red-800 border-red-200', hint: 'आज निर्णयों में अधिक संयम और अतिरिक्त आत्म-परीक्षण रखें।' },
-  high: { label: 'उच्च प्राथमिकता', badge: 'bg-orange-100 text-orange-800 border-orange-200', hint: 'आज साधना और व्रत-नियमों पर विशेष अनुशासन बनाएँ।' },
-  medium: { label: 'मध्यम प्राथमिकता', badge: 'bg-blue-100 text-blue-800 border-blue-200', hint: 'नियमित जाप और स्वाध्याय से संतुलन बनाए रखें।' },
-  low: { label: 'सामान्य प्राथमिकता', badge: 'bg-slate-100 text-slate-700 border-slate-200', hint: 'निरंतरता बनाए रखें; स्थिरता आपका बल है।' },
-};
 interface VartamanTabProps {
   profile: UserProfile;
   part?: 1 | 2 | 3;
@@ -66,7 +60,6 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
   const today = useMemo(() => getTodayContext(), []);
   const todaysMessage = useMemo(() => AnalysisSynthesizer.generateTodaysMessage(profile, today), [profile, today]);
   const dashaLord = profile.currentDasha?.lord_hindi || profile.currentDashaLegacy || 'अज्ञात';
-  const nakshatraHindi = profile.birthNakshatraHindi || profile.birthNakshatra;
 
   const dynamicKarmas: KarmaPetalData[] = calculateKarmaProfile(
     profile.dominantKarmaEn,
@@ -85,126 +78,62 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
   }));
 
   const dasha = profile.currentDasha;
-  const [decision, setDecision] = useState<IntelligenceDecision | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    void buildIntelligenceDecision(profile, today, todaysMessage).then((result) => {
-      if (!cancelled) setDecision(result);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [profile, today, todaysMessage]);
+  const focus = getKarmaUdaya(dasha?.lord ?? '');
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-5">
       {(!part || part === 1) && (
         <>
-          {/* SECTION 1: Personal Message */}
-          <section className="bg-white p-6 rounded-xl border border-amber-100 shadow-sm">
-            <h2 className="text-2xl font-bold text-amber-900 mb-4 border-b border-amber-100 pb-2">आज का संदेश</h2>
-            <div className="prose prose-amber max-w-none text-gray-800 leading-relaxed whitespace-pre-wrap">
-              {todaysMessage}
-            </div>
+          <section className="card">
+            <h2 className="card-title">आज: {today.tithi}, {today.vara}</h2>
+            <p className="text-sm text-gray-600">चन्द्र नक्षत्र: {today.nakshatra}</p>
+            <p className="mt-3 whitespace-pre-line">{todaysMessage}</p>
           </section>
 
-          {decision && (
-            <section className="bg-white p-6 rounded-xl border border-amber-100 shadow-sm">
-              <h2 className="text-2xl font-bold text-amber-900 mb-4 border-b border-amber-100 pb-2">आज की बुद्धिमान प्राथमिकता</h2>
-              <div className="flex items-center gap-3 mb-3">
-                <span className={`px-3 py-1 rounded-full text-sm font-semibold border ${PRIORITY_UI[decision.priority].badge}`}>
-                  {PRIORITY_UI[decision.priority].label}
-                </span>
-                <span className="text-sm text-gray-600">स्कोर: {(decision.finalScore * 100).toFixed(0)}%</span>
-              </div>
-              <p className="text-gray-800 mb-3">{PRIORITY_UI[decision.priority].hint}</p>
-              <p className="text-xs text-gray-500 mb-3">
-                आधार: {decision.fallbackUsed ? 'नियम-आधारित निर्णय' : 'नियम + मॉडल सहायक'}
-              </p>
-              <DecisionTraceCard decision={decision} compact />
-              <p className="text-xs text-gray-500">
-                आधार: {decision.fallbackUsed ? 'नियम-आधारित निर्णय' : 'नियम + मॉडल सहायक'}
-              </p>
+          {focus && (
+            <section className="card !bg-orange-50 !border-orange-300">
+              <h2 className="card-title mb-1">आज का अभ्यास</h2>
+              <p className="text-lg text-gray-900">{focus.sadhanaHindi}</p>
+              <p className="mt-2"><strong>क्यों: </strong><span>{focus.dailyHindi}</span></p>
             </section>
           )}
 
-          {/* SECTION 2: 3-Layer Dasha Narrative */}
-          <section className="bg-amber-50/50 p-6 rounded-xl border border-amber-100 shadow-sm">
-            <h2 className="text-2xl font-bold text-amber-900 mb-4 border-b border-amber-200 pb-2">
-              आपकी वर्तमान महादशा: {dashaLord} का काल
-              {dasha?.yearsRemaining !== undefined && (
-                <span className="text-base font-normal text-amber-700 ml-2">({dasha.yearsRemaining} वर्ष शेष)</span>
-              )}
-            </h2>
+          <CurrentPeriod profile={profile} />
 
-            {/* 3-layer dasha display */}
-            {dasha && (
-              <div className="grid sm:grid-cols-3 gap-4 mb-6">
-                <div className="bg-amber-100 rounded-xl p-4 border border-amber-200">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-amber-600 mb-1 flex items-center gap-1">महादशा <FieldInfo field="mahadasha" /></span>
-                  <p className="text-xl font-bold text-amber-900">{dasha.lord_hindi}</p>
-                  <p className="text-xs text-amber-700 mt-1">{dasha.startDate} — {dasha.endDate}</p>
-                  <p className="text-xs font-medium text-amber-800 mt-1">{dasha.yearsRemaining} वर्ष शेष</p>
-                </div>
-                <div className="bg-orange-50 rounded-xl p-4 border border-orange-200">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-orange-500 mb-1 flex items-center gap-1">अंतर्दशा <FieldInfo field="antardasha" /></span>
-                  <p className="text-xl font-bold text-orange-900">{dasha.antardashaInfo.lord_hindi}</p>
-                  <p className="text-xs text-orange-700 mt-1">{dasha.antardashaInfo.startDate} — {dasha.antardashaInfo.endDate}</p>
-                  <p className="text-xs font-medium text-orange-800 mt-1">{dasha.antardashaInfo.yearsRemaining} वर्ष शेष</p>
-                </div>
-                <div className="bg-rose-50 rounded-xl p-4 border border-rose-200">
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-rose-500 mb-1 flex items-center gap-1">प्रत्यंतर्दशा <FieldInfo field="pratyantardasha" /></span>
-                  <p className="text-xl font-bold text-rose-900">{dasha.pratyantardasha.lord_hindi}</p>
-                  <p className="text-xs text-rose-700 mt-1">{dasha.pratyantardasha.startDate} — {dasha.pratyantardasha.endDate}</p>
-                  <p className="text-xs font-medium text-rose-800 mt-1">{dasha.pratyantardasha.daysRemaining} दिन शेष</p>
-                </div>
-              </div>
-            )}
-
-            {/* Stated beside the dates, not in a footnote: the proportions are
-                textual, the calendar built from them is not. */}
-            {dasha && (
-              <p className="text-sm text-amber-900 bg-amber-50/70 border border-amber-200 rounded-lg px-3 py-2 -mt-3 mb-6 leading-relaxed">
-                <strong>दशा-तिथियाँ अनुमानित हैं।</strong> कर्मों का अनुपात उनकी उत्कृष्ट स्थिति से लिया है, किन्तु उसे
-                १२० वर्षों में बाँटना और जन्म-नक्षत्र से आरम्भ करना इस ऐप की <strong>संकलित</strong> रचना है। इन्हें
-                चिन्तन का क्रम मानें, घटनाओं का कैलेंडर नहीं।
-              </p>
-            )}
-
-            <div className="space-y-4 text-gray-800 leading-relaxed">
-              <p>
-                आप इस समय <strong>{dashaLord} महादशा</strong> में <strong>{dasha?.antardashaInfo.lord_hindi} अंतर्दशा</strong> से गुजर रहे हैं
-                {dasha?.pratyantardasha.lord_hindi && ` (${dasha.pratyantardasha.lord_hindi} प्रत्यंतर्दशा)`}।
-                आठों कर्म आपके साथ-साथ उदय में हैं; दशा केवल यह बताती है कि इस काल में आप किस कर्म पर विशेष ध्यान दें।
-              </p>
-              <p>
-                <strong>{nakshatraHindi}</strong> नक्षत्र में आपके जन्म से यह क्रम आरम्भ होता है। नक्षत्र और दशा निमित्त हैं;
-                कर्म का बन्ध और उसकी निर्जरा आपके अपने भावों से है।
-              </p>
-              <p>
-                तप, स्वाध्याय और संयम से कर्म समय से पहले भी झड़ते हैं, इसलिए आपका पुरुषार्थ हर दशा में खुला है।
-              </p>
-            </div>
-          </section>
+          {/* The karma dasha: what to work on, not what will happen. */}
+          {dasha && (
+            <section className="card">
+              <h2 className="card-title">साधना का क्रम: {dashaLord} कर्म</h2>
+              <p className="mt-1">इस काल में आपकी साधना का मुख्य विषय {dashaLord} कर्म है और उसके भीतर {dasha.antardashaInfo.lord_hindi} कर्म। आठों कर्म साथ-साथ उदय में रहते हैं; यह क्रम बताता है कि अभ्यास कहाँ से शुरू करें।</p>
+              <dl className="mt-3 grid sm:grid-cols-3 gap-3">
+                {([['महादशा', dasha.lord_hindi, dasha.startDate, dasha.endDate, 'mahadasha'],
+                  ['अंतर्दशा', dasha.antardashaInfo.lord_hindi, dasha.antardashaInfo.startDate, dasha.antardashaInfo.endDate, 'antardasha'],
+                  ['प्रत्यंतर्दशा', dasha.pratyantardasha.lord_hindi, dasha.pratyantardasha.startDate, dasha.pratyantardasha.endDate, 'pratyantardasha']] as const).map(([label, lord, from, to, field]) => (
+                  <div key={label} className="rounded-xl bg-gray-50 border border-gray-200 p-3">
+                    <dt className="text-sm text-gray-600 flex items-center gap-1"><span>{label}</span> <FieldInfo field={field} /></dt>
+                    <dd className="font-bold text-gray-900">{lord}</dd>
+                    <dd className="text-sm text-gray-700">{fmtDate(from)} – {fmtDate(to)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="muted mt-3">कर्मों का अनुपात उनकी उत्कृष्ट स्थिति से है। उसे १२० वर्षों में बाँटना और जन्म-नक्षत्र से आरम्भ करना इस ऐप की संकलित रचना है, इसलिए ये तिथियाँ अनुमानित हैं।</p>
+            </section>
+          )}
         </>
       )}
 
       {(!part || part === 2) && (
         <>
-          {/* SECTION 3: Karma Ashtadal */}
-          <section className="bg-white p-6 rounded-xl border border-amber-100 shadow-sm">
-            <h2 className="text-2xl font-bold text-amber-900 mb-6 text-center flex items-center justify-center gap-2">अष्ट-कर्म मंडल <FieldInfo field="karmaIntensity" forExport={forExport} /></h2>
-            <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
-              यह अष्टदल आठों कर्मों की वर्तमान स्थिति दर्शाता है — सभी सत्ता और उदय में हैं, और जिन पर इस काल में ध्यान देना है वे अलग दिखाए गए हैं। प्रत्येक पंखुड़ी पर क्लिक करके जानें कि वह कर्म आज आपके जीवन में किस रूप में प्रकट हो रहा है और उसकी निर्जरा का सटीक मार्ग क्या है।
-            </p>
+          <section className="card">
+            <h2 className="card-title flex flex-wrap items-center gap-2"><span>आठ कर्म और आप</span> <FieldInfo field="karmaIntensity" forExport={forExport} /></h2>
+            <p className="muted mb-5">आठों कर्म उदय में हैं। गहरे रंग की पंखुड़ी चुनी हुई है, पीली पंखुड़ी इस काल का विषय है। किसी भी पंखुड़ी को छूकर पढ़ें।</p>
             <KarmaAshtadal karmas={dynamicKarmas} gunasthana={profile.gunasthana || 1} gunasthanaDeterminable={profile.gunasthanaDeterminable} forExport={forExport} />
           </section>
 
           {/* SECTION 4: Gunasthana */}
-          <section className="bg-gradient-to-r from-orange-50 to-amber-50 p-6 rounded-xl border border-orange-200 shadow-sm">
-            <h2 className="text-2xl font-bold text-orange-900 mb-4 border-b border-orange-200 pb-2 flex items-center gap-2">आपका गुणस्थान: एक आध्यात्मिक परामर्श <FieldInfo field="gunasthana" forExport={forExport} /></h2>
-            <div className="text-gray-800 leading-relaxed text-lg">
+          <section className="card">
+            <h2 className="card-title mb-1 flex flex-wrap items-center gap-2"><span>आपका गुणस्थान</span> <FieldInfo field="gunasthana" forExport={forExport} /></h2>
+            <div>
               {/* A birth chart cannot settle the gunasthana. Chart-only inference
                   in this engine reached nothing but stages 2 and 3 — sasadana and
                   misra, both transient downfalls from right faith — so every
@@ -214,53 +143,22 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
               {profile.gunasthanaDeterminable && profile.gunasthanaDisplay !== null ? (
                 <GunasthanaDescription name={profile.name} gunasthana={profile.gunasthanaDisplay} dominantKarma={profile.dominantKarma} dashaLord={dasha?.lord_hindi || dashaLord} />
               ) : (
-                <div className="space-y-3">
-                  <p>
-                    {profile.name} जी, <strong>गुणस्थान का निर्णय जन्म-कुण्डली से नहीं हो सकता।</strong> गुणस्थान
-                    दर्शन-मोहनीय के उदय और कषायों की तीव्रता-श्रेणी से निश्चित होता है — ये आत्मा की भीतरी अवस्थाएँ हैं,
-                    आकाश की स्थितियाँ नहीं। ग्रह एवं नक्षत्र <strong>निमित्त</strong> हैं, कारण नहीं।
-                  </p>
-                  <p className="text-base text-orange-800 bg-white/70 border border-orange-200 rounded-lg px-4 py-3">
-                    इसीलिए यहाँ कोई संख्या नहीं दी गई। सर्वार्थसिद्धि के तीन आधार — मिथ्यात्व, अविरति और कषाय-श्रेणी —
-                    पर आप स्वयं आत्म-परीक्षण करें, तभी गुणस्थान का अनुमान सार्थक होगा। यह इंजन आपके लिए वह निर्णय
-                    नहीं करेगा।
-                  </p>
-                  <p className="text-sm text-orange-700">
-                    स्मरण रहे: पंचम काल में गुणस्थान ५ (देशविरत) तक ही सम्भव है; मोक्ष सम्भव नहीं। किन्तु सम्यग्दर्शन,
-                    पुण्य-बन्ध एवं देव-गति का बन्ध पूर्णतः सम्भव हैं।
-                  </p>
-                </div>
+                <p>गुणस्थान जन्म-कुण्डली से तय नहीं होता। वह आपकी श्रद्धा, व्रत और कषाय की अवस्था है, जिसे आप स्वयं परखते हैं। पंचम काल में सम्यग्दर्शन, पुण्य-बन्ध और देव-गति का बन्ध सम्भव हैं; मोक्ष इस काल में नहीं है।</p>
               )}
             </div>
           </section>
 
-          {/* SECTION 5: Panch Samvay Framework */}
-          <section className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
-            <h2 className="text-2xl font-bold text-slate-900 mb-2 border-b border-slate-200 pb-2">पंच-संवय (पाँच कारण-तत्त्व)</h2>
-            <p className="text-sm text-slate-500 mb-5">
-              स्रोत: तत्त्वार्थसूत्र अ. ५ — ये पाँच तत्त्व मिलकर आपकी वर्तमान स्थिति का निर्माण करते हैं। पुरुषार्थ एकमात्र परिवर्तनशील घटक है।
-            </p>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {PANCH_SAMVAY.map((v, idx) => {
-                const isPursharth = v.name === 'Pursharth';
-                return (
-                  <div key={idx} className={`rounded-xl border p-4 ${isPursharth ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-100'}`}>
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${isPursharth ? 'bg-amber-400 text-white' : 'bg-slate-300 text-slate-700'}`}>
-                        {idx + 1}
-                      </span>
-                      <span className={`font-bold text-sm ${isPursharth ? 'text-amber-800' : 'text-slate-800'}`}>
-                        {v.hindiName} <span className="font-normal text-slate-400">({v.name})</span>
-                      </span>
-                    </div>
-                    <p className="text-xs text-slate-600 leading-relaxed mb-2">{v.description}</p>
-                    <p className={`text-[11px] font-medium italic ${isPursharth ? 'text-amber-700' : 'text-slate-500'}`}>
-                      इंजन भूमिका: {v.engineRole}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
+          <section className="card">
+            <h2 className="card-title">पंच समवाय: फल के पाँच कारण</h2>
+            <p className="muted mb-3">हर घटना इन पाँचों के मिलने से होती है। इनमें पुरुषार्थ आपके हाथ में है।</p>
+            <ol className="space-y-3">
+              {PANCH_SAMVAY.map((v) => (
+                <li key={v.name}>
+                  <strong className={v.name === 'Pursharth' ? 'text-rose-800' : 'text-gray-900'}>{v.hindiName}</strong>
+                  <p>{v.description}</p>
+                </li>
+              ))}
+            </ol>
           </section>
         </>
       )}

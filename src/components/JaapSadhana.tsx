@@ -161,10 +161,10 @@ function PracticeTimer() {
       </div>
       <div className="flex gap-4">
         <button onClick={toggle} className={`px-6 py-2 rounded-full font-bold transition-all ${isActive ? 'bg-amber-100 text-amber-800 hover:bg-amber-200' : 'bg-indigo-600 text-white hover:bg-indigo-700'}`}>
-          {isActive ? 'रोकें (Pause)' : 'प्रारंभ (Start)'}
+          {isActive ? 'रोकें' : 'प्रारंभ'}
         </button>
         <button onClick={reset} className="px-6 py-2 bg-white border border-indigo-200 text-indigo-700 rounded-full font-bold hover:bg-indigo-50 transition-all">
-          रीसेट (Reset)
+          रीसेट
         </button>
       </div>
     </div>
@@ -249,7 +249,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
             <h2 className="text-xl font-bold text-orange-900 mb-3">जाप साधना: अध्यात्म विज्ञान</h2>
             <p>
               जैन दर्शन में जाप केवल शब्दों का उच्चारण नहीं है, बल्कि अपनी चेतना को उन शब्दों के अर्थ-रूप में परिणत करना है।
-              जब आप किसी मंत्र का जाप करते हैं, तो ध्वनि-तरंगों से अधिक आपके <span className="font-semibold text-orange-800">भावों की विशुद्धि</span> कार्य करती है।
+              जब आप किसी मंत्र का जाप करते हैं, तो ध्वनि-तरंगों से अधिक आपके भावों की विशुद्धि कार्य करती है।{' '}
               {profile.dominantKarma} कर्म के वर्तमान उदय हेतु आपके लिए विशिष्ट साधनाओं का विधान किया गया है।
               सटीक विधि, समय और भावना के साथ किया गया जाप आपके सघन कर्मों में कंपन उत्पन्न कर उन्हें तोड़ने का सामर्थ्य रखता है।
             </p>
@@ -293,7 +293,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
                   </div>
 
                   <div className="bg-orange-50/50 p-6 rounded-xl border border-orange-100/50">
-                    <h4 className="text-lg font-bold text-orange-900 mb-4 border-b border-orange-200 pb-2">Romanization (IAST)</h4>
+                    <h4 className="text-lg font-bold text-orange-900 mb-4 border-b border-orange-200 pb-2">रोमन लिपि में</h4>
                     <div className="text-xl text-gray-700 leading-9 font-mono tracking-tight">
                       {navkarMantra.romanization.map((line, idx) => (
                         <div key={idx} className={line === '' ? 'h-4' : ''}>{line}</div>
@@ -388,7 +388,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
                       <span className="text-lg font-bold text-amber-700">{navkarMantra.practice.optimal}</span>
                     </div>
                     <div className="bg-amber-600 px-4 py-2 rounded-lg shadow-sm text-center w-full sm:w-auto">
-                      <span className="block text-xs font-bold text-amber-200 uppercase tracking-wider mb-1">महा-साधना अनुष्ठान</span>
+                      <span className="block text-xs font-bold text-amber-100 uppercase tracking-wider mb-1">महा-साधना अनुष्ठान</span>
                       <span className="text-lg font-bold text-white">{navkarMantra.practice.mahaSadhana}</span>
                     </div>
                   </div>
@@ -410,7 +410,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
 
                     <div className="bg-amber-100/50 p-6 rounded-xl border border-amber-300 relative">
                       <div className="absolute -top-3 -right-3">
-                        <span className="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm uppercase tracking-wider animate-pulse">विशेष</span>
+                        <span className="bg-red-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm uppercase tracking-wider animate-pulse">विशेष</span>
                       </div>
                       <h5 className="text-lg font-bold text-amber-900 mb-3">40-दिन की अखंड साधना</h5>
                       <p className="text-amber-950 font-medium leading-relaxed">

@@ -256,7 +256,7 @@ val TIRTHANKARAS: List<Tirthankara> = listOf(
         pujaBenefit = "क्रोध कषाय का उपशम, आत्मा में शांति स्वरूप की जागृति",
         mantra = "ॐ ह्रीं श्री शान्तिनाथाय नमः",
         stotra = "Shantinath Stavana",
-        notes = "चक्रवर्ती सम्राट भी। पारिवारिक शांति और कानूनी विवादों के लिए विशेष पूजनीय।"
+        notes = "चक्रवर्ती सम्राट भी। उनका स्मरण मन को शान्ति की ओर ले जाता है।"
     ),
     Tirthankara(
         id = 17, name = "Kunthunatha", hindiName = "कुन्थुनाथ", aka = null,
@@ -280,7 +280,7 @@ val TIRTHANKARAS: List<Tirthankara> = listOf(
         birthTithi = "Margashirsha Shukla 14", nirvanaPlace = "शिखरजी",
         varna = "Golden", hindiVarna = "सुवर्ण",
         symbol = "Fish", hindiSymbol = "मछली (मत्स्य)",
-        height = "90 मीटर (30 धनुष)", lifespan = "84,000 वर्ष",
+        height = "90 मीटर (30 धनुष)", lifespan = "84 लाख वर्ष",
         yaksha = "Yaksheta", yakshini = "Dhana",
         tree = "Amba (Mango)", karmaAddressed = "Ayushya karma",
         pujaBenefit = "आयुष्य कर्म के उदय में समभाव, संयमपूर्ण जीवन की प्रेरणा",
@@ -365,12 +365,12 @@ val TIRTHANKARAS: List<Tirthankara> = listOf(
     ),
     Tirthankara(
         id = 24, name = "Mahavira", hindiName = "महावीर स्वामी", aka = "Vardhamana, Vira, Ativira",
-        father = "Siddhartha Raja", mother = "Trishala Devi", birthPlace = "क्षत्रियकुण्ड (वैशाली, बिहार)",
+        father = "Siddhartha Raja", mother = "Trishala Devi", birthPlace = "कुण्डग्राम (वैशाली, बिहार)",
         birthNakshatra = "Uttara Phalguni", birthRashi = "Kanya (Virgo)",
         birthTithi = "Chaitra Shukla 13", nirvanaPlace = "पावापुरी (बिहार)",
         varna = "Golden", hindiVarna = "सुवर्ण (पीतांबर)",
         symbol = "Lion", hindiSymbol = "सिंह",
-        height = "1.8 मीटर (2 हाथ — सामान्य मानव)", lifespan = "72 वर्ष",
+        height = "लगभग 3 मीटर (7 हाथ)", lifespan = "72 वर्ष",
         yaksha = "Matanga", yakshini = "Siddhayika",
         tree = "Teak", karmaAddressed = "सभी 8 कर्म — सर्व कर्म विजेता",
         pujaBenefit = "सर्व कर्मों की निर्जरा, मोक्ष मार्ग में अप्रतिहत गति हेतु निमित्त",

@@ -5,7 +5,7 @@ import { getKarmaSadhana } from '../data/sadhana';
 import { NAKSHATRAS } from '../data/nakshatras';
 import { getNavatara } from '../lib/navataraEngine';
 import { getFixedDailyWindows } from '../lib/muhurtaEngine';
-import { toJulianDay, getSiderealLongitude } from '../lib/calendarEngine';
+import { asIndianClock, toJulianDay, getSiderealLongitude } from '../lib/calendarEngine';
 
 interface MuhurtaCalculatorProps {
   profile: UserProfile;
@@ -99,7 +99,7 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
 
   // Navatara (GN.3): today's star counted from the birth star.
   const navatara = useMemo(() => {
-    const now = new Date();
+    const now = asIndianClock(new Date());
     const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
     const todayIdx = Math.min(Math.floor(getSiderealLongitude(toJulianDay(dateStr, timeStr)) / 13.333333), 26);
@@ -118,8 +118,8 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
           <Clock className="w-6 h-6 text-indigo-600" /> मुहूर्त एवं शुभ काल
         </h2>
         <p className="text-indigo-800 leading-relaxed">
-          {profile.name} जी, आपके <strong>{nakshatraHindi}</strong> नक्षत्र, <strong>{dashaLord} महादशा</strong> और <strong>{profile.dominantKarma}</strong> कर्म के आधार पर आगामी ९० दिनों के शुभ तिथि-काल यहाँ प्रस्तुत हैं।
-          इन तिथियों पर किया गया जाप और साधना सामान्य दिनों से कई गुना अधिक फलदायी है।
+          {profile.name} जी, आपके {nakshatraHindi} नक्षत्र, {dashaLord} महादशा और {profile.dominantKarma} कर्म के आधार पर आगामी ९० दिनों के शुभ तिथि-काल यहाँ प्रस्तुत हैं।
+          ये नियम लेने और बढ़ाने के अच्छे दिन हैं।
         </p>
       </div>
 
@@ -127,11 +127,8 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
       <div className="flex items-start gap-3 bg-rose-50 p-4 rounded-xl border border-rose-200">
         <AlertCircle className="w-5 h-5 text-rose-600 shrink-0 mt-0.5" />
         <p className="text-sm text-rose-800">
-          <strong>{dashaLord} महादशा</strong> में साधना संकल्प <strong>अष्टमी, चतुर्दशी या {nakshatraHindi} नक्षत्र-दिन</strong> पर प्रारंभ करें।
-          दशा स्वामी के <strong>अनुकूल वार:</strong> {DASHA_LORD_DAYS[dashaLordEn] || 'गुरुवार, सोमवार'}।
-          {profile.currentDasha?.antardashaInfo?.lord_hindi && (
-            <> वर्तमान <strong>{profile.currentDasha.antardashaInfo.lord_hindi} अंतर्दशा</strong> में इन तिथियों की ऊर्जा और प्रबल है।</>
-          )}
+          {dashaLord} महादशा में साधना संकल्प अष्टमी, चतुर्दशी या {nakshatraHindi} नक्षत्र-दिन पर प्रारंभ करें।
+          अनुकूल वार: {DASHA_LORD_DAYS[dashaLordEn] || 'गुरुवार, सोमवार'}।
         </p>
       </div>
 
@@ -237,14 +234,14 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
             <h3 className="font-bold text-amber-900">{profile.dominantKarma} कर्म का विशेष काल</h3>
           </div>
           <p className="text-sm text-amber-800 leading-relaxed">
-            <strong>शुभ तिथि:</strong> {sadhana.tapasya?.tithi || 'अष्टमी और चतुर्दशी'} — इस तिथि पर <strong>{sadhana.tapasya?.anusthana || sadhana.primaryMantra.text}</strong> का अनुष्ठान करें।
+            <strong>शुभ तिथि:</strong> {sadhana.tapasya?.tithi || 'अष्टमी और चतुर्दशी'} — इस तिथि पर {sadhana.tapasya?.anusthana || sadhana.primaryMantra.text} का अनुष्ठान करें।
           </p>
         </div>
         <div className="bg-indigo-50 p-5 rounded-xl border border-indigo-200">
           <h3 className="font-bold text-indigo-900 mb-2">महायोग</h3>
           <p className="text-sm text-indigo-800 leading-relaxed">
-            जब <strong>{nakshatraHindi} नक्षत्र</strong> और <strong>अष्टमी</strong> एक ही दिन पड़ें — वह दिन महा-अनुष्ठान का दिन है।
-            उस दिन <strong>{sadhana.primaryMantra.count} × २</strong> बार जाप करें।
+            जब {nakshatraHindi} नक्षत्र और अष्टमी एक ही दिन पड़ें — वह दिन महा-अनुष्ठान का दिन है।
+            उस दिन {sadhana.primaryMantra.count} × २ बार जाप करें।
           </p>
         </div>
       </div>

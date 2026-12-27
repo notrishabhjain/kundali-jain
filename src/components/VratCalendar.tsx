@@ -141,18 +141,18 @@ export default function VratCalendar({ profile }: VratCalendarProps) {
         <div className="p-6 grid sm:grid-cols-2 gap-4">
           {festivals.map((festival) => (
             <div key={festival.key} className={`rounded-xl border p-4 ${festival.color}`}>
-              <div className="flex items-start justify-between gap-2 mb-2">
+              <div className="mb-2">
                 <h4 className="font-bold text-base">{festival.name}</h4>
-                <span className="text-xs font-medium shrink-0 opacity-75">
+                <span className="text-sm">
                   {festivalTithiLabel(festival)}
                 </span>
               </div>
               {nextByKey.has(festival.key) && (
                 <p className="text-sm font-bold mb-1">{formatSpan(nextByKey.get(festival.key)!)}</p>
               )}
-              <p className="text-xs font-semibold mb-1 opacity-90">{festival.karma_benefit}</p>
-              <p className="text-xs opacity-75 leading-relaxed">{festival.sadhana}</p>
-              <p className="text-[10px] opacity-60 mt-1">स्रोत: {festival.source}</p>
+              <p className="font-semibold mb-1">{festival.karma_benefit}</p>
+              <p className="text-sm">{festival.sadhana}</p>
+              <p className="text-xs mt-1">स्रोत: {festival.source}</p>
             </div>
           ))}
         </div>
@@ -187,7 +187,7 @@ export default function VratCalendar({ profile }: VratCalendarProps) {
           <h3 className="text-xl font-bold text-gray-800">१२ भावनाएँ (अनुप्रेक्षाएँ)</h3>
         </div>
         <p className="px-6 pt-4 text-sm text-gray-600">
-          जैन आगम (तत्त्वार्थसूत्र ९.७) के अनुसार ये बारह चिंतन-ध्यान कषायों को मंद करते हैं और कर्म-निर्जरा में सहायक होते हैं। आपके <strong>{profile.dominantKarma}</strong> कर्म की प्रबलता में विशेष उपयोगी भावनाएँ नीचे चिह्नित हैं।
+          जैन आगम (तत्त्वार्थसूत्र ९.७) के अनुसार ये बारह चिंतन-ध्यान कषायों को मंद करते हैं और कर्म-निर्जरा में सहायक होते हैं। आपके {profile.dominantKarma} कर्म की प्रबलता में विशेष उपयोगी भावनाएँ नीचे चिह्नित हैं।
         </p>
         <div className="p-6 grid sm:grid-cols-2 gap-3">
           {BHAVANAS.map((b) => (

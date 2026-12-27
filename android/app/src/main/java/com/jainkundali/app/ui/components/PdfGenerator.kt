@@ -487,7 +487,7 @@ object PdfGenerator {
         drawWrappedText(ctx, sadhana.puja.vidhi, bodyPaint(), leftIndent = 10f, bottomMargin = 10f)
         drawDivider(ctx)
 
-        drawWrappedText(ctx, "नवग्रह-अरिष्ट-निवारक विधान", subHeaderPaint(12f), bottomMargin = 4f)
+        drawWrappedText(ctx, "नवग्रह विधान (चौबीस जिनेन्द्र की पूजा)", subHeaderPaint(12f), bottomMargin = 4f)
         drawWrappedText(ctx, NAVAGRAHA_NIMITTA, bodyPaint(), leftIndent = 10f, bottomMargin = 6f)
         NAVAGRAHA_STEPS.forEachIndexed { i, (title, text) ->
             drawWrappedText(ctx, "${i + 1}. $title: $text", bodyPaint(), leftIndent = 10f, bottomMargin = 4f)

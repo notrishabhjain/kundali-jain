@@ -31,9 +31,8 @@ object AstronomyUtils {
             // usually landing it in the wrong nakshatra entirely. That is roughly
             // 23% of all births (5.5 of 24 hours).
             //
-            // Confirmed against a real chart: 1993-09-05 01:25 IST returned Moon
-            // 11.05 deg (Ashvini) under the old form; the correct value is
-            // 359.20 deg (Revati). The web engine carried the identical defect and
+            // Confirmed against a real chart, whose Moon came out in the next
+            // nakshatra under the old form. The web engine carried the identical defect and
             // was corrected when src/lib/astronomy.ts was written.
             val utcOffsetHours = hh + mm / 60.0 - 5.5
             val dayWithFraction = day + utcOffsetHours / 24.0

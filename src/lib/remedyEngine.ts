@@ -69,7 +69,7 @@ export function generateRemedies(profile: UserProfile): CombinedRemedy {
   const bhaktamarProtocol = allotted?.full
     ? `दिशा: ${allotted.full.direction} | समय: ${allotted.full.timeWindow} | ${allotted.full.somaticProtocol} | आहार: ${allotted.full.dietaryRestrictions} | अवधि: ${allotted.full.timelineDays} दिन`
     : allotted
-    ? `दिशा: ${allotted.direction} | समय: ${allotted.timeWindow} | जाप: ${allotted.repetitionShloka} बार | विस्तृत सोमैटिक विधि हेतु मुद्रित संस्करण अपेक्षित`
+    ? `दिशा: ${allotted.direction} | समय: ${allotted.timeWindow} | जाप: ${allotted.repetitionShloka} बार | पूरी विधि मुद्रित संस्करण में देखें`
     : primaryBhaktamar
     ? `दिशा: ${primaryBhaktamar.direction} | समय: ${primaryBhaktamar.timeWindow} | ${primaryBhaktamar.somaticProtocol} | आहार: ${primaryBhaktamar.dietaryRestrictions} | अवधि: ${primaryBhaktamar.timelineDays} दिन`
     : 'ईशान कोण में मुख करके, प्रातः ४ से ७ बजे, शुद्ध वातावरण में।';

@@ -1,0 +1,58 @@
+---
+source_id: BJ-NCS
+title: Bharatiya Jyotish, Dr. Nemichandra Shastri
+edition: Bharatiya Jnanpith, 9th edition, 1981
+pages: "121-123, 195, 198-202, 254-266, 366, 376-377, 379-385"
+topic: judging a bhava, graha in bhava and rashi, Vimshottari and its results, rise of fortune
+retrieved: 2026-12-26
+---
+
+# Results of the chart
+
+Read from the OCR text of the scanned book on jainqq.org (Bharatiya Jyotish,
+002676). Printed page = scan page minus 17. The author is a Digambar scholar.
+The book collects the common Indian jyotish rules; it does not present them as
+agama, and neither does the app.
+
+The Hindi and English sentences are in `src/data/jyotishReadings.ts`. They are
+paraphrases, not quotations. The method is in `src/lib/readingEngine.ts`.
+
+## Rules used
+
+| Subject | Pages | Used for |
+|---|---|---|
+| Nature of the rashis | 121-123 | temperament |
+| Friend, neutral, enemy | 195 | the state of a house lord |
+| Vimshottari order, years, balance at birth | 198-202 | current and next period |
+| Aspects; exaltation, moolatrikona, own sign, debility | 254-255 | reasons for a verdict |
+| What each bhava covers | 255-256 | the twelve areas of life |
+| Judging a bhava by occupant, lord and aspect | 257 | strong, mixed, needs effort |
+| Moon and Sun in each rashi | 258 | temperament |
+| Each graha in each bhava | 261-266 | strengths and cautions |
+| Rise of fortune by the ninth lord | 366 | the turning-point year |
+| Rising sign: nature and fortunate ages | 376-377 | opening line, course of life |
+| Results of a period by the graha's rashi and by house ruled | 379-384 | period text |
+| Which third of a period shows most | 384 | period text |
+| Sub-period by benefic and malefic, sixth and eighth | 384-385 | sub-period text |
+
+## What is the app's own
+
+- Every rule counts as one point. A total of +2 or more is "strong", -2 or less is
+  "needs effort", anything between is "mixed". The book lists the rules without
+  weighing them.
+- The one-line headline for each verdict in each house.
+- The karma named beside each house and the practice given with it. The pairing is
+  applied interpretation, not agama.
+
+## Left out on purpose
+
+The book also speaks of disease, injury, early death, length of life, harm to
+parents, a spouse or children, childlessness, caste, bodily looks and sexual
+conduct. None of it is in the app. An entry holding nothing else is left empty.
+Gemstones are left out too. Statements that sound certain in the book are given
+as tendencies, and the graha is a sign (nimitta), never a cause.
+
+## Gaps in the scan
+
+The period results for Mercury in Libra and Rahu in Capricorn could not be read.
+Both are empty in the data, and the app prints nothing for them.

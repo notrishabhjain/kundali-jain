@@ -98,9 +98,7 @@ function expect(label: string, actualArcmin: number, boundArcmin: number) {
 // out ~11.85° wrong — normally a different nakshatra, which changes tirthankar
 // affinity, dominant karma and the dasha starting lord.
 //
-// That is roughly 23% of all births (5.5 of 24 hours). Confirmed against a real
-// chart: 1993-09-05 01:25 IST gave Moon 11.05° (Ashvini) under the old form; the
-// correct value is 359.20° (Revati).
+// That is roughly 23% of all births (5.5 of 24 hours).
 //
 // No metamorphic relation catches this: a one-minute delta shifts both samples
 // equally, so continuity still holds on a uniformly wrong day. It needs an
@@ -108,37 +106,36 @@ function expect(label: string, actualArcmin: number, boundArcmin: number) {
 {
   // Midnight-to-dawn and post-dawn births on the same civil date must differ by
   // only the elapsed hours of Moon motion, never by a whole day.
-  const moonAt = (t: string) => getMoonSiderealLongitude(toJulianDayIST('1993-09-05', t));
-  const preDawn = moonAt('01:25');
+  const moonAt = (t: string) => getMoonSiderealLongitude(toJulianDayIST('1984-02-17', t));
+  const preDawn = moonAt('02:40');
   const postDawn = moonAt('08:00');
-  // 6h35m of Moon motion ≈ 3.6°; a day-shift would show ~11.8°.
-  // Wrap the difference: this pair straddles 0°, so a raw subtraction reads
-  // ~357° instead of ~3°.
+  // 5h20m of Moon motion ≈ 3°; a day-shift would show ~11.8°.
+  // Wrap the difference, so a pair that straddles 0° still reads correctly.
   const gap = Math.abs(((postDawn - preDawn + 180 + 360) % 360) - 180);
   checks++;
   const ok = gap < 6;
   notes.push(
-    `  ${ok ? 'ok  ' : 'FAIL'} ${'pre-dawn birth stays on the same day'.padEnd(46)} 01:25 vs 08:00 differ by ${gap.toFixed(2)}° (bound 6°)`
+    `  ${ok ? 'ok  ' : 'FAIL'} ${'pre-dawn birth stays on the same day'.padEnd(46)} 02:40 vs 08:00 differ by ${gap.toFixed(2)}° (bound 6°)`
   );
   if (!ok) {
     errors.push(
-      `pre-dawn date handling — Moon at 01:25 and 08:00 on the same date differ by ${gap.toFixed(2)}°, ` +
-        `which is a whole-day shift, not ~3.6° of real motion. The IST offset is being wrapped ` +
+      `pre-dawn date handling — Moon at 02:40 and 08:00 on the same date differ by ${gap.toFixed(2)}°, ` +
+        `which is a whole-day shift, not ~3° of real motion. The IST offset is being wrapped ` +
         `instead of carried into the day number.`
     );
   }
 
-  // The specific real chart that exposed it.
-  const m = moonAt('01:25');
+  // A pre-dawn birth against Swiss Ephemeris: Moon 121.657°, Magha pada 1.
+  const m = moonAt('02:40');
   checks++;
-  const inRevati = m >= 346.6667 && m < 360;
+  const inMagha = Math.abs(m - 121.657) < 0.05;
   notes.push(
-    `  ${inRevati ? 'ok  ' : 'FAIL'} ${'1993-09-05 01:25 IST is Revati, not Ashvini'.padEnd(46)} moon=${m.toFixed(2)}°`
+    `  ${inMagha ? 'ok  ' : 'FAIL'} ${'1984-02-17 02:40 IST Moon is 121.66deg'.padEnd(46)} moon=${m.toFixed(2)}°`
   );
-  if (!inRevati) {
+  if (!inMagha) {
     errors.push(
-      `1993-09-05 01:25 IST gives Moon ${m.toFixed(2)}°; verified correct value is 359.20° (Revati pada 4). ` +
-        `A value near 11° means the pre-dawn day-shift bug has returned.`
+      `1984-02-17 02:40 IST gives Moon ${m.toFixed(2)}°; Swiss Ephemeris gives 121.657° (Magha pada 1). ` +
+        `A value near 133° means the pre-dawn day-shift bug has returned.`
     );
   }
 }
@@ -296,7 +293,7 @@ for (const Y of SANKRANTI_YEARS) {
   // The nodes are always 180 deg apart by construction. A cheap invariant, but
   // it catches a sign slip in the Ketu derivation.
   {
-    const p = posAt('1993-09-05', '01:25');
+    const p = posAt('1984-02-17', '02:40');
     const d = sep(p.get('Rahu' as GrahaKey)!, p.get('Ketu' as GrahaKey)!);
     checks++;
     const ok = Math.abs(d - 180) < 1e-6;
@@ -313,7 +310,7 @@ for (const Y of SANKRANTI_YEARS) {
 // tan(phi) term is where such formulas usually break.
 {
   const CASES: Array<[string, string, number, number, string]> = [
-    ['1993-09-05', 'Meerut', 28.98, 77.70, '06:03'],
+    ['1984-02-17', 'Delhi (winter)', 28.61, 77.21, '07:03'],
     ['2000-03-20', 'Delhi', 28.61, 77.21, '06:29'],
     ['1975-12-22', 'Chennai', 13.08, 80.27, '06:30'],
     ['2015-06-21', 'Leh', 34.16, 77.58, '05:13'],
@@ -334,37 +331,24 @@ for (const Y of SANKRANTI_YEARS) {
   }
 }
 
-// ── 9. External audit parity — an oracle this codebase did not produce ──────
-// On 15 September 2026 an independent reviewer recomputed this exact birth with
-// Swiss Ephemeris (sidereal, Lahiri, Meerut 28°59'N 77°42'E) and published the
-// results. That is the strongest kind of anchor available to this project: a
-// full chart, computed by different software from a different ephemeris, by
-// someone with no access to this code.
-//
-// Every value below is theirs, transcribed verbatim. Where we disagreed, we were
-// wrong and fixed it — the karana was reported as Vanija because the call site
-// passed the paksha-relative tithi (1-15) to a function documented as taking the
-// month-relative one (1-30), so every Krishna-paksha karana was 30 halves early.
-//
-// Source: "Revised Digambar Jain Kundali — Full audit", 15 Sep 2026, §1
-// "Independent astronomy check".
+// ── 9. A whole chart against Swiss Ephemeris ───────────────────────────────
+// An oracle this codebase did not produce: every value below was computed with
+// Swiss Ephemeris (Moshier, sidereal, Lahiri, mean node) for a made-up birth,
+// 17 Feb 1984, 02:40 IST, Delhi 28.6139 N 77.209 E. It belongs to no real user.
 {
-  const chart = computeGrahaChart('1993-09-05', '01:25', 28.9833, 77.70);
+  const chart = computeGrahaChart('1984-02-17', '02:40', 28.6139, 77.209);
   const pos = new Map(chart.grahas.map((g) => [g.key, g.siderealLongitude]));
 
-  // Rashi index × 30 + degrees + minutes/60, as the audit printed them.
-  const dms = (rashi: number, deg: number, min: number) => rashi * 30 + deg + min / 60;
-
   const AUDIT: Array<{ key: GrahaKey; expect: number; tol: number; label: string }> = [
-    { key: 'Surya',   expect: dms(4, 18, 31), tol: 0.05, label: 'Surya = Leo 18°31°' },
-    { key: 'Chandra', expect: 359.206,        tol: 0.05, label: 'Chandra = Pisces 29°12°' },
-    { key: 'Budha',   expect: dms(4, 24, 31), tol: 0.05, label: 'Budha = Leo 24°31°' },
-    { key: 'Mangal',  expect: dms(5, 21, 28), tol: 0.05, label: 'Mangal = Virgo 21°28°' },
-    { key: 'Guru',    expect: dms(5, 22,  7), tol: 0.10, label: 'Guru = Virgo 22°07°' },
-    { key: 'Shukra',  expect: dms(3, 15, 58), tol: 0.05, label: 'Shukra = Cancer 15°58°' },
-    { key: 'Shani',   expect: dms(10, 2,  1), tol: 0.15, label: 'Shani = Aquarius 2°01°' },
-    { key: 'Rahu',    expect: dms(7, 13, 35), tol: 0.05, label: 'Rahu = Scorpio 13°35°' },
-    { key: 'Ketu',    expect: dms(1, 13, 35), tol: 0.05, label: 'Ketu = Taurus 13°35°' },
+    { key: 'Surya',   expect: 303.759, tol: 0.05, label: 'Surya = Aquarius 3.76' },
+    { key: 'Chandra', expect: 121.657, tol: 0.05, label: 'Chandra = Leo 1.66' },
+    { key: 'Budha',   expect: 288.264, tol: 0.05, label: 'Budha = Capricorn 18.26' },
+    { key: 'Mangal',  expect: 203.451, tol: 0.05, label: 'Mangal = Libra 23.45' },
+    { key: 'Guru',    expect: 251.983, tol: 0.10, label: 'Guru = Sagittarius 11.98' },
+    { key: 'Shukra',  expect: 273.510, tol: 0.05, label: 'Shukra = Capricorn 3.51' },
+    { key: 'Shani',   expect: 202.701, tol: 0.15, label: 'Shani = Libra 22.70' },
+    { key: 'Rahu',    expect: 48.415,  tol: 0.05, label: 'Rahu = Taurus 18.42' },
+    { key: 'Ketu',    expect: 228.415, tol: 0.05, label: 'Ketu = Scorpio 18.42' },
   ];
 
   for (const a of AUDIT) {
@@ -372,41 +356,41 @@ for (const Y of SANKRANTI_YEARS) {
     const err = Math.abs(((got - a.expect) + 540) % 360 - 180);
     checks++;
     const ok = err < a.tol;
-    notes.push(`  ${ok ? 'ok  ' : 'FAIL'} ${('audit: ' + a.label).padEnd(46)} ${(err * 60).toFixed(1)}' from Swiss Ephemeris`);
-    if (!ok) errors.push(`audit parity ${a.key}: ${err.toFixed(4)}deg (${(err * 60).toFixed(1)} arcmin) from the independent value, bound ${a.tol}deg`);
+    notes.push(`  ${ok ? 'ok  ' : 'FAIL'} ${('swiss: ' + a.label).padEnd(46)} ${(err * 60).toFixed(1)}' from Swiss Ephemeris`);
+    if (!ok) errors.push(`Swiss parity ${a.key}: ${err.toFixed(4)}deg (${(err * 60).toFixed(1)} arcmin) from the independent value, bound ${a.tol}deg`);
   }
 
-  // Lagna — the audit gives 78.998°, we give 78.999°.
+  // Lagna — Swiss Ephemeris gives 234.790°.
   {
     const lagna = chart.bhava.lagnaLongitude;
-    const err = Math.abs(lagna - 78.998);
+    const err = Math.abs(lagna - 234.79);
     checks++;
     const ok = err < 0.05;
-    notes.push(`  ${ok ? 'ok  ' : 'FAIL'} ${'audit: Lagna = 78.998deg (Gemini 19)'.padEnd(46)} ${(err * 3600).toFixed(1)}" from Swiss Ephemeris`);
-    if (!ok) errors.push(`audit parity lagna: ${lagna.toFixed(3)}deg vs 78.998deg`);
+    notes.push(`  ${ok ? 'ok  ' : 'FAIL'} ${'swiss: Lagna = 234.790deg (Scorpio 24.8)'.padEnd(46)} ${(err * 3600).toFixed(1)}" from Swiss Ephemeris`);
+    if (!ok) errors.push(`Swiss parity lagna: ${lagna.toFixed(3)}deg vs 234.790deg`);
   }
 
   // Sun-Moon elongation, and the four panchang limbs derived from it.
   {
-    const jd = toJulianDay('1993-09-05', '01:25');
+    const jd = toJulianDay('1984-02-17', '02:40');
     const el = getElongation(jd);
     checks++;
-    const elOk = Math.abs(el - 220.696) < 0.05;
-    notes.push(`  ${elOk ? 'ok  ' : 'FAIL'} ${'audit: elongation 220.696deg'.padEnd(46)} ${el.toFixed(3)}deg`);
-    if (!elOk) errors.push(`audit parity elongation: ${el.toFixed(3)}deg vs 220.696deg`);
+    const elOk = Math.abs(el - 177.898) < 0.05;
+    notes.push(`  ${elOk ? 'ok  ' : 'FAIL'} ${'swiss: elongation 177.898deg'.padEnd(46)} ${el.toFixed(3)}deg`);
+    if (!elOk) errors.push(`Swiss parity elongation: ${el.toFixed(3)}deg vs 177.898deg`);
 
-    const pan = getJainPanchang(new Date(Date.UTC(1993, 8, 4, 19, 55)));
+    const pan = getJainPanchang(new Date(Date.UTC(1984, 1, 16, 21, 10)));
     const LIMBS: Array<[string, string, string]> = [
-      ['tithi', pan.tithi, 'कृष्ण चतुर्थी'],
-      ['nakshatra', pan.nakshatra, 'रेवती'],
+      ['tithi', pan.tithi, 'शुक्ल पूर्णिमा'],
+      ['nakshatra', pan.nakshatra, 'मघा'],
       ['karana', pan.karanaHindi, 'बव'],
-      ['yoga', pan.yogaHindi, 'वृद्धि'],
+      ['yoga', pan.yogaHindi, 'शोभन'],
     ];
     for (const [name, got, want] of LIMBS) {
       checks++;
       const ok = got === want;
-      notes.push(`  ${ok ? 'ok  ' : 'FAIL'} ${`audit: ${name} = ${want}`.padEnd(46)} ${got}`);
-      if (!ok) errors.push(`audit parity ${name}: "${got}", independent audit says "${want}"`);
+      notes.push(`  ${ok ? 'ok  ' : 'FAIL'} ${`swiss: ${name} = ${want}`.padEnd(46)} ${got}`);
+      if (!ok) errors.push(`Swiss parity ${name}: "${got}", Swiss Ephemeris gives "${want}"`);
     }
   }
 }
