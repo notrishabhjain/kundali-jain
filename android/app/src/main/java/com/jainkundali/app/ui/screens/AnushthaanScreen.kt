@@ -264,7 +264,6 @@ private fun CompletedAnushthaanCard(anushthaan: AnushthaanEntity) {
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Bold,
                 maxLines = 2,
-                color = MaterialTheme.colorScheme.onSecondaryContainer
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
