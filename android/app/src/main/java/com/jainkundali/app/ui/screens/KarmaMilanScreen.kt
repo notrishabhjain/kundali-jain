@@ -348,15 +348,10 @@ private fun calculateCompatibility(profile1: UserProfile, profile2: UserProfile)
     details.add(MilanDetail("नक्षत्र-मेल", "$nakshatraPoints/10 — ${if (sameNakshatra) "समान नक्षत्र (${profile1.birthNakshatraHindi})" else "${profile1.birthNakshatraHindi} ↔ ${profile2.birthNakshatraHindi}"}", nakshatraPoints >= 6))
 
     // ── Dimension 6: Gunasthana proximity (10 pts) ────────────────────────────
-    val gunDiff = kotlin.math.abs(profile1.gunasthana - profile2.gunasthana)
-    val gunPoints = when (gunDiff) {
-        0 -> 10
-        1 -> 7
-        2 -> 4
-        else -> 2
-    }
+    // Neither person's stage can be known from a chart, so every pair gets the same neutral score.
+    val gunPoints = 5
     score += gunPoints
-    details.add(MilanDetail("गुणस्थान-निकटता", "$gunPoints/10 — गुणस्थान ${profile1.gunasthana} ↔ ${profile2.gunasthana}", gunPoints >= 7))
+    details.add(MilanDetail("गुणस्थान", "कुण्डली से ज्ञात नहीं होता, इसलिए तुलना नहीं की गई", false))
 
     // ── Dimension 7: Shared shubha tithi (10 pts) ─────────────────────────────
     val tithiOverlap = if (karma1 != null && karma2 != null)
@@ -413,9 +408,7 @@ private fun calculateCompatibility(profile1: UserProfile, profile2: UserProfile)
     } else {
         sharedSadhana.add("भिन्न इष्ट तीर्थंकर — सम्मिलित अनुष्ठान में दोनों तीर्थंकरों (श्री ${profile1.tirthankarAffinityHindi} एवं श्री ${profile2.tirthankarAffinityHindi}) का अष्टद्रव्य पूजन एक साथ करें।")
     }
-    if (gunDiff >= 2) {
-        sharedSadhana.add("गुणस्थान अंतर ${gunDiff} है — उच्चतर साथी निम्नतर साथी को स्वाध्याय में मार्गदर्शन दें।")
-    }
+    sharedSadhana.add("साथ बैठकर प्रतिदिन १० मिनट स्वाध्याय करें और २७ बार णमोकार जपें।")
     if (sameDashaLord) {
         val dashaSadhana = com.jainkundali.app.domain.data.getDashaSadhana(profile1.currentDasha.lord)
         sharedSadhana.add("समान दशा (${profile1.currentDasha.lordHindi}) — दोनों के लिए: ${dashaSadhana.dashaSadhana}")

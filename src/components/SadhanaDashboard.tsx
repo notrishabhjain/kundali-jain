@@ -69,7 +69,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
 
     // Month 2 — Mantra Ascent
     { id: 'm2_stotra',    month: 2, category: 'mantra',   title: `${sadhana.secondaryMantra.stotraName} पाठ`, description: `${sadhana.secondaryMantra.count} बार — ${sadhana.secondaryMantra.timing}`, karmaEffect: `${profile.dominantKarma} कर्म की तीव्रता घटेगी` },
-    { id: 'm2_ekadashi',  month: 2, category: 'vrat',     title: 'एकादशी व्रत',                         description: 'एकादशी पर उपवास और षट्आवश्यक क्रिया — सांयकाल प्रतिक्रमण',       karmaEffect: 'द्रव्य और भाव दोनों स्तर पर कर्म-क्षय' },
+    { id: 'm2_ekadashi',  month: 2, category: 'vrat',     title: 'अष्टमी-चतुर्दशी व्रत',                 description: 'अष्टमी और चतुर्दशी पर शक्ति अनुसार उपवास और षट्आवश्यक क्रिया — सांयकाल प्रतिक्रमण',       karmaEffect: 'द्रव्य और भाव दोनों स्तर पर कर्म-क्षय' },
     { id: 'm2_nakshatra', month: 2, category: 'vrat',     title: `${nakshatraHindi} नक्षत्र व्रत`,      description: `${nakshatraHindi} नक्षत्र-दिन श्री ${profile.tirthankarAffinity} भगवान की विशेष पूजा`, karmaEffect: 'तीर्थंकर भक्ति से दर्शनावरणीय कर्म क्षय' },
     { id: 'm2_yantra',    month: 2, category: 'svadhyay', title: 'सिद्धचक्र यंत्र ध्यान',               description: 'नित्य यंत्र के सामने ५ मिनट — नव पदों का क्रमशः स्मरण',           karmaEffect: 'अष्ट कर्मों पर सर्वांगीण प्रहार' },
     { id: 'm2_seva',      month: 2, category: 'sevaa',    title: 'साधर्मी सेवा',                        description: 'किसी वृद्ध जैन श्रावक या साधु-संत की निःस्वार्थ सेवा',            karmaEffect: 'गोत्र कर्म और वेदनीय कर्म निर्जरा' },

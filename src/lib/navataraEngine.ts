@@ -25,7 +25,7 @@ export interface NavataraAssessment {
 
 const ORDER: { key: NavataraKey; hindi: string; natureHindi: string; guidance: string }[] = [
   { key: 'janma',      hindi: 'जन्म तारा',       natureHindi: 'सावधानी',
-    guidance: 'आज आपकी शारीरिक संवेदनशीलता बढ़ी हुई है — शल्य-क्रिया और दूर-यात्रा टालें, अधिक मंत्र-जाप करें।' },
+    guidance: 'आज मन को शान्त रखें और २७ बार णमोकार करें। चिकित्सा या शल्य-क्रिया की तिथि डॉक्टर तय करें, मुहूर्त नहीं।' },
   { key: 'sampat',     hindi: 'सम्पत्ति तारा',   natureHindi: 'शुभ',
     guidance: 'आज धन-संचय और सांसारिक प्रयत्नों के लिए अनुकूल समय है।' },
   { key: 'vipat',      hindi: 'विपत्कर तारा',    natureHindi: 'अशुभ',

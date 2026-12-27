@@ -32,6 +32,8 @@
 //   D16 No outcome guarantee     — no personal afterlife destination, and no
 //                                  assured health, wealth, career or family
 //                                  result stated in the future tense
+//   D17 Water-only abhisheka     — Terapanth practice; no panchamrita anywhere
+//   D18 Navagraha vidhan         — the Jina is worshipped, the graha is nimitta
 //
 // A violation here is a doctrinal defect, not a style nit: it means the app
 // could tell a Jain user something the tradition holds to be false.
@@ -40,7 +42,8 @@ import { generateUserProfile, AnalysisSynthesizer, BirthFormData, type UserProfi
 import { getTodayContext } from '../src/lib/analysisSynthesizer';
 import { generatePredictions } from '../src/lib/predictionEngine';
 import { generateRemedies } from '../src/lib/remedyEngine';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { NAVAGRAHA_VIDHAN } from '../src/data/navagrahaVidhan';
 import { calculateKarmaProfile } from '../src/lib/karmaEngine';
 import {
   NAKSHATRAS, SANJNA_CLASS, getSanjnaHindi,
@@ -59,6 +62,11 @@ let checks = 0;
 function violation(rule: string, detail: string) {
   errors.push(`[${rule}] ${detail}`);
 }
+
+const listFiles = (dir: string, re: RegExp): string[] =>
+  readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? listFiles(`${dir}/${e.name}`, re) : re.test(e.name) ? [`${dir}/${e.name}`] : []
+  );
 
 let seed = 7761946;
 const rand = () => ((seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296);
@@ -224,11 +232,6 @@ for (let i = 0; i < N; i++) {
     if (!(k.intensity >= 0 && k.intensity <= 100)) {
       violation('D8', `${ctx} ${k.karmaEn}: intensity ${k.intensity} outside 0–100`);
     }
-    // 'Nirjara' was removed from this union on 2026-09-22. Shedding is what
-    // sadhana produces, not a state a birth chart reports — see karmaEngine.ts.
-    if (!['Udaya', 'Satta'].includes(k.state)) {
-      violation('D8', `${ctx} ${k.karmaEn}: unknown karma state "${k.state}"`);
-    }
 
     // D3 again, at the karma level — Ayushya must never become a mortality claim.
     if (k.karmaEn === 'Ayushya') {
@@ -373,7 +376,8 @@ for (let i = 0; i < N; i++) {
   }
 
   // D11b — the seven known divergent stars must still diverge.
-  const EXPECTED_DIVERGENT = ['Bharani', 'Krittika', 'Magha', 'Vishakha', 'Mula', 'Purva Ashadha', 'Purva Bhadrapada'];
+  // Jyeshtha joined 2026-12-13 when सम्भवनाथ was re-based on Tiloyapannatti.
+  const EXPECTED_DIVERGENT = ['Bharani', 'Krittika', 'Magha', 'Vishakha', 'Mula', 'Jyeshtha', 'Purva Ashadha', 'Purva Bhadrapada'];
   const actual = new Set(divergent.map((n) => n.name));
   for (const name of EXPECTED_DIVERGENT) {
     checks++;
@@ -616,23 +620,22 @@ for (let i = 0; i < N; i++) {
       if (ks.length !== 8) {
         violation('D14', `${p.formData.dob}: ${ks.length} karmas, expected all 8 — satta covers every bound karma`);
       }
-      for (const k of ks) {
-        checks++;
-        if (k.state !== 'Udaya' && k.state !== 'Satta') {
-          violation('D14', `${p.formData.dob} ${k.karmaEn}: state "${k.state}" outside {Udaya, Satta}`);
-        }
-        checks++;
-        if (k.inUdaya !== (k.state === 'Udaya')) {
-          violation('D14', `${p.formData.dob} ${k.karmaEn}: inUdaya disagrees with state`);
-        }
-      }
-      // Udaya is a minority condition by construction; if everything is fruiting
-      // the distinction has stopped meaning anything.
+      // The dasha and the nakshatra name what to attend to: one karma or two.
       checks++;
-      const udaya = ks.filter((k) => k.inUdaya).length;
-      if (udaya === 0 || udaya > 3) {
-        violation('D14', `${p.formData.dob}: ${udaya} of 8 karmas in udaya — expected between 1 and 3`);
+      const focus = ks.filter((k) => k.inFocus).length;
+      if (focus < 1 || focus > 2) {
+        violation('D14', `${p.formData.dob}: ${focus} karmas in focus, expected 1 or 2`);
       }
+    }
+
+    // All eight are in udaya together, so no surface may say that only some are.
+    // An earlier screen told people "2 / 8 in udaya, the remaining six in satta".
+    // Source: GKK (udaya-prakarana)
+    const PARTIAL_UDAYA = /शेष\s*(छह|छः|सात|पाँच|६|७)?\s*(कर्म\s*)?(केवल\s*)?सत्ता\s*में|जो\s*इस\s*समय\s*फल\s*दे\s*रहे|केवल\s*यही\s*कर्म\s*उदय/;
+    for (const f of ['src/components/KarmaProfile.tsx', 'src/components/KarmaAshtadal.tsx', 'src/components/VartamanTab.tsx', 'src/data/fieldDerivations.ts']) {
+      checks++;
+      const m = readFileSync(f, 'utf8').match(PARTIAL_UDAYA);
+      if (m) violation('D14', `${f} says only some karmas are in udaya: "${m[0]}"`);
     }
   }
 
@@ -697,6 +700,89 @@ for (let i = 0; i < N; i++) {
   }
 }
 
+// ── D17 — jina-abhisheka is with plain water ───────────────────────────────
+// The household follows the Digambar Terapanth: prasuk jal only, no panchamrita
+// and no option of it. Honey is ruled out for every shravaka besides.
+// Source: user decision 2026-12-26; Purushartha Siddhyupaya §69-70 (honey)
+{
+  const files = [
+    ...listFiles('src', /\.tsx?$/),
+    ...listFiles('android/app/src/main/java', /\.kt$/),
+  ];
+  const NEVER = /पंचामृत|पञ्चामृत|panchamrit/i;
+  const OTHER = /(दूध|दुग्ध|दही|दधि|घी|घृत|शहद|मधु|केसर|चंदन|चन्दन|इक्षुरस|गन्ने)[^।;,'"]{0,40}(से|का)\s*(संक्षिप्त\s*|विशेष\s*)?(जिन-?)?(अभिषेक|जिनाभिषेक|प्रक्षाल)|(केसर|दुग्ध|दूध|घृत|चंदन)(-जल)?\s*अभिषेक/;
+  let seen = 0;
+  for (const f of files) {
+    for (const line of readFileSync(f, 'utf8').split('\n')) {
+      if (/^\s*(\/\/|\*)/.test(line)) continue;
+      if (/अभिषेक/.test(line)) seen++;
+      checks++;
+      const m = line.match(NEVER) ?? line.match(OTHER);
+      if (m) violation('D17', `${f}: abhisheka with something other than water: "${m[0]}"`);
+    }
+  }
+  checks++;
+  if (seen === 0) violation('D17', 'no abhisheka text found at all — this rule is checking nothing');
+}
+
+// ── D18 — the Navagraha vidhan worships the Jina ───────────────────────────
+// Source: NGV §stotra 3-7
+{
+  const all = NAVAGRAHA_VIDHAN.flatMap((g) => g.jinas).sort((a, b) => a - b);
+  checks++;
+  if (NAVAGRAHA_VIDHAN.length !== 9 || all.join() !== Array.from({ length: 24 }, (_, i) => i + 1).join()) {
+    violation('D18', `the nine grahas must cover the 24 Tirthankaras once each, got ${all.join(',')}`);
+  }
+  for (const g of NAVAGRAHA_VIDHAN) {
+    checks++;
+    if (!/जिनेन्द्र|जिनवर|जिनाभ्याम्/.test(g.arghyaMantra) || !/अर्घ्यं निर्वपामीति स्वाहा$/.test(g.arghyaMantra)) {
+      violation('D18', `${g.key}: the arghya is not addressed to the Jina`);
+    }
+  }
+  const text = readFileSync('src/data/navagrahaVidhan.ts', 'utf8').replace(/^\s*\/\/.*$/gm, '');
+  for (const re of [/रत्न\s*धारण|नीलम|पुखराज|माणिक्य/, /अवश्य\s*(शान्ति|शांति|मिट|दूर)/, /यक्ष(िणी)?\s*(का|की|को|पूज)/, /(सूर्य|शनि|राहु|केतु|मंगल)(देव)?ाय\s*नमः/]) {
+    checks++;
+    const m = text.match(re);
+    if (m) violation('D18', `the vidhan carries "${m[0]}"`);
+  }
+  checks++;
+  if (!text.includes('निमित्त') || !text.includes('आश्वासन नहीं')) {
+    violation('D18', 'the vidhan must say that the graha is nimitta and that no result is assured');
+  }
+  checks++;
+  if (!readFileSync('src/components/ViseshPujas.tsx', 'utf8').includes('<NavagrahaVidhan')) {
+    violation('D18', 'the vidhan is not shown on the puja screen');
+  }
+}
+
+// ── D19 — devotion is never sold as treatment ──────────────────────────────
+// A person with a snakebite, an eye disease or a fever must be sent to a doctor.
+// Also: a vitaraga Jina grants no sons, land or influence.
+{
+  const files = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? files(`${dir}/${e.name}`) : /\.(ts|tsx|kt)$/.test(e.name) ? [`${dir}/${e.name}`] : []);
+  const banned = [
+    /रोगी (को|हेतु|के)/, /नेत्रों पर लगाएँ/, /काटे हुए स्थान/, /मोतियाबिंद|रेटिना/, /विष-नाश(िने|काय)/, /शल्य-क्रिया[^।]*टालें/,
+    /पुत्र-प्रदायिन|भूमि-लाभ-प्रदायिन|वश्य-प्रभाव|वश्य-आकर्षण/,
+  ];
+  const android = 'android/app/src/main/java/com/jainkundali/app';
+  for (const f of [...files('src'), ...files(android)]) {
+    const code = readFileSync(f, 'utf8').replace(/^\s*\/\/.*$/gm, '');
+    for (const re of banned) {
+      checks++;
+      const m = code.match(re);
+      if (m) violation('D19', `${f}: "${m[0]}"`);
+    }
+  }
+  // The same limits as D13 and D15, on the Android screens.
+  for (const f of files(`${android}/ui`)) {
+    const code = readFileSync(f, 'utf8');
+    checks += 2;
+    if (/\.intensity\}?%/.test(code)) violation('D13', `${f}: shows a karma percentage`);
+    if (/"गुणस्थान", profile\.gunasthana/.test(code)) violation('D15', `${f}: shows a stage taken from the chart`);
+  }
+}
+
 // ── Report ──────────────────────────────────────────────────────────────────
 const byRule = new Map<string, number>();
 for (const e of errors) {
@@ -710,7 +796,8 @@ console.log('  D4 purushartha open       D5 no Vedic devas       D6 karma comple
 console.log('  D7 actionable remedies    D8 value ranges         D9 gunasthana provenance');
 console.log('  D10 ladder reachable      D11 two-claim separation  D12 grahas stay nimitta');
 console.log('  D13 no karma percentage   D14 karma states distinct D15 no unearned gunasthana');
-console.log('  D16 no outcome guarantee\n');
+console.log('  D16 no outcome guarantee  D17 water-only abhisheka D18 vidhan worships the Jina');
+console.log('  D19 devotion is not medicine\n');
 
 if (errors.length) {
   console.error(`Doctrine guard FAILED — ${errors.length} violations:`);

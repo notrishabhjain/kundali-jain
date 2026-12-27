@@ -19,7 +19,19 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.jainkundali.app.domain.data.DASHA_BASIS_AGAMA
+import com.jainkundali.app.domain.data.DASHA_BASIS_SANKALITA
+import com.jainkundali.app.domain.data.KARMA_TIMING_RULES
+import com.jainkundali.app.domain.data.KARMA_UDAYA
+import com.jainkundali.app.domain.data.NAVAGRAHA_JAAP_COUNT
+import com.jainkundali.app.domain.data.NAVAGRAHA_NIMITTA
+import com.jainkundali.app.domain.data.NAVAGRAHA_RESULT
+import com.jainkundali.app.domain.data.NAVAGRAHA_SOURCE
+import com.jainkundali.app.domain.data.NAVAGRAHA_STEPS
+import com.jainkundali.app.domain.data.NAVAGRAHA_VARIANT
+import com.jainkundali.app.domain.data.NAVAGRAHA_VIDHAN
 import com.jainkundali.app.domain.data.getDashaSadhana
+import com.jainkundali.app.domain.data.getKarmaUdaya
 import com.jainkundali.app.domain.data.getKarmaSadhana
 import com.jainkundali.app.domain.data.getNakshatraByName
 import com.jainkundali.app.domain.intelligence.DecisionPriority
@@ -317,7 +329,7 @@ private fun BirthChartTab(profile: UserProfile) {
                 InfoRow("राशि", profile.birthRashi)
                 InfoRow("चन्द्र अंश", "${profile.moonLongitude}")
                 InfoRow("तीर्थंकर संबंध", profile.tirthankarAffinityHindi)
-                InfoRow("गुणस्थान", profile.gunasthana.toString())
+                InfoRow("गुणस्थान", "कुण्डली से ज्ञात नहीं होता; यह भावों का विषय है")
             }
         }
 
@@ -477,12 +489,7 @@ private fun KarmaProfileTab(karmaProfile: List<KarmaState>) {
 
 @Composable
 private fun KarmaCard(karma: KarmaState) {
-    val stateLabel = when (karma.state) {
-        "Udaya" -> "उदय"
-        "Satta" -> "सत्ता"
-        "Nirjara" -> "निर्जरा"
-        else -> karma.state
-    }
+    val stateLabel = if (karma.inFocus) "चिन्तन-विषय" else "सत्ता + उदय"
 
     var expanded by remember { mutableStateOf(false) }
     val karmaSadhana = getKarmaSadhana(karma.karmaEn)
@@ -517,22 +524,9 @@ private fun KarmaCard(karma: KarmaState) {
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            @Suppress("DEPRECATION")
-            LinearProgressIndicator(
-                progress = karma.intensity / 100f,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(8.dp),
-                color = when {
-                    karma.intensity >= 70 -> MaterialTheme.colorScheme.error
-                    karma.intensity >= 40 -> MaterialTheme.colorScheme.primary
-                    else -> MaterialTheme.colorScheme.tertiary
-                }
-            )
-
-            Spacer(modifier = Modifier.height(4.dp))
+            // No percentage: no text gives a way to measure a karma's quantity.
             Text(
-                text = "तीव्रता: ${karma.intensity}%",
+                text = "क्रम: ${karma.emphasisHindi}",
                 style = MaterialTheme.typography.labelSmall
             )
 
@@ -571,7 +565,7 @@ private fun KarmaCard(karma: KarmaState) {
                     )
                     Spacer(modifier = Modifier.height(4.dp))
                     Text(
-                        text = if (karma.intensity >= 70) karmaSadhana.statusWhenDominant else karmaSadhana.statusWhenNormal,
+                        text = if (karma.inFocus) "इस काल में आपके चिन्तन का विषय। उदय आठों कर्मों का साथ-साथ है।" else "उदय में है, पर इस काल का मुख्य विषय नहीं।",
                         style = MaterialTheme.typography.bodySmall
                     )
 
@@ -589,7 +583,7 @@ private fun KarmaCard(karma: KarmaState) {
                         style = MaterialTheme.typography.bodySmall
                     )
 
-                    if (karma.intensity >= 70) {
+                    if (karma.inFocus) {
                         Spacer(modifier = Modifier.height(8.dp))
 
                         Text(
@@ -1025,6 +1019,54 @@ private fun DashaTab(dasha: DashaInfo) {
                 InfoRow("शेष दिन", "${dasha.pratyantardasha.daysRemaining}")
             }
         }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        KarmaUdayaCard(dasha.lord)
+    }
+}
+
+/** What the texts say about when karma bears fruit, and which part is this app's own. */
+@Composable
+private fun KarmaUdayaCard(lord: String) {
+    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("दशा का आधार: कर्म कब और कैसे फलता है", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            getKarmaUdaya(lord)?.let { k ->
+                Text("किस निमित्त से फलता है: ${k.nokarmaHindi}", style = MaterialTheme.typography.bodySmall)
+                Text("किससे बँधता है: ${k.causeHindi} (${k.causeSource})", style = MaterialTheme.typography.bodySmall)
+            }
+            KARMA_TIMING_RULES.forEach { r ->
+                Text("${r.title}। ${r.text} (${r.source})", style = MaterialTheme.typography.bodySmall)
+            }
+            KARMA_UDAYA.forEach { k ->
+                InfoRow(k.hindi, "${k.sthitiHindi} → ${k.dashaYears.toInt()} वर्ष")
+            }
+            Text(DASHA_BASIS_AGAMA, style = MaterialTheme.typography.bodySmall)
+            Text(DASHA_BASIS_SANKALITA, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+/** The Jina is worshipped; the graha is only nimitta. Source: NGV §vidhan, §stotra */
+@Composable
+private fun NavagrahaVidhanCard() {
+    ElevatedCard(modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("नवग्रह-अरिष्ट-निवारक विधान", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+            Text(NAVAGRAHA_NIMITTA, style = MaterialTheme.typography.bodySmall)
+            NAVAGRAHA_STEPS.forEachIndexed { i, (title, text) ->
+                Text("${i + 1}. $title: $text", style = MaterialTheme.typography.bodySmall)
+            }
+            NAVAGRAHA_VIDHAN.forEach { g ->
+                Text("${g.hindi} — ${g.jinaHindi}", style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Bold)
+                Text(g.arghyaMantra, style = MaterialTheme.typography.bodySmall)
+                Text("जाप: $NAVAGRAHA_JAAP_COUNT णमोकार, पूजा के बाद (पुस्तक का दीर्घ जाप: ${g.longJaap}, ऐच्छिक)", style = MaterialTheme.typography.labelSmall)
+            }
+            Text(NAVAGRAHA_RESULT, style = MaterialTheme.typography.bodySmall)
+            Text(NAVAGRAHA_VARIANT, style = MaterialTheme.typography.bodySmall)
+            Text("स्रोत: $NAVAGRAHA_SOURCE", style = MaterialTheme.typography.labelSmall)
+        }
     }
 }
 
@@ -1103,6 +1145,8 @@ private fun AnushthaanTab(profile: UserProfile) {
                 Text("तिथि: ${sadhana.puja.tithi}", style = MaterialTheme.typography.bodySmall)
             }
         }
+        Spacer(modifier = Modifier.height(16.dp))
+        NavagrahaVidhanCard()
     }
 }
 

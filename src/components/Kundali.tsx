@@ -65,7 +65,7 @@ export default function Kundali({ profile }: KundaliProps) {
       )}
 
       {/* Priority Banner */}
-      <div className="text-white p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
+      <div className="bg-orange-900 rounded-xl text-white p-4 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
         <div className="flex items-center gap-3">
           <div className="bg-white/20 p-2 rounded-full shrink-0">
             <AlertCircle className="w-6 h-6 text-white" />

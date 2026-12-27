@@ -11,6 +11,8 @@
 // this file never fabricates verse text. Once extracted, promote these rows into
 // full BhaktamarShloka entries in sadhana.ts.
 
+import { getBhaktamarFirstLine } from './bhaktamarDigambarText';
+
 export interface TraditionalBhaktamarAssignment {
   shlokaNumber: number;
   name: string;                    // Hindi theme name
@@ -20,97 +22,104 @@ export interface TraditionalBhaktamarAssignment {
   repetitionShloka: number;        // default jaap count (Digambar tradition: 108)
   direction: string;
   timeWindow: string;
-  /** true until the Sanskrit first-line is OCR-verified from a print edition */
+  /**
+   * true until the Sanskrit first-line is verified. All 22 cleared on 2026-12-13
+   * against the Digambar text in bhaktamarDigambarText.ts (BKT-DJW, 48/48).
+   */
   sanskritVersePending: boolean;
 }
 
 const DAWN = 'प्रातःकाल ब्रह्म-मुहूर्त के पश्चात';
 const EAST = 'पूर्व';
 
+// Verses 38-46 each describe one fear and 47 names them all: elephant, lion,
+// forest fire, serpent, battle (42, 43), ocean, dropsy, fetters. That follows the
+// text itself (BKT-DJW), by the owner's decision of 2026-12-27. Before that these
+// verses were filed under prosperity and moksha, and the fears sat on 25-31.
+// Fear (bhaya) is a nokashaya of charitra-mohaniya. Source: Tattvarthasutra 8/9
+// The wording offers courage, never protection (D16, D19).
 export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[] = [
   {
     shlokaNumber: 25,
-    name: 'शत्रु-विजय श्लोक',
+    name: 'गुणों से पहचान श्लोक',
     targetKarma: ['Antaraya'],
-    targetAffliction: 'शत्रु-बाधा, प्रतिस्पर्धा-भय, अंतराय का वीर्य-अवरोध पक्ष',
-    riddhiKey: 'ॐ ह्रीं अहं णमो शत्रु-विजयाय',
+    targetAffliction: 'नाम और पंथ के विवाद में गुणों को भूल जाना',
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 26,
-    name: 'वन-देवता सुरक्षा श्लोक',
+    name: 'चार नमस्कार श्लोक',
     targetKarma: ['Naam', 'Vedaniya'],
-    targetAffliction: 'वन्य-प्राणी/यात्रा-भय, नाम-कर्म का असुरक्षा पक्ष',
+    targetAffliction: 'दुःख में नमस्कार-भाव का छूट जाना',
     repetitionShloka: 108,
     direction: EAST,
-    timeWindow: 'प्रवास से पूर्व',
-    sanskritVersePending: true
+    timeWindow: DAWN,
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 27,
-    name: 'अस्त्र-शस्त्र शमन श्लोक',
+    name: 'निर्दोष-गुण श्लोक',
     targetKarma: ['Antaraya', 'Vedaniya'],
-    targetAffliction: 'संघर्ष/न्यायालय/विवाद-जन्य संकट',
+    targetAffliction: 'अपने दोष न देख पाना और उन पर गर्व करना',
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 28,
-    name: 'जल-यात्रा सुरक्षा श्लोक',
+    name: 'अशोक वृक्ष प्रातिहार्य श्लोक',
     targetKarma: ['Ayushya'],
-    targetAffliction: 'समुद्र/जल-यात्रा के आयुष्य-संकट',
+    targetAffliction: 'शोक में मन का डूब जाना',
     repetitionShloka: 21,
     direction: EAST,
-    timeWindow: 'जल-यात्रा से पूर्व',
-    sanskritVersePending: true
+    timeWindow: DAWN,
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 29,
-    name: 'अग्नि-शमन श्लोक',
+    name: 'सिंहासन प्रातिहार्य श्लोक',
     targetKarma: ['Vedaniya', 'Ayushya'],
-    targetAffliction: 'अग्नि-संकट, दाह-जन्य ज्वर, असाता वेदनीय का उदय',
-    riddhiKey: 'ॐ ह्रीं अहं णमो अग्नि-नाशकाय',
+    targetAffliction: 'पद और आसन की चाह',
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 30,
-    name: 'सर्प-विष निवारण श्लोक',
+    name: 'चँवर प्रातिहार्य श्लोक',
     targetKarma: ['Vedaniya', 'Ayushya'],
-    targetAffliction: 'सर्प-दंश, विष-संक्रमण (२१ बार जल पर फुँककर पेय)',
-    riddhiKey: 'ॐ ह्रीं अहं णमो विष-नाशकाय',
+    targetAffliction: 'सम्मान न मिलने पर खिन्नता',
+    riddhiKey: 'ॐ ह्रीं अहं णमो जिणाणं',
     repetitionShloka: 21,
     direction: EAST,
-    timeWindow: 'आवश्यकता-क्षण में + दैनिक रक्षा हेतु प्रातःकाल',
-    sanskritVersePending: true
+    timeWindow: DAWN,
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 31,
-    name: 'बंधन-मुक्ति श्लोक',
+    name: 'छत्रत्रय प्रातिहार्य श्लोक',
     targetKarma: ['Antaraya', 'Gotra'],
-    targetAffliction: 'कारागार/वैधिक बंधन, गोत्र-कर्म का नीच पक्ष',
+    targetAffliction: 'अधिकार और प्रभुता का मान',
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 32,
-    name: 'सर्व-रोग निवारण श्लोक',
+    name: 'रोग में समता श्लोक',
     targetKarma: ['Vedaniya', 'Naam'],
-    targetAffliction: 'चिकित्सा-अपेक्षित सर्व-रोग, असाता वेदनीय का शारीरिक उदय',
-    riddhiKey: 'ॐ ह्रीं अहं णमो रोग-नाशकाय',
+    targetAffliction: 'रोग के समय समता — चिकित्सा डॉक्टर से ही लें',
+    riddhiKey: 'ॐ ह्रीं अहं णमो जिणाणं',
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: 'प्रातःकाल (सूर्योदय के साथ)',
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 33,
@@ -120,7 +129,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: 'दीपावली-पखवाड़ा प्रातःकाल',
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 34,
@@ -130,7 +139,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 108,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 35,
@@ -140,7 +149,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 36,
@@ -150,7 +159,7 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 37,
@@ -160,97 +169,97 @@ export const BHAKTAMAR_TRADITIONAL_ASSIGNMENTS: TraditionalBhaktamarAssignment[]
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 38,
-    name: 'ऋद्धि-सिद्धि प्रार्थना (क्रम ४) — संतान',
-    targetKarma: ['Naam', 'Ayushya'],
-    targetAffliction: 'संतान-संबंधी नाम/आयुष्य-बाधा',
+    name: 'हाथी-भय में अभय श्लोक',
+    targetKarma: ['Mohaniya', 'Naam'],
+    targetAffliction: 'उन्मत्त हाथी जैसे अचानक सामने आए संकट का भय — भक्ति से साहस; पहले सुरक्षित स्थान पर जाएँ',
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 39,
-    name: 'ऋद्धि-सिद्धि प्रार्थना (क्रम ५) — वाणी-सिद्धि',
-    targetKarma: ['Gyanavaraniya'],
-    targetAffliction: 'वाणी-अड़चन, श्रुत-ज्ञानावरणीय',
+    name: 'सिंह-भय में अभय श्लोक',
+    targetKarma: ['Mohaniya', 'Charitra Mohaniya'],
+    targetAffliction: 'सिंह जैसे हिंसक आक्रमण का भय — भक्ति से साहस; खतरे में तुरन्त सहायता बुलाएँ',
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 40,
-    name: 'ऋद्धि-सिद्धि प्रार्थना (क्रम ६) — समग्र कल्याण',
-    targetKarma: ['Sarva karma kshay'],
-    targetAffliction: 'समग्र कर्म-शमन एवं कुशल-मंगल',
+    name: 'दावानल-भय में अभय श्लोक',
+    targetKarma: ['Vedaniya', 'Mohaniya', 'Sarva karma kshay'],
+    targetAffliction: 'आग का भय — भक्ति से धैर्य; आग लगने पर बाहर निकलें और दमकल बुलाएँ',
     repetitionShloka: 27,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 41,
-    name: 'मोक्ष-मार्ग निरूपण (क्रम १) — रत्नत्रय प्रेरणा',
-    targetKarma: ['Mohaniya'],
-    targetAffliction: 'मिथ्यात्व पक्ष — सम्यग्दर्शन का सुदृढ़ीकरण',
+    name: 'सर्प-भय में अभय श्लोक',
+    targetKarma: ['Vedaniya', 'Mohaniya'],
+    targetAffliction: 'सर्प का भय — भक्ति से धैर्य; सर्प-दंश में तुरन्त अस्पताल जाएँ',
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 42,
-    name: 'मोक्ष-मार्ग निरूपण (क्रम २) — तत्त्व-स्मरण',
-    targetKarma: ['Gyanavaraniya', 'Darshanavaraniya'],
-    targetAffliction: 'तत्त्व-विस्मृति, ज्ञान-दर्शन आवरण',
+    name: 'सेना-भय में अभय श्लोक',
+    targetKarma: ['Mohaniya', 'Antaraya'],
+    targetAffliction: 'अनेक विरोधियों के सामने भय — भक्ति से साहस, मन में वैर न रखें',
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 43,
-    name: 'मोक्ष-मार्ग निरूपण (क्रम ३) — वीतराग आदर्श',
-    targetKarma: ['Charitra Mohaniya'],
-    targetAffliction: 'राग-द्वेष कषाय का उदीरण-प्रतिरोध',
+    name: 'रणभूमि-भय में अभय श्लोक',
+    targetKarma: ['Charitra Mohaniya', 'Mohaniya'],
+    targetAffliction: 'भीषण संघर्ष का भय — भक्ति से धैर्य; जीत की शर्त पर पाठ न करें',
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 44,
-    name: 'मोक्ष-मार्ग निरूपण (क्रम ४) — अंतिम शुद्धि',
-    targetKarma: ['Sarva karma kshay'],
-    targetAffliction: 'सिद्धि-गति की ओर उन्मुख कर्म-क्षय भाव',
+    name: 'समुद्र-भय में अभय श्लोक',
+    targetKarma: ['Vedaniya', 'Ayushya', 'Sarva karma kshay'],
+    targetAffliction: 'तूफ़ान और जल-संकट का भय — भक्ति से धैर्य; यात्रा में सुरक्षा-नियम मानें',
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 46,
-    name: 'कवि-विनय श्लोक (क्रम १) — दास्य-भाव',
-    targetKarma: ['Mohaniya'],
-    targetAffliction: 'अहंकार (मान कषाय) का शमन',
+    name: 'बन्धन-भय में अभय श्लोक',
+    targetKarma: ['Mohaniya', 'Antaraya'],
+    targetAffliction: 'बेड़ी और कारागार का भय — भक्ति से धैर्य; कानूनी सहायता अवश्य लें',
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   },
   {
     shlokaNumber: 47,
-    name: 'कवि-विनय श्लोक (क्रम २) — भक्ति सुदृढ़ीकरण',
-    targetKarma: ['Darshanavaraniya'],
-    targetAffliction: 'भक्ति-भाव में विघ्नकारी दर्शनावरणीय',
+    name: 'सर्व-भय में अभय श्लोक',
+    targetKarma: ['Mohaniya', 'Charitra Mohaniya', 'Darshanavaraniya'],
+    targetAffliction: 'हाथी, सिंह, अग्नि, सर्प, युद्ध, समुद्र, रोग और बन्धन — आठों भयों में स्तोत्र का स्मरण',
     repetitionShloka: 9,
     direction: EAST,
     timeWindow: DAWN,
-    sanskritVersePending: true
+    sanskritVersePending: false
   }
 ];
 
@@ -334,51 +343,51 @@ export interface BhaktamarSadhana {
 export const BHAKTAMAR_SADHANA_CATALOG: BhaktamarSadhana[] = [
   {
     shlokaNumber: 2,
-    shlokaFirstLine: 'यस्मात् स्वयं निपुणबुद्धिरपि प्रवृत्तः...',
+    shlokaFirstLine: getBhaktamarFirstLine(2),
     planetaryTarget: 'Mercury',
-    remedyTarget: 'नेत्र-रोग शमन, बुद्धि-स्पष्टता',
+    remedyTarget: 'बुद्धि-स्पष्टता की भावना',
     jaapCount: 108
   },
   {
     shlokaNumber: 7,
-    shlokaFirstLine: 'उद्यदादित्यमिव प्रतापं...',
+    shlokaFirstLine: getBhaktamarFirstLine(7),
     planetaryTarget: 'Sun',
-    remedyTarget: 'विष-मुक्ति, तेजोमय आभा',
+    remedyTarget: 'संकट में धैर्य',
     jaapCount: 108
   },
   {
     shlokaNumber: 15,
-    shlokaFirstLine: 'चित्रं किमत्र यदि ते त्रिदशाङ्गनाभिः...',
+    shlokaFirstLine: getBhaktamarFirstLine(15),
     planetaryTarget: 'Mars',
-    remedyTarget: 'भौम अरिष्ट शमन (दुर्घटना-रक्षा, क्रोध-निरोध)',
+    remedyTarget: 'क्रोध के समय मन को मेरु की तरह अचल रखने की भावना',
     jaapCount: 108
   },
   {
     shlokaNumber: 25,
-    shlokaFirstLine: 'किं शर्वरीषु शशिनाह्नि विवस्वता वा...',
+    shlokaFirstLine: getBhaktamarFirstLine(25),
     planetaryTarget: 'Saturn',
-    remedyTarget: 'शनि अरिष्ट शमन (दुःख, विलंब, दीर्घ वेदना)',
+    remedyTarget: 'विलंब और दीर्घ दुःख में धैर्य की भावना',
     jaapCount: 1008
   },
   {
     shlokaNumber: 36,
-    shlokaFirstLine: 'पादौ पदानि तव यत्र जिनेन्द्र जातानि...',
+    shlokaFirstLine: getBhaktamarFirstLine(36),
     planetaryTarget: 'Rahu',
-    remedyTarget: 'राहु अरिष्ट शमन (भय, मोह, मनो-अवरोध)',
+    remedyTarget: 'मोह और भ्रम के समय जिन-चरणों का स्मरण',
     jaapCount: 108
   },
   {
     shlokaNumber: 44,
-    shlokaFirstLine: 'आक्रान्तभीमभुजङ्गमुच्छ्रितशिखं...',
+    shlokaFirstLine: getBhaktamarFirstLine(44),
     planetaryTarget: 'All',
-    remedyTarget: 'सर्व-रोग-निवारण (गंभीर शारीरिक विकार)',
+    remedyTarget: 'समुद्र जैसे अथाह संकट में धैर्य',
     jaapCount: 1008
   },
   {
     shlokaNumber: 48,
-    shlokaFirstLine: 'यः संस्तवं स्रग्धरामनुपम्यबुद्धिः...',
+    shlokaFirstLine: getBhaktamarFirstLine(48),
     planetaryTarget: 'All',
-    remedyTarget: 'बंधन-मुक्ति (अवरोध-निवारण)',
+    remedyTarget: 'स्तोत्र-माला को कंठ में धारण करने की भावना',
     jaapCount: 108
   }
 ];
@@ -395,12 +404,12 @@ export function getBhaktamarForGraha(grahaEn: string): BhaktamarSadhana[] {
 
 // Additional graha-targeted rows from v3 §2 (completing the planetary map).
 export const BHAKTAMAR_SADHANA_CATALOG_EXTENDED: BhaktamarSadhana[] = [
-  { shlokaNumber: 26, shlokaFirstLine: undefined, planetaryTarget: 'Mercury', remedyTarget: 'बुद्धि-विकास, धर्म-मार्ग स्पष्टता', jaapCount: 108 },
-  { shlokaNumber: 31, shlokaFirstLine: undefined, planetaryTarget: 'Sun', remedyTarget: 'ज्योति-प्रकाश — यश एवं सौर-तेज', jaapCount: 108 },
-  { shlokaNumber: 33, shlokaFirstLine: undefined, planetaryTarget: 'Moon', remedyTarget: 'चन्द्र अरिष्ट शमन, भावनात्मक स्थैर्य', jaapCount: 108 },
-  { shlokaNumber: 35, shlokaFirstLine: undefined, planetaryTarget: 'Venus', remedyTarget: 'समृद्धि एवं लौकिक शांति', jaapCount: 108 },
-  { shlokaNumber: 40, shlokaFirstLine: undefined, planetaryTarget: 'Ketu', remedyTarget: 'केतु अरिष्ट, त्वचा-रोग, अग्नि-रक्षा', jaapCount: 108 },
-  { shlokaNumber: 41, shlokaFirstLine: undefined, planetaryTarget: 'Mars', remedyTarget: 'भौम अरिष्ट (क्रोध, हिंसा, शल्य-कवच)', jaapCount: 108 }
+  { shlokaNumber: 26, shlokaFirstLine: getBhaktamarFirstLine(26), planetaryTarget: 'Mercury', remedyTarget: 'बुद्धि-विकास, धर्म-मार्ग स्पष्टता', jaapCount: 108 },
+  { shlokaNumber: 31, shlokaFirstLine: getBhaktamarFirstLine(31), planetaryTarget: 'Sun', remedyTarget: 'ज्योति-प्रकाश — यश एवं सौर-तेज', jaapCount: 108 },
+  { shlokaNumber: 33, shlokaFirstLine: getBhaktamarFirstLine(33), planetaryTarget: 'Moon', remedyTarget: 'चन्द्र अरिष्ट शमन, भावनात्मक स्थैर्य', jaapCount: 108 },
+  { shlokaNumber: 35, shlokaFirstLine: getBhaktamarFirstLine(35), planetaryTarget: 'Venus', remedyTarget: 'समृद्धि एवं लौकिक शांति', jaapCount: 108 },
+  { shlokaNumber: 40, shlokaFirstLine: getBhaktamarFirstLine(40), planetaryTarget: 'Ketu', remedyTarget: 'दावानल-भय में धैर्य', jaapCount: 108 },
+  { shlokaNumber: 41, shlokaFirstLine: getBhaktamarFirstLine(41), planetaryTarget: 'Mars', remedyTarget: 'सर्प-भय और क्रोध में धैर्य', jaapCount: 108 }
 ];
 
 /** Full graha lookup across base + extended catalogs. */

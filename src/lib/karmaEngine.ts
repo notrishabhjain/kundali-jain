@@ -91,35 +91,32 @@ export interface KarmaState {
   emphasis: KarmaEmphasis;
   emphasisHindi: string;
   /**
-   * Sattā for all eight (definitional); Udaya for those the chart marks as
-   * fruiting. Nirjarā is absent by design — see the header.
+   * The karma this reading asks the person to attend to: the birth nakshatra's
+   * or the current dasha's. It is not a claim that the others are not fruiting;
+   * all eight are in sattā and udaya together. Source: GKK (udaya-prakarana)
    */
-  state: 'Udaya' | 'Satta';
-  /** True when this karma is one the chart marks as presently fruiting. */
-  inUdaya: boolean;
+  inFocus: boolean;
   manifestation: string;
   nirjaraPractice: string;
   insight: KarmaInsight;
 }
 
 
+// Ordering weight. Only the ORDER is textual: of the matter bound at each
+// moment vedaniya takes the largest share, then mohaniya, then the three other
+// ghatiya karmas equally, then naam and gotra equally, and ayu the least. The
+// digits merely encode that order and are never shown.
+// Source: GKK §192-193
 const ALL_KARMAS = [
-  { en: 'Gyanavaraniya', hi: 'ज्ञानावरणीय', base: 45 },
-  { en: 'Darshanavaraniya', hi: 'दर्शनावरणीय', base: 40 },
-  { en: 'Vedaniya', hi: 'वेदनीय', base: 50 },
-  { en: 'Mohaniya', hi: 'मोहनीय', base: 65 },
-  { en: 'Ayushya', hi: 'आयुष्य', base: 30 },
-  { en: 'Naam', hi: 'नाम', base: 45 },
-  { en: 'Gotra', hi: 'गोत्र', base: 20 },
-  { en: 'Antaraya', hi: 'अंतराय', base: 60 }
+  { en: 'Gyanavaraniya', hi: 'ज्ञानावरणीय', base: 50 },
+  { en: 'Darshanavaraniya', hi: 'दर्शनावरणीय', base: 50 },
+  { en: 'Vedaniya', hi: 'वेदनीय', base: 70 },
+  { en: 'Mohaniya', hi: 'मोहनीय', base: 60 },
+  { en: 'Ayushya', hi: 'आयुष्य', base: 20 },
+  { en: 'Naam', hi: 'नाम', base: 40 },
+  { en: 'Gotra', hi: 'गोत्र', base: 40 },
+  { en: 'Antaraya', hi: 'अंतराय', base: 50 }
 ];
-
-// Pancham Kāla karma multiplier — the destructive karmas (Mohaniya, Antaraya) run
-// intensified in the 5th Ara. Source: PARITY-REPORT-2026 §"Technical Parity" (Karma
-// Multiplier row: "Applies a 1.4x factor"; parity action "Integrate multiplier checks
-// into karmaEngine.ts").
-export const PANCHAM_KAAL_KARMA_MULTIPLIER = 1.4;
-const PANCHAM_KAAL_DESTRUCTIVE = new Set(['Mohaniya', 'Antaraya']);
 
 export function calculateKarmaProfile(dominantKarmaEn: string, dashaLord: string, gunasthana: number, antarLord?: string): KarmaState[] {
   const effectiveDominant = dominantKarmaEn === 'Charitra Mohaniya' ? 'Mohaniya' : dominantKarmaEn;
@@ -129,32 +126,25 @@ export function calculateKarmaProfile(dominantKarmaEn: string, dashaLord: string
   return ALL_KARMAS.map(karma => {
     const sadhana = KARMA_SADHANA[karma.en];
     let intensity = karma.base;
-    // Every bound karma is in sattā. That is what sattā means, so it is the
-    // floor for all eight and never something a chart "detects".
-    let state: 'Udaya' | 'Satta' = 'Satta';
-    let inUdaya = false;
-
-    // Pancham Kāla 1.4× multiplier on the destructive karmas when they are in transit
-    // (dashā) — Source: PARITY-REPORT-2026 Karma Multiplier parity row.
-    if (PANCHAM_KAAL_DESTRUCTIVE.has(karma.en) && karma.en === dashaLord) {
-      intensity = Math.round(intensity * PANCHAM_KAAL_KARMA_MULTIPLIER);
-    }
+    // All eight mool prakritis are in sattā and in udaya at every moment of an
+    // embodied life in this era. So neither condition can single one out; what
+    // the birth nakshatra and the dasha give is only which karma to attend to.
+    // Source: GKK (udaya-prakarana, mool prakriti udaya by gunasthana)
+    let inFocus = false;
 
     if (karma.en === effectiveDominant) {
       intensity += 30;
-      state = 'Udaya';
-      inUdaya = true;
+      inFocus = true;
     }
 
     // dashaLord is a Jain karma name (e.g. 'Mohaniya') — directly boost the active dasha karma
     if (karma.en === dashaLord) {
       intensity += 20;
-      state = 'Udaya';
-      inUdaya = true;
+      inFocus = true;
     }
 
     // Compound ghātiyā bonus: every additional ghātiyā beyond the first adds confluent pressure
-    if (GHATIYA_SET.has(karma.en) && state === 'Udaya') {
+    if (GHATIYA_SET.has(karma.en) && inFocus) {
       intensity += compoundBonus;
     }
 
@@ -174,10 +164,10 @@ export function calculateKarmaProfile(dominantKarmaEn: string, dashaLord: string
 
     // Qualitative band — the only form of this quantity the UI may show.
     const emphasis: KarmaEmphasis =
-      inUdaya ? 'primary' : intensity >= 50 ? 'secondary' : 'background';
+      inFocus ? 'primary' : karma.base >= 50 ? 'secondary' : 'background';
 
     const manifestation = sadhana
-      ? `${sadhana.dailyManifestation} वर्तमान स्थिति: ${inUdaya ? sadhana.statusWhenDominant : sadhana.statusWhenNormal}`
+      ? sadhana.dailyManifestation
       : karma.hi;
 
     const nirjaraPractice = sadhana
@@ -209,8 +199,7 @@ export function calculateKarmaProfile(dominantKarmaEn: string, dashaLord: string
       intensity,
       emphasis,
       emphasisHindi: EMPHASIS_HINDI[emphasis],
-      state,
-      inUdaya,
+      inFocus,
       manifestation,
       nirjaraPractice,
       insight

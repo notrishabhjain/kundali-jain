@@ -16,11 +16,14 @@
     "check:metamorphic": "tsx scripts/check-metamorphic.ts",
     "check:entropy": "tsx scripts/check-entropy.ts",
     "check:backtest": "tsx scripts/check-backtest.ts",
+    "check:android-doctrine": "tsx scripts/gen-android-doctrine.ts --check",
+    "check:calendar": "tsx scripts/check-calendar.ts",
     "check:doctrine": "tsx scripts/check-doctrine.ts",
     "check:ephemeris": "tsx scripts/check-ephemeris.ts",
     "check:citations": "tsx scripts/check-citations.ts",
     "check:tirthankara": "tsx scripts/check-tirthankara-table.ts",
-    "check:reachability": "tsx scripts/check-reachability.ts"
+    "check:reachability": "tsx scripts/check-reachability.ts",
+    "check:bhaktamar": "tsx scripts/check-bhaktamar.ts"
   },
   "dependencies": {
     "@google/genai": "^1.29.0",

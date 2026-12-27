@@ -10,6 +10,15 @@ A production-quality Digambar Jain spiritual kundali app. No generic horoscope �
 - PDF: jsPDF + html-to-image
 - Animations: motion/react (Framer Motion v12)
 
+## Tirthankara birth nakshatras follow Tiloyapannatti
+All 24 are pinned to Tiloyapannatti 4/526-549, transcribed via JainKosh's
+तीर्थंकर परिचय सारणी into
+`references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md`. Where
+Padmapurana, Harivamshapurana or Mahapurana differ, the engine follows TLP and
+records the variant. `check-tirthankara-table` enforces all 24. The authoring
+file `tirthankar_data.md` below is NOT authoritative for these values — it was
+wrong on #19 Malli, and regenerating from it would reintroduce errors.
+
 ## Reference Data Files (in Downloads/)
 - `tirthankar_data.md` → `src/data/tirthankaras.ts`
 - `aras.md` → `src/data/aras.ts`
@@ -44,6 +53,7 @@ src/
   context/KundaliContext.tsx   — shared state (profile + panchang)
   lib/analysisSynthesizer.ts   — Moon calc, dasha calc, narrative gen
   lib/astronomy.ts             — single source of astronomical truth (Meeus)
+  lib/jainCalendar.ts          — which day a tithi, parva or kalyanak is observed
   lib/planets.ts               — 9 grahas (Standish/JPL) + lagna + bhavas
   lib/bhaktamarSelector.ts     — nakshatra-driven shloka selection
   data/
@@ -60,7 +70,7 @@ src/
     KarmaProfile.tsx           — Karma status dashboard
     RemedyTab.tsx              — 5 sub-tabs of remedies
     DharmaMarg.tsx             — 12 vratas + dharma path
-    VratCalendar.tsx           — Panchang calendar
+    VratCalendar.tsx           — Observed fasts, parvas and kalyanaks
     GrahaChart.tsx             — 9 grahas + lagna + whole-sign bhavas (positions only)
     PrintReport.tsx            — PDF export wrapper
     FullPrintableReport.tsx    — PDF content
@@ -90,13 +100,24 @@ src/
      exposed by `getBirthSanctity()` / `isTirthankaraHost()`. It answers "was a
      Tirthankara born under this star?" It is read off `tirthankaras_born` alone.
 
-   Seven nakshatras carry Tirthankara-birth sanctity under a non-benefic Sanjna —
-   Bharani, Krittika, Magha, Vishakha, Mula, Purva Ashadha, Purva Bhadrapada. Both
+   Eight nakshatras carry Tirthankara-birth sanctity under a non-benefic Sanjna —
+   Bharani, Krittika, Magha, Vishakha, Jyeshtha, Mula, Purva Ashadha, Purva
+   Bhadrapada. Both
    facts are true of them at once, and both must be shown. Collapsing them into one
    enum forces a false choice and loses whichever fact loses the argument; it once
    made the app tell a Bharani birth it had "अशुभ आध्यात्मिक क्षमता" despite the star
    hosting शान्तिनाथ. Enforced by `check-doctrine` D11.
-5. **Dasha** — Use Vimshottari (placeholder) in Phase 1; replace with Jain 3-layer dasha in Phase 3
+5. **Dasha** — Eight-karma cycle of 120 years. Period lengths follow greatest sthiti
+   (GKK §127) at half a year per koḍākoḍī sāgara; āyu takes the remaining 5, the
+   smallest share (GKK §192); 120 is the greatest lifespan as the fifth ara opens
+   (TLP-1 ch. 4). Dividing a life this way and starting from the birth nakshatra are
+   this app's own arrangement and must be labelled so on screen. No 1.4× factor and
+   no tithi coefficient. `src/data/karmaUdaya.ts` is the one table; Android's
+   `SourcedDoctrine.kt` is generated from it by `scripts/gen-android-doctrine.ts`.
+   **Abhisheka** — prasuk water only (Terapanth, owner's decision 2026-12-27). No
+   panchamrit, not even as an option. Enforced by D17.
+   **Navagraha vidhan** — included (same decision), as worship of the 24 Jinas with
+   the graha as nimitta. No gemstones, no assured result. Source: NGV. Enforced by D18.
 6. **Language** — All UI text in Hindi (Devanagari). Address user as 'आप', never 'तुम'
 
 ## What this engine may NOT assert (external audit, 15 Sep 2026)
@@ -112,7 +133,9 @@ interpretive outputs did not. These are now permanent constraints:
    widths derive from the band, not the key. Enforced by D13.
 2. **Udaya, sattā and nirjarā are not bands of one quantity.** Sattā is the
    condition of being bound — true of all eight, always. Udaya is present
-   fruition. Nirjarā is shedding, and is **never** derived from a chart: it is
+   fruition, and all eight mool prakritis are in it together too (GKK). The dasha
+   and nakshatra only choose which karma to attend to (`inFocus`); never write that
+   one karma "is in udaya" and the others are not. Nirjarā is shedding, and is **never** derived from a chart: it is
    what sādhana produces. Enforced by D14.
 3. **No gunasthāna from a chart.** Chart-only inference reached nothing but
    stages 2 and 3 — sāsādana and miśra, both transient downfalls from right
@@ -124,6 +147,21 @@ interpretive outputs did not. These are now permanent constraints:
    that moment, and no calculation reaches it. The same applies to health,
    wealth, career and family: conditional framing only, never the future tense.
    Enforced by D16.
+
+5. **Devotion is not medicine.** No remedy may treat a disease, poison or injury,
+   and no mantra may ask a Jina for sons, land or influence. Every fast carries
+   "शक्ति अनुसार" and the advice to ask a doctor. Enforced by D19, web and Android.
+6. **Parvas and kalyanaks follow Digambar calendars.** The day comes only from
+   `src/lib/jainCalendar.ts`: a tithi counts if it runs six ghati after sunrise, a
+   lost tithi keeps the day it begins, a doubled one its first day, and an adhika
+   month has no annual parva. So Mahavir Jayanti 2026 is 30 March here, not the
+   civil holiday of 31 March. Fortnightly fasts are ashtami and chaturdashi, never
+   ekadashi. No Svetambara observance. Enforced by `check-calendar`; Android's
+   `SourcedCalendar.kt` is generated.
+7. **Bhaktamar fears stay on verses 38-47**, whose own words name them, as courage
+   and never as protection. Enforced by `check-bhaktamar`.
+8. **No afterlife, faith or vow verdict on a person.** When the stage is unknown the
+   predictions use stage-neutral text.
 
 Every constructed layer carries its label: the 8-karma dasha is `sankalita` with
 boundary dates marked approximate, and graha/Tirthankara correspondences are

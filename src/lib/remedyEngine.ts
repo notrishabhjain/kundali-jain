@@ -83,7 +83,7 @@ export function generateRemedies(profile: UserProfile): CombinedRemedy {
     tapasyaRecommendation: `${karmaSadhana.tapasya.name}: ${karmaSadhana.tapasya.description}`,
     bhaktamarShloka,
     bhaktamarMantra,
-    bhaktamarProtocol,
+    bhaktamarProtocol: `${bhaktamarProtocol} | व्रत शक्ति अनुसार ही करें; रोग, गर्भ या दवा की स्थिति में पहले चिकित्सक से पूछें।`,
     bhaktamarPrimary: allotted,
     bhaktamarAlternates: selection?.alternates ?? [],
     bhaktamarProvenance: selection?.provenanceHindi ?? ''

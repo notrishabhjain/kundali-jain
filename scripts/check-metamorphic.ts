@@ -17,7 +17,8 @@
 //   MR-7  Determinism     — same input twice gives the same output
 
 import { generateUserProfile, BirthFormData } from '../src/lib/analysisSynthesizer';
-import { tithiPravahPhaseCoefficient } from '../src/lib/dashaEngine';
+import { calculateDasha, dashaCycle, subdivideDasha, JAIN_DASHA_ORDER, JAIN_DASHA_YEARS } from '../src/lib/dashaEngine';
+import { KARMA_UDAYA, abadhaYears, nishekaSeries } from '../src/data/karmaUdaya';
 import { getMoonSiderealLongitude, toJulianDay, getElongation } from '../src/lib/astronomy';
 import { getLunarMonth } from '../src/lib/calendarEngine';
 import { lastNewMoonBefore, nextNewMoonAfter } from '../src/lib/astronomy';
@@ -141,22 +142,53 @@ function generateUserProfileFromDeg(deg: number): number {
   );
 }
 
-// ── MR-5: Paksha inversion ──────────────────────────────────────────────────
-// Shukla paksha expands durations (coefficient > 1), krishna contracts (< 1).
-// The two must straddle 1.0 and stay inside the documented ±15% band.
+// ── MR-5: Dasha arithmetic follows the texts it cites ───────────────────────
+// Source: GKK §127, §156-162, §192; TLP-1 ch. 4
 {
-  for (const e of [10, 60, 120, 175]) {
-    const c = tithiPravahPhaseCoefficient(e);
-    assert(c > 1.0 && c <= 1.15, `MR-5 shukla expands @${e}°`, `coefficient ${c.toFixed(4)}`);
+  const years = (k: string) => JAIN_DASHA_YEARS[k];
+  const total = JAIN_DASHA_ORDER.reduce((t, k) => t + years(k), 0);
+  assert(total === 120, 'MR-5 cycle is 120 years', `sum ${total}`);
+  // Sthiti restated here from the verse, so an edit to the data table is caught.
+  const verse: Record<string, number> = {
+    Gyanavaraniya: 30, Darshanavaraniya: 30, Vedaniya: 30, Mohaniya: 70, Naam: 20, Gotra: 20, Antaraya: 30,
+  };
+  for (const [k, sthiti] of Object.entries(verse)) {
+    assert(Math.abs(years(k) / years('Naam') - sthiti / 20) < 1e-9, `MR-5 ${k} proportional to sthiti`, `${years(k)} yr for ${sthiti}`);
+    assert(abadhaYears(k, sthiti) === sthiti * 100, `MR-5 ${k} abadha`, `${abadhaYears(k, sthiti)}`);
+    assert(years('Ayushya') < years(k), `MR-5 ayu share below ${k}`, `${years('Ayushya')} vs ${years(k)}`);
   }
-  for (const e of [185, 240, 300, 355]) {
-    const c = tithiPravahPhaseCoefficient(e);
-    assert(c < 1.0 && c >= 0.85, `MR-5 krishna contracts @${e}°`, `coefficient ${c.toFixed(4)}`);
+  assert(abadhaYears('Ayushya', 1) === null, 'MR-5 ayu has no proportional abadha');
+  assert(abadhaYears('Mohaniya', 0.5) === 0, 'MR-5 antah-kodakodi abadha is an antarmuhurta');
+
+  const n = nishekaSeries(512, 8, 3);
+  assert(n[0] === 512 && n[7] === 288 && n[8] === 256 && n[16] === 128, 'MR-5 nisheka halves each gunahani', n.join(','));
+  assert(n.every((v, i) => i === 0 || v < n[i - 1]), 'MR-5 nisheka only falls');
+
+  for (let deg = 1; deg < 360; deg += 7.3) {
+    const cycle = dashaCycle(deg, '1988-02-29');
+    const birth = Date.UTC(1988, 1, 29) / 86_400_000;
+    assert(cycle[0].start <= birth && birth < cycle[0].end, `MR-5 birth lies in the first period @${deg}`);
+    assert(new Set(cycle.map((s) => s.lord)).size === 8, `MR-5 eight distinct lords @${deg}`);
+    for (const maha of cycle) {
+      const subs = subdivideDasha(JAIN_DASHA_ORDER.indexOf(maha.lord), maha.start, maha.end);
+      assert(
+        subs[0].start === maha.start && subs[7].end === maha.end && subs.every((s, i) => i === 0 || s.start === subs[i - 1].end),
+        `MR-5 sub-periods tile ${maha.lord} @${deg}`
+      );
+    }
+    // The engine must answer for any date, including past the first cycle.
+    for (const y of [1988, 2026, 2107, 2115]) {
+      const d = calculateDasha(deg, '1988-02-29', new Date(y, 6, 1));
+      const day = `${y}-07-01`;
+      assert(
+        d.startDate <= day && day <= d.endDate && d.antardashaInfo.startDate <= day && day <= d.antardashaInfo.endDate &&
+          d.pratyantardasha.startDate <= day && day <= d.pratyantardasha.endDate,
+        `MR-5 all three levels contain ${day} @${deg}`,
+        `${d.startDate}..${d.endDate} / ${d.pratyantardasha.startDate}..${d.pratyantardasha.endDate}`
+      );
+    }
   }
-  assert(
-    tithiPravahPhaseCoefficient(-1) === 1.0,
-    'MR-5 unknown elongation is neutral'
-  );
+  assert(KARMA_UDAYA.every((k) => /\d|[०-९]/.test(k.sadhanaHindi) || /प्रतिदिन|प्रतिमाह/.test(k.sadhanaHindi)), 'MR-5 every karma has a counted practice');
 }
 
 // ── MR-6: Affinity is a pure function of nakshatra ──────────────────────────

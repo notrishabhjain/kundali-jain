@@ -12,6 +12,13 @@ import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
 import androidx.core.content.FileProvider
+import com.jainkundali.app.domain.data.DASHA_BASIS_AGAMA
+import com.jainkundali.app.domain.data.DASHA_BASIS_SANKALITA
+import com.jainkundali.app.domain.data.KARMA_TIMING_RULES
+import com.jainkundali.app.domain.data.NAVAGRAHA_NIMITTA
+import com.jainkundali.app.domain.data.NAVAGRAHA_RESULT
+import com.jainkundali.app.domain.data.NAVAGRAHA_STEPS
+import com.jainkundali.app.domain.data.NAVAGRAHA_VIDHAN
 import com.jainkundali.app.domain.data.getDashaSadhana
 import com.jainkundali.app.domain.data.getKarmaSadhana
 import com.jainkundali.app.domain.models.*
@@ -264,24 +271,6 @@ object PdfGenerator {
         drawWrappedText(ctx, text, bodyPaint(), leftIndent = 6f, bottomMargin = 4f)
     }
 
-    private fun drawIntensityBar(ctx: PdfContext, intensity: Int) {
-        val barHeight = 6f
-        val maxWidth = contentWidth.toFloat() - 60f
-        val fillWidth = maxWidth * intensity / 100f
-        val barY = ctx.y
-        val bgPaint = Paint().apply { color = Color.rgb(255, 237, 213) }
-        val fillPaint = Paint().apply {
-            color = when {
-                intensity >= 70 -> Color.rgb(220, 38, 38) // red-600
-                intensity >= 40 -> Color.rgb(234, 88, 12) // orange-600
-                else -> Color.rgb(5, 150, 105) // emerald-600
-            }
-        }
-        ctx.canvas.drawRect(MARGIN_X + 6f, barY, MARGIN_X + 6f + maxWidth, barY + barHeight, bgPaint)
-        ctx.canvas.drawRect(MARGIN_X + 6f, barY, MARGIN_X + 6f + fillWidth, barY + barHeight, fillPaint)
-        ctx.advanceY(barHeight + 6f)
-    }
-
     // ─────────── Page sections ─────────────────────────────────────────────────
 
     private fun renderCoverPage(ctx: PdfContext, profile: UserProfile) {
@@ -331,7 +320,7 @@ object PdfGenerator {
         drawLabelValue(ctx, "नक्षत्र-प्रकृति", profile.nakshatraNatureHindi)
         drawLabelValue(ctx, "प्रबल कर्म", profile.dominantKarma)
         drawLabelValue(ctx, "इष्ट तीर्थंकर", profile.tirthankarAffinityHindi)
-        drawLabelValue(ctx, "गुणस्थान", profile.gunasthana.toString())
+        drawLabelValue(ctx, "गुणस्थान", "कुण्डली से ज्ञात नहीं होता; यह भावों का विषय है")
         drawLabelValue(ctx, "चन्द्र अंश", String.format("%.2f°", profile.moonLongitude))
     }
 
@@ -339,26 +328,20 @@ object PdfGenerator {
         drawSectionTitle(ctx, "२. अष्ट-कर्म प्रोफ़ाइल")
         drawWrappedText(
             ctx,
-            "आत्मा पर छाए ८ कर्मों की वर्तमान सघनता एवं स्थिति। तीव्रता % आपकी जन्म-कुण्डली, वर्तमान दशा और गुणस्थान के संयोग से निकाली गई है।",
+            "आठों कर्म सत्ता और उदय में साथ-साथ हैं। नक्षत्र और दशा केवल यह सुझाते हैं कि आप अभी किस कर्म पर ध्यान दें। कर्म की मात्रा नापने का कोई शास्त्रीय विधान नहीं, इसलिए प्रतिशत नहीं दिया गया।",
             bodyPaint(),
             leftIndent = 6f,
             bottomMargin = 10f
         )
 
         karmaStates.forEach { k ->
-            val stateLabel = when (k.state) {
-                "Udaya" -> "उदय"
-                "Satta" -> "सत्ता"
-                "Nirjara" -> "निर्जरा"
-                else -> k.state
-            }
+            val stateLabel = if (k.inFocus) "चिन्तन-विषय" else "सत्ता + उदय"
             ctx.ensureSpace(60f)
             ctx.canvas.drawText(
-                "${k.karmaHindi} — ${k.intensity}% ($stateLabel)",
+                "${k.karmaHindi} — ${k.emphasisHindi} ($stateLabel)",
                 MARGIN_X + 6f, ctx.y + 12f, subHeaderPaint(12f)
             )
             ctx.advanceY(16f)
-            drawIntensityBar(ctx, k.intensity)
             drawWrappedText(ctx, k.manifestation, bodyPaint(10.5f), leftIndent = 8f, bottomMargin = 8f)
         }
     }
@@ -423,6 +406,14 @@ object PdfGenerator {
         drawLabelValue(ctx, "आरम्भ", dasha.pratyantardasha.startDate)
         drawLabelValue(ctx, "समाप्ति", dasha.pratyantardasha.endDate)
         drawLabelValue(ctx, "शेष दिन", dasha.pratyantardasha.daysRemaining.toString())
+        drawDivider(ctx)
+
+        drawWrappedText(ctx, "दशा का आधार", subHeaderPaint(12f), bottomMargin = 4f)
+        KARMA_TIMING_RULES.forEach { r ->
+            drawWrappedText(ctx, "${r.title}। ${r.text} (${r.source})", bodyPaint(), leftIndent = 10f, bottomMargin = 6f)
+        }
+        drawWrappedText(ctx, DASHA_BASIS_AGAMA, bodyPaint(), leftIndent = 10f, bottomMargin = 6f)
+        drawWrappedText(ctx, DASHA_BASIS_SANKALITA, bodyPaint(), leftIndent = 10f, bottomMargin = 10f)
     }
 
     private fun renderYantraMantraTantra(ctx: PdfContext, profile: UserProfile) {
@@ -494,6 +485,17 @@ object PdfGenerator {
         drawLabelValue(ctx, "तिथि", sadhana.puja.tithi)
         drawLabelValue(ctx, "लाभ", sadhana.puja.benefit)
         drawWrappedText(ctx, sadhana.puja.vidhi, bodyPaint(), leftIndent = 10f, bottomMargin = 10f)
+        drawDivider(ctx)
+
+        drawWrappedText(ctx, "नवग्रह-अरिष्ट-निवारक विधान", subHeaderPaint(12f), bottomMargin = 4f)
+        drawWrappedText(ctx, NAVAGRAHA_NIMITTA, bodyPaint(), leftIndent = 10f, bottomMargin = 6f)
+        NAVAGRAHA_STEPS.forEachIndexed { i, (title, text) ->
+            drawWrappedText(ctx, "${i + 1}. $title: $text", bodyPaint(), leftIndent = 10f, bottomMargin = 4f)
+        }
+        NAVAGRAHA_VIDHAN.forEach { g ->
+            drawWrappedText(ctx, "${g.hindi} — ${g.jinaHindi}: ${g.arghyaMantra}", bodyPaint(), leftIndent = 10f, bottomMargin = 4f)
+        }
+        drawWrappedText(ctx, NAVAGRAHA_RESULT, bodyPaint(), leftIndent = 10f, bottomMargin = 10f)
 
         drawWrappedText(ctx, "तपस्या", subHeaderPaint(12f), bottomMargin = 4f)
         drawLabelValue(ctx, "नाम", sadhana.tapasya.name)

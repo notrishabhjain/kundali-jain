@@ -216,7 +216,7 @@ export default function PrintReport({ profile }: PrintReportProps) {
               disabled={isGenerating}
               className="inline-flex items-center gap-2 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-50 text-indigo-700 px-6 py-3 rounded-lg font-bold transition-all border border-indigo-200"
             >
-              <Printer className="w-5 h-5" /> विस्तृत कुण्डली (23 पेज) प्रिंट करें (Browser Print)
+              <Printer className="w-5 h-5" /> विस्तृत कुण्डली (26 पेज) प्रिंट करें (Browser Print)
             </button>
           </div>
         </div>

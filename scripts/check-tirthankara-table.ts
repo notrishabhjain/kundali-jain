@@ -1,36 +1,46 @@
 // Tirthankara birth-nakshatra guard.
 //
-// The nakshatra → Tirthankara mapping sits underneath every reading the app
-// produces: it drives tirthankarAffinity, the param_shubha classification, and
-// through that the devotional prescription. It had never been checked against
-// anything until the verification recorded in
-// references/extracted/TIRTHANKARA_NAKSHATRA__verification.md.
+// The nakshatra -> Tirthankara mapping sits underneath every reading the app
+// produces: it drives tirthankarAffinity, birth sanctity, the derived nature
+// grade, and through those the devotional prescription.
 //
-// This guard does three things:
-//   1. pins the 19 entries confirmed against the published record, so they
-//      cannot silently drift,
-//   2. reports the 2 CONFLICTS and 3 CONTESTED entries on every run, so an
-//      unresolved doctrinal question stays visible instead of decaying into
-//      apparent settledness,
-//   3. asserts structural integrity of the table (24 entries, every nakshatra
-//      a real one, affinity resolvable for all 27 nakshatras).
+// ─── Pinned to Tiloyapannatti since 2026-12-13 ──────────────────────────────
+// Until then this guard pinned 19-20 entries to a "published record" assembled
+// from web sources, and carried four entries as open conflicts that needed
+// Tiloyapannatti ch. 4 — whose copies in this project are image-only scans.
 //
-// The conflicts are NOT auto-corrected. Codex constraint C4 forbids inventing
-// spiritual data, and a secondary web page is not Tiloyapannatti; rewriting a
-// birth nakshatra on that basis would just relocate the unsourced claim.
-// Resolving them needs TLP-1/TLP-3 ch. 4 or BJ-NCS-1.
+// JainKosh's तीर्थंकर परिचय सारणी transcribes TLP 4/526-549 (janma), 4/644-667
+// (diksha) and 4/679-701 (kevala), with the readings of Padmapurana,
+// Harivamshapurana and Mahapurana alongside. Extracted to
+//   references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
+// All 24 entries are now pinned to TLP. It overturned four engine values and
+// settled every open conflict:
+//
+//   #3  Sambhava   Mrigashirsha -> Jyeshtha   (Mrigashira = Mahapurana variant)
+//   #12 Vasupujya  Shatabhisha  -> Vishakha   (Shatabhisha = Padma/Harivamsha)
+//   #18 Ara        Revati       -> Rohini     (Revati is his diksha/kevala star)
+//   #19 Malli      Purva Ashadha -> Ashvini   (all four texts agree on Ashvini)
+//   #13 Vimala     Purva Bhadrapada confirmed (Uttara = Padma/Harivamsha)
+//   #11, #23       confirmed, no variant in any of the four texts
+//
+// #19 overturns a conclusion this guard itself recorded on 2026-09-14 from the
+// repo's authoring files. Those files were wrong; the primary text is not
+// ambiguous here.
+//
+// TLP is a transcription via JainKosh, not an OCR of the printed text. The
+// pins should be re-checked if a printed edition is ever OCR'd.
 
 import { TIRTHANKARAS } from '../src/data/tirthankaras';
 import { NAKSHATRAS } from '../src/data/nakshatras';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Confirmed against at least two independent published sources.
-// Source: TIRTHANKARA-NAK-VERIFY (references/extracted/)
+// Tiloyapannatti's janma nakshatra for each Tirthankara (its सामान्य reading in
+// every row). Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
 const CONFIRMED: Record<number, string> = {
   1: 'Uttara Ashadha',
   2: 'Rohini',
-  3: 'Mrigashirsha', // published as 'Mrigashira'; nakshatras.ts transliterates it 'Mrigashirsha'
+  3: 'Jyeshtha',
   4: 'Punarvasu',
   5: 'Magha',
   6: 'Chitra',
@@ -38,37 +48,40 @@ const CONFIRMED: Record<number, string> = {
   8: 'Anuradha',
   9: 'Mula',
   10: 'Purva Ashadha',
-  12: 'Shatabhisha',
+  11: 'Shravana',
+  12: 'Vishakha',
+  13: 'Purva Bhadrapada',
   14: 'Revati',
   15: 'Pushya',
   16: 'Bharani',
   17: 'Krittika',
-  // #19 resolved 2026-09-14: BOTH repo authoring files independently give
-  // Purvashadha, and the lone web source giving "Ashvini" is the Malli/Nami
-  // confusion anticipated when the conflict was opened (#21 Naminatha genuinely
-  // is Ashvini). Three of four witnesses agree with the engine.
-  // Source: NAKSHATRA-3WAY finding 2.
-  19: 'Purva Ashadha',
+  18: 'Rohini',
+  19: 'Ashvini',
   20: 'Shravana',
   21: 'Ashvini',
   22: 'Chitra',
+  23: 'Vishakha',
   24: 'Uttara Phalguni',
 };
 
-/** Engine value disagrees with the published record. Needs the primary text. */
-const CONFLICTS: Record<number, { engine: string; published: string; note: string }> = {
-  13: {
-    engine: 'Purva Bhadrapada',
-    published: 'Uttara Bhadrapada',
-    note: 'now a THREE-WAY disagreement: the repo authoring files say Uttara Phalguni, the engine says Purva Bhadrapada, the published record says Uttara Bhadrapada. No two agree. Needs TLP-1/TLP-3 ch.4. Source: NAKSHATRA-3WAY finding 2',
-  },
-};
+/** Engine value disagrees with the primary text. Empty since TLP was extracted. */
+const CONFLICTS: Record<number, { engine: string; published: string; note: string }> = {};
 
-/** The published record itself is inconsistent — not necessarily engine errors. */
-const CONTESTED: Record<number, string> = {
-  11: 'Shravana appears, but one source treats it as the garbha (conception) nakshatra rather than janma',
-  18: 'sources split between Revati and Rohini',
-  23: 'sources split between Vishakha and Chitra',
+/** Primary text itself unclear. Empty: TLP gives one reading for every row. */
+const CONTESTED: Record<number, string> = {};
+
+/**
+ * Other Digambar texts' readings where they differ from Tiloyapannatti. Not
+ * engine errors — the engine follows TLP — but recorded so the variants stay
+ * visible to anyone who meets them in a puja book or a pandit's reckoning.
+ */
+const VARIANTS: Record<number, string> = {
+  3: 'Padmapurana: Purva Ashadha; Mahapurana: Mrigashira',
+  5: 'Mahapurana: Chitra',
+  12: 'Padmapurana, Harivamshapurana: Shatabhisha',
+  13: 'Padmapurana, Harivamshapurana: Uttara Bhadrapada',
+  18: 'Mahapurana: Pushya',
+  21: 'Mahapurana: Svati',
 };
 
 const errors: string[] = [];
@@ -117,7 +130,7 @@ for (const [idStr, expected] of Object.entries(CONFIRMED)) {
   checks++;
   if (t && t.birth_nakshatra !== expected) {
     errors.push(
-      `#${id} ${t.name}: birth_nakshatra changed to "${t.birth_nakshatra}"; verified against the published record as "${expected}" (see TIRTHANKARA_NAKSHATRA__verification.md)`
+      `#${id} ${t.name}: birth_nakshatra changed to "${t.birth_nakshatra}"; Tiloyapannatti 4/526-549 gives "${expected}" (see references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md)`
     );
   }
 }
@@ -345,16 +358,22 @@ for (const [idStr, why] of Object.entries(CONTESTED)) {
   }
 }
 
+// ── Variant readings in other Digambar texts ────────────────────────────────
+for (const [id, v] of Object.entries(VARIANTS)) {
+  checks++;
+  notices.push(`#${id} variant reading (engine follows Tiloyapannatti): ${v}`);
+}
+
 // ── Report ──────────────────────────────────────────────────────────────────
 const confirmedCount = Object.keys(CONFIRMED).length;
 console.log('Tirthankara birth-nakshatra guard\n');
 console.log(`  entries               ${TIRTHANKARAS.length}/24`);
-console.log(`  verified & pinned     ${confirmedCount}/24 against the published record`);
+console.log(`  verified & pinned     ${confirmedCount}/24 against Tiloyapannatti 4/526-549`);
 console.log(`  unresolved            ${Object.keys(CONFLICTS).length} conflicting, ${Object.keys(CONTESTED).length} contested`);
 console.log(`  assertions            ${checks}`);
 
 if (notices.length) {
-  console.log('\n  Open doctrinal questions (not failures — need TLP-1/TLP-3 ch.4 or BJ-NCS-1):');
+  console.log('\n  Notes (not failures — recorded variants and documented divergences):');
   notices.forEach((n) => console.log(`    ! ${n}`));
 }
 

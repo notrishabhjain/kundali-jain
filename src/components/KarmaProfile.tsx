@@ -1,7 +1,7 @@
+import { getKarmaUdaya } from '../data/karmaUdaya';
 import React from 'react';
 import { Scale, Info, Zap, ShieldAlert, AlertTriangle } from 'lucide-react';
 import { UserProfile, getTodayContext } from '../lib/engineFacade';
-import { KARMA_SADHANA } from '../data/sadhana';
 import { calculateKarmaProfile, KarmaState } from '../lib/karmaEngine';
 import { calculateRuleScore } from '../lib/intelligence/ruleScoring';
 import { composeNarrativeBundle } from '../lib/narrativeComposer';
@@ -23,8 +23,7 @@ interface KarmaRow {
    */
   barWidth: number;
   emphasisHindi: string;
-  state: 'Udaya' | 'Satta';
-  inUdaya: boolean;
+  inFocus: boolean;
   status: string;
   isDominant: boolean;
   isDashaActive: boolean;
@@ -41,10 +40,8 @@ function buildRow(
   profile: UserProfile
 ): KarmaRow {
   const intensity = ks?.intensity ?? 30;
-  const state = ks?.state ?? 'Satta';
-  const inUdaya = ks?.inUdaya ?? false;
+  const inFocus = ks?.inFocus ?? false;
   const emphasisHindi = ks?.emphasisHindi ?? 'पृष्ठभूमि';
-  const sadhana = KARMA_SADHANA[karmaEn];
   const isDominant = karmaEn === profile.dominantKarmaEn;
   const isDashaActive = karmaEn === profile.currentDasha?.lord;
 
@@ -52,18 +49,14 @@ function buildRow(
   // three distinct technical states on one percentage scale and attached a
   // precision no source supports. An external audit rejected exactly this.
   //
-  // It now states the two things that are structurally true — every karma is in
-  // sattā, and these ones are additionally in udaya — plus the qualitative
-  // emphasis band. No number.
-  const stateHindi = inUdaya ? 'सत्ता एवं वर्तमान उदय' : 'सत्ता में';
-  const status = sadhana
-    ? `${stateHindi} (${emphasisHindi}) — ${inUdaya ? sadhana.statusWhenDominant : sadhana.statusWhenNormal}`
-    : `${stateHindi} (${emphasisHindi})`;
+  // It now states what is true of all eight. No number, and no claim that one
+  // karma alone is in udaya.
+  const status = inFocus ? 'इस काल का चिन्तन-विषय।' : 'उदय में, पर इस काल का मुख्य विषय नहीं।';
 
   return {
     karmaEn, name, color, barColor,
     barWidth: BAND_WIDTH[ks?.emphasis ?? 'background'],
-    emphasisHindi, state, inUdaya, status, isDominant, isDashaActive,
+    emphasisHindi, inFocus, status, isDominant, isDashaActive,
   };
 }
 
@@ -94,8 +87,6 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
   ];
 
   const allKarmas = [...ghatiyaKarmas, ...aghatiyaKarmas];
-  // Counts, not averages of a synthesized scale.
-  const udayaCount = karmaStates.filter((k) => k.inUdaya).length;
   const dominantRow = allKarmas.find(k => k.isDominant);
   const dashaRow = allKarmas.find(k => k.isDashaActive);
 
@@ -107,29 +98,26 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
         </h2>
         <p className="text-rose-800 mb-3">
           जैन दर्शन के अनुसार आत्मा अनन्त शक्तिशाली है, किंतु वह ८ प्रकार के कर्मों से आच्छादित है।
-          आठों कर्म सदा <strong>सत्ता</strong> में रहते हैं — यही सत्ता का अर्थ है। इनमें से जो इस समय
-          फल दे रहे हैं वे <strong>उदय</strong> में भी हैं। नीचे यही दो बातें दर्शाई गई हैं, साथ में
-          इस संगणक का अपना <strong>संकलित</strong> बल-क्रम (प्रमुख / गौण / पृष्ठभूमि)।
+          आठों कर्म सत्ता में भी हैं और प्रतिसमय <strong>उदय</strong> में भी। नक्षत्र और दशा केवल यह सुझाते हैं
+          कि आप अभी किस कर्म पर ध्यान दें (<strong>प्रमुख</strong>)। शेष का क्रम गोम्मटसार कर्मकाण्ड १९२ के अनुसार है —
+          बँधने वाले द्रव्य का सबसे बड़ा भाग वेदनीय का और सबसे छोटा आयु का।
         </p>
         <p className="text-rose-700 text-sm mb-2">{narrative.coreSummary}</p>
         <div className="grid sm:grid-cols-3 gap-3 mt-3">
           <div className="bg-white p-3 rounded-lg border border-rose-100">
-            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">प्रबल कर्म (जन्म आधारित)</span>
+            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">जन्म-नक्षत्र का कर्म</span>
             <span className="text-base font-bold text-rose-800">{profile.dominantKarma}</span>
-            <span className="block text-xs text-rose-600 mt-0.5">वर्तमान उदय</span>
+            <span className="block text-xs text-rose-600 mt-0.5">चिन्तन का विषय</span>
           </div>
           <div className="bg-white p-3 rounded-lg border border-rose-100">
             <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">वर्तमान दशा कर्म</span>
             <span className="text-base font-bold text-rose-800">{profile.currentDasha?.lord_hindi || '-'}</span>
-            <span className="block text-xs text-rose-600 mt-0.5">वर्तमान उदय</span>
+            <span className="block text-xs text-rose-600 mt-0.5">चिन्तन का विषय</span>
           </div>
           <div className="bg-white p-3 rounded-lg border border-rose-100">
-            {/* Was "कुल कर्म-भार (औसत): 52%" — the mean of a scale this engine
-                invented, which compounds the unsupported precision rather than
-                summarising anything. Replaced with the count, which is a fact. */}
-            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">वर्तमान उदय में कर्म</span>
-            <span className="text-base font-bold text-rose-800">{udayaCount} / 8</span>
-            <span className="block text-xs text-rose-600 mt-0.5">शेष छह सत्ता में</span>
+            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">उदय में कर्म</span>
+            <span className="text-base font-bold text-rose-800">आठों</span>
+            <span className="block text-xs text-rose-600 mt-0.5">प्रतिसमय, साथ-साथ</span>
           </div>
         </div>
       </div>
@@ -210,7 +198,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
                       {k.isDashaActive && <span className="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-bold uppercase tracking-wide">वर्तमान दशा</span>}
                     </span>
                     <span className="text-sm font-bold flex items-center gap-2">
-                      <span className="text-[10px] uppercase tracking-wider opacity-70">{k.inUdaya ? 'सत्ता + उदय' : 'सत्ता'}</span>
+                      <span className="text-[10px] uppercase tracking-wider opacity-70">{k.inFocus ? 'चिन्तन-विषय' : 'सत्ता + उदय'}</span>
                       <span className="bg-white px-2 py-0.5 rounded-full border border-current/20 text-sm">{k.emphasisHindi}</span>
                     </span>
                   </div>
@@ -218,7 +206,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
                     <div className={`h-full ${k.barColor} rounded-full transition-all duration-700`} style={{ width: `${k.barWidth}%` }} />
                   </div>
                   <p className="text-xs leading-relaxed opacity-90">{k.status}</p>
-                  <p className="text-xs leading-relaxed mt-1"><strong>दैनिक प्रभाव:</strong> {findKs(k.karmaEn)?.insight.dailyManifestation}</p>
+                  <p className="text-xs leading-relaxed mt-1"><strong>दैनिक प्रभाव:</strong> {getKarmaUdaya(k.karmaEn)?.dailyHindi}</p>
                   <p className="text-xs leading-relaxed"><strong>निर्जरा साधना:</strong> {findKs(k.karmaEn)?.insight.sadhanaName} — {findKs(k.karmaEn)?.insight.count} बार ({findKs(k.karmaEn)?.insight.timing})</p>
                 </div>
               ))}
@@ -242,7 +230,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
                       {k.isDashaActive && <span className="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-bold uppercase tracking-wide">वर्तमान दशा</span>}
                     </span>
                     <span className="text-sm font-bold flex items-center gap-2">
-                      <span className="text-[10px] uppercase tracking-wider opacity-70">{k.inUdaya ? 'सत्ता + उदय' : 'सत्ता'}</span>
+                      <span className="text-[10px] uppercase tracking-wider opacity-70">{k.inFocus ? 'चिन्तन-विषय' : 'सत्ता + उदय'}</span>
                       <span className="bg-white px-2 py-0.5 rounded-full border border-current/20 text-sm">{k.emphasisHindi}</span>
                     </span>
                   </div>
@@ -250,7 +238,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
                     <div className={`h-full ${k.barColor} rounded-full transition-all duration-700`} style={{ width: `${k.barWidth}%` }} />
                   </div>
                   <p className="text-xs leading-relaxed opacity-90">{k.status}</p>
-                  <p className="text-xs leading-relaxed mt-1"><strong>दैनिक प्रभाव:</strong> {findKs(k.karmaEn)?.insight.dailyManifestation}</p>
+                  <p className="text-xs leading-relaxed mt-1"><strong>दैनिक प्रभाव:</strong> {getKarmaUdaya(k.karmaEn)?.dailyHindi}</p>
                   <p className="text-xs leading-relaxed"><strong>निर्जरा साधना:</strong> {findKs(k.karmaEn)?.insight.sadhanaName} — {findKs(k.karmaEn)?.insight.count} बार ({findKs(k.karmaEn)?.insight.timing})</p>
                 </div>
               ))}

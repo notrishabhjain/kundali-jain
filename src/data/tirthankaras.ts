@@ -44,7 +44,7 @@ export const TIRTHANKARAS: Tirthankara[] = [
     id: 1, name: "Rishabhanatha", hindi_name: "ऋषभनाथ", aka: "Adinatha, Adishvara",
     father: "Nabhi Raja", mother: "Marudevi", birth_place: "विनिता (अयोध्या)",
     birth_nakshatra: "Uttara Ashadha", birth_rashi: "Dhanu (Sagittarius)",
-    birth_tithi: "Chaitra Krishnapaksha 9", nirvana_place: "अष्टापद (कैलाश पर्वत)",
+    birth_tithi: "Chaitra Krishna 9", nirvana_place: "अष्टापद (कैलाश पर्वत)",
     varna: "Golden", hindi_varna: "सुवर्ण (स्वर्णिम)",
     symbol: "Bull", hindi_symbol: "बैल (वृषभ)",
     height: "1500 मीटर (500 धनुष)", lifespan: "84 लाख पूर्व",
@@ -71,7 +71,9 @@ export const TIRTHANKARAS: Tirthankara[] = [
   {
     id: 3, name: "Sambhavanatha", hindi_name: "सम्भवनाथ",
     father: "Jitari", mother: "Sena", birth_place: "श्रावस्ती",
-    birth_nakshatra: "Mrigashirsha", birth_rashi: "Mithuna (Gemini)",
+    // Was Mrigashirsha, which is Mahapurana's variant. Tiloyapannatti gives
+    // Jyeshtha (Padmapurana: Purva Ashadha). Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
+    birth_nakshatra: "Jyeshtha", birth_rashi: "Vrishchika (Scorpio)",
     birth_tithi: "Kartika Shukla 15", nirvana_place: "शिखरजी",
     varna: "Golden", hindi_varna: "सुवर्ण",
     symbol: "Horse", hindi_symbol: "घोड़ा (अश्व)",
@@ -137,7 +139,7 @@ export const TIRTHANKARAS: Tirthankara[] = [
     id: 8, name: "Chandraprabhu", hindi_name: "चन्द्रप्रभु",
     father: "Mahasena", mother: "Lakshmana", birth_place: "चन्द्रावती",
     birth_nakshatra: "Anuradha", birth_rashi: "Vrischika (Scorpio)",
-    birth_tithi: "Paush Krishna 11", nirvana_place: "शिखरजी",
+    birth_tithi: "Pausha Krishna 11", nirvana_place: "शिखरजी",
     varna: "White", hindi_varna: "श्वेत (सफ़ेद)",
     symbol: "Crescent Moon", hindi_symbol: "चन्द्र (अर्धचन्द्र)",
     height: "450 मीटर (150 धनुष)", lifespan: "10 लाख पूर्व",
@@ -188,8 +190,10 @@ export const TIRTHANKARAS: Tirthankara[] = [
   {
     id: 12, name: "Vasupujya", hindi_name: "वासुपूज्य",
     father: "Vasupujya Sr.", mother: "Jaya", birth_place: "चम्पापुरी",
-    birth_nakshatra: "Shatabhisha", birth_rashi: "Kumbha (Aquarius)",
-    birth_tithi: "Phalgun Krishna 14", nirvana_place: "चम्पापुरी (जन्मस्थान पर ही निर्वाण)",
+    // Was Shatabhisha, the Padmapurana / Harivamshapurana variant. Tiloyapannatti
+    // gives Vishakha for birth, diksha AND kevala alike. Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
+    birth_nakshatra: "Vishakha", birth_rashi: "Tula (Libra)",
+    birth_tithi: "Phalguna Krishna 14", nirvana_place: "चम्पापुरी (जन्मस्थान पर ही निर्वाण)",
     varna: "Red", hindi_varna: "लाल (रक्त)",
     symbol: "Buffalo", hindi_symbol: "भैंसा (महिष)",
     height: "210 मीटर (70 धनुष)", lifespan: "72,000 वर्ष",
@@ -267,8 +271,11 @@ export const TIRTHANKARAS: Tirthankara[] = [
   {
     id: 18, name: "Aranatha", hindi_name: "अरनाथ",
     father: "Sudarshana", mother: "Mitra", birth_place: "हस्तिनापुर",
-    birth_nakshatra: "Revati", birth_rashi: "Meena (Pisces)",
-    birth_tithi: "Margashirsha Shukla 10", nirvana_place: "शिखरजी",
+    // Was Revati, which no source gives as Aranatha's BIRTH nakshatra — Revati
+    // is his diksha and kevala nakshatra in Tiloyapannatti, so the earlier value
+    // was a column slip. Birth is Rohini (Mahapurana: Pushya). Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
+    birth_nakshatra: "Rohini", birth_rashi: "Vrishabha (Taurus)",
+    birth_tithi: "Margashirsha Shukla 14", nirvana_place: "शिखरजी",
     varna: "Golden", hindi_varna: "सुवर्ण",
     symbol: "Fish", hindi_symbol: "मछली (मत्स्य)",
     height: "90 मीटर (30 धनुष)", lifespan: "84,000 वर्ष",
@@ -280,7 +287,10 @@ export const TIRTHANKARAS: Tirthankara[] = [
   {
     id: 19, name: "Mallinatha", hindi_name: "मल्लिनाथ",
     father: "Kumbharaja", mother: "Prabhavati", birth_place: "मिथिला",
-    birth_nakshatra: "Purva Ashadha", birth_rashi: "Dhanu (Sagittarius)",
+    // Was Purva Ashadha, which no source supports. All four Digambar texts in
+    // the comparison — Tiloyapannatti, Padmapurana, Harivamshapurana, Mahapurana —
+    // agree on Ashvini, for birth, diksha and kevala. Source: TLP-1 4/526-549 via references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md
+    birth_nakshatra: "Ashvini", birth_rashi: "Mesha (Aries)",
     birth_tithi: "Margashirsha Shukla 11", nirvana_place: "शिखरजी",
     varna: "Blue", hindi_varna: "नील (नीला)",
     symbol: "Kalasha", hindi_symbol: "कलश",
@@ -335,7 +345,7 @@ export const TIRTHANKARAS: Tirthankara[] = [
     id: 23, name: "Parshvanatha", hindi_name: "पार्श्वनाथ",
     father: "Ashvasena", mother: "Vama Devi", birth_place: "वाराणसी (काशी)",
     birth_nakshatra: "Vishakha", birth_rashi: "Tula (Libra)",
-    birth_tithi: "Paush Krishna 11", nirvana_place: "शिखरजी (सम्मेद शिखर)",
+    birth_tithi: "Pausha Krishna 11", nirvana_place: "शिखरजी (सम्मेद शिखर)",
     varna: "Green", hindi_varna: "हरित (हरा)",
     symbol: "Serpent", hindi_symbol: "नाग (साँप)",
     height: "4.1 मीटर (9 हाथ)", lifespan: "100 वर्ष",
@@ -370,9 +380,13 @@ export function getTirthankaraByNakshatra(nakshatra: string): Tirthankara[] {
 }
 
 // ─── Panch Kalyanaka database (blueprint-v3 §4) ──────────────────────────────
-// Source: Brihat Shatabdi Panchang p. P-47 — all five milestones per Tirthankara,
-// doctrinally arbitrated (Shantinath janma/tap/moksha locked to Jyeshtha K14;
-// Anantnath/Aranath moksha restored to Chaitra Krishna 30).
+// Every date is given by at least one of: Tiloyapannatti 4, Harivamshapurana 60,
+// Mahapurana/Uttarapurana (through the JainKosh Tirthankara table), or the
+// Digambar kalyanak calendar EOJ-2024. 26 dates that none of them gives were
+// replaced on 2026-12-27. Where texts differ, the reading kept in Digambar
+// calendars is used and the others are listed in KALYANAK_VARIANTS.
+// check-calendar fails the build on a date with no source.
+// Source: references/golden/kalyanak-sources.json
 export interface PanchKalyanaka {
   id: number;
   name: string;
@@ -385,30 +399,80 @@ export interface PanchKalyanaka {
 
 export const PANCH_KALYANAKAS: PanchKalyanaka[] = [
   { id: 1,  name: 'Adinatha',       garbha: 'Ashadha K2',      janma: 'Chaitra K9',        tap: 'Chaitra K9',         jnan: 'Phalguna K11',      moksha: 'Magha K14' },
-  { id: 2,  name: 'Ajitnath',       garbha: 'Jyeshtha S15',    janma: 'Magha S10',         tap: 'Magha S10',          jnan: 'Pausha S11',        moksha: 'Chaitra S5' },
+  { id: 2,  name: 'Ajitnath',       garbha: 'Jyeshtha K30',    janma: 'Magha S10',         tap: 'Magha S9',          jnan: 'Pausha S11',        moksha: 'Chaitra S5' },
   { id: 3,  name: 'Sambhavanath',   garbha: 'Phalguna S8',     janma: 'Kartika S15',       tap: 'Margashirsha S15',   jnan: 'Kartika K4',        moksha: 'Chaitra S6' },
-  { id: 4,  name: 'Abhinandananatha',garbha: 'Vaishakha S6',   janma: 'Magha S12',         tap: 'Magha S12',          jnan: 'Pausha S14',        moksha: 'Vaishakha S8' },
-  { id: 5,  name: 'Sumatinatha',    garbha: 'Bhadrapada S2',   janma: 'Chaitra S11',       tap: 'Vaishakha S12',      jnan: 'Chaitra S15',       moksha: 'Chaitra S11' },
-  { id: 6,  name: 'Padmaprabhu',    garbha: 'Magha K6',        janma: 'Kartika K13',       tap: 'Kartika S13',        jnan: 'Chaitra S15',       moksha: 'Phalguna K4' },
-  { id: 7,  name: 'Suparshvanatha', garbha: 'Bhadrapada S6',   janma: 'Jyeshtha S12',      tap: 'Jyeshtha S12',       jnan: 'Phalguna K7',       moksha: 'Phalguna K7' },
-  { id: 8,  name: 'Chandraprabhu',  garbha: 'Chaitra S5',      janma: 'Pausha K11',        tap: 'Pausha K11',         jnan: 'Phalguna K7',       moksha: 'Phalguna K7' },
+  { id: 4,  name: 'Abhinandananatha',garbha: 'Vaishakha S6',   janma: 'Magha S12',         tap: 'Magha S12',          jnan: 'Pausha S14',        moksha: 'Vaishakha S6' },
+  { id: 5,  name: 'Sumatinatha',    garbha: 'Shravana S2',   janma: 'Chaitra S11',       tap: 'Vaishakha S9',      jnan: 'Chaitra S11',       moksha: 'Chaitra S11' },
+  { id: 6,  name: 'Padmaprabhu',    garbha: 'Magha K6',        janma: 'Kartika K13',       tap: 'Kartika K13',        jnan: 'Chaitra S15',       moksha: 'Phalguna K4' },
+  { id: 7,  name: 'Suparshvanatha', garbha: 'Bhadrapada S6',   janma: 'Jyeshtha S12',      tap: 'Jyeshtha S12',       jnan: 'Phalguna K7',       moksha: 'Phalguna K6' },
+  { id: 8,  name: 'Chandraprabhu',  garbha: 'Chaitra K5',      janma: 'Pausha K11',        tap: 'Pausha K11',         jnan: 'Phalguna K7',       moksha: 'Phalguna S7' },
   { id: 9,  name: 'Pushpadanta',    garbha: 'Phalguna K9',     janma: 'Margashirsha S1',   tap: 'Margashirsha S1',    jnan: 'Kartika S2',        moksha: 'Bhadrapada S8' },
-  { id: 10, name: 'Shitalanatha',   garbha: 'Vaishakha K8',    janma: 'Magha K12',         tap: 'Magha K12',          jnan: 'Pausha K14',        moksha: 'Ashvina S8' },
-  { id: 11, name: 'Shreyansanatha', garbha: 'Jyeshtha K6',     janma: 'Phalguna K11',      tap: 'Phalguna K11',       jnan: 'Magha K14',         moksha: 'Shravana S15' },
-  { id: 12, name: 'Vasupujya',      garbha: 'Ashadha K14',     janma: 'Phalguna K14',      tap: 'Phalguna K14',       jnan: 'Magha S2',          moksha: 'Bhadrapada S14' },
+  { id: 10, name: 'Shitalanatha',   garbha: 'Chaitra K8',    janma: 'Magha K12',         tap: 'Margashirsha K12',          jnan: 'Pausha K14',        moksha: 'Ashvina S8' },
+  { id: 11, name: 'Shreyansanatha', garbha: 'Jyeshtha K6',     janma: 'Phalguna K11',      tap: 'Phalguna K11',       jnan: 'Magha K30',         moksha: 'Shravana S15' },
+  { id: 12, name: 'Vasupujya',      garbha: 'Ashadha K6',     janma: 'Phalguna K14',      tap: 'Phalguna K14',       jnan: 'Magha S2',          moksha: 'Bhadrapada S14' },
   { id: 13, name: 'Vimalanatha',    garbha: 'Jyeshtha K10',    janma: 'Magha S4',          tap: 'Magha S4',           jnan: 'Magha S6',          moksha: 'Ashadha K8' },
   { id: 14, name: 'Anantanatha',    garbha: 'Kartika K1',      janma: 'Jyeshtha K12',      tap: 'Jyeshtha K12',       jnan: 'Chaitra K30',       moksha: 'Chaitra K30' },
-  { id: 15, name: 'Dharmanatha',    garbha: 'Vaishakha S7',    janma: 'Magha S13',         tap: 'Magha S13',          jnan: 'Pausha S15',        moksha: 'Jyeshtha S14' },
-  { id: 16, name: 'Shantinatha',    garbha: 'Bhadrapada K7',   janma: 'Jyeshtha K14',      tap: 'Jyeshtha K14',       jnan: 'Margashirsha S11',  moksha: 'Jyeshtha K14' },
+  { id: 15, name: 'Dharmanatha',    garbha: 'Vaishakha S13',    janma: 'Magha S13',         tap: 'Magha S13',          jnan: 'Pausha S15',        moksha: 'Jyeshtha S4' },
+  { id: 16, name: 'Shantinatha',    garbha: 'Bhadrapada K7',   janma: 'Jyeshtha K14',      tap: 'Jyeshtha K14',       jnan: 'Pausha S10',  moksha: 'Jyeshtha K14' },
   { id: 17, name: 'Kunthunatha',    garbha: 'Shravana K10',    janma: 'Vaishakha S1',      tap: 'Vaishakha S1',       jnan: 'Chaitra S3',        moksha: 'Vaishakha S1' },
-  { id: 18, name: 'Aranatha',       garbha: 'Chaitra S3',      janma: 'Margashirsha S10',  tap: 'Margashirsha S10',   jnan: 'Kartika S12',       moksha: 'Chaitra K30' },
-  { id: 19, name: 'Mallinatha',     garbha: 'Chaitra S1',      janma: 'Margashirsha S11',  tap: 'Margashirsha S11',   jnan: 'Pausha S2',         moksha: 'Phalguna K12' },
-  { id: 20, name: 'Munisuvrata',    garbha: 'Ashvina K2',      janma: 'Vaishakha K12',     tap: 'Vaishakha K12',      jnan: 'Vaishakha K9',      moksha: 'Phalguna K14' },
-  { id: 21, name: 'Naminatha',      garbha: 'Ashvina K2',      janma: 'Ashadha K10',       tap: 'Ashadha K10',        jnan: 'Margashirsha S11',  moksha: 'Vaishakha S14' },
+  { id: 18, name: 'Aranatha',       garbha: 'Phalguna K3',      janma: 'Margashirsha S14',  tap: 'Margashirsha S10',   jnan: 'Kartika S12',       moksha: 'Chaitra K30' },
+  { id: 19, name: 'Mallinatha',     garbha: 'Chaitra S1',      janma: 'Margashirsha S11',  tap: 'Margashirsha S11',   jnan: 'Pausha K2',         moksha: 'Phalguna K5' },
+  { id: 20, name: 'Munisuvrata',    garbha: 'Shravana K2',      janma: 'Vaishakha K12',     tap: 'Vaishakha K10',      jnan: 'Vaishakha K9',      moksha: 'Phalguna K12' },
+  { id: 21, name: 'Naminatha',      garbha: 'Ashvina K2',      janma: 'Ashadha K10',       tap: 'Ashadha K10',        jnan: 'Margashirsha S11',  moksha: 'Vaishakha K14' },
   { id: 22, name: 'Neminatha',      garbha: 'Kartika S6',      janma: 'Shravana S6',       tap: 'Shravana S6',        jnan: 'Ashvina S1',        moksha: 'Ashadha S7' },
   { id: 23, name: 'Parshvanatha',   garbha: 'Vaishakha K2',    janma: 'Pausha K11',        tap: 'Pausha K11',         jnan: 'Chaitra K4',        moksha: 'Shravana S7' },
-  { id: 24, name: 'Mahavira',       garbha: 'Ashadha S6',      janma: 'Chaitra S13',       tap: 'Chaitra S13',        jnan: 'Vaishakha S10',     moksha: 'Kartika K30 (Deepavali)' }
+  { id: 24, name: 'Mahavira',       garbha: 'Ashadha S6',      janma: 'Chaitra S13',       tap: 'Margashirsha K10',        jnan: 'Vaishakha S10',     moksha: 'Kartika K30 (Deepavali)' }
 ];
+
+/**
+ * Readings in other Digambar texts, keyed `<tirthankara id>-<kalyanak>`. Shown
+ * beside the date so a reader whose book differs can see why.
+ * Source: references/golden/kalyanak-sources.json (JainKosh Tirthankara table).
+ */
+export const KALYANAK_VARIANTS: Record<string, string> = {
+  '2-jnan': 'तिलोयपण्णत्ति: पौष शुक्ल १४; हरिवंशपुराण: फाल्गुन कृष्ण ११',
+  '3-janma': 'तिलोयपण्णत्ति, हरिवंशपुराण: मार्गशीर्ष शुक्ल १५',
+  '3-jnan': 'तिलोयपण्णत्ति, हरिवंशपुराण: कार्तिक कृष्ण ५',
+  '4-jnan': 'तिलोयपण्णत्ति: कार्तिक शुक्ल ५; हरिवंशपुराण: पौष शुक्ल १५',
+  '4-moksha': 'तिलोयपण्णत्ति, हरिवंशपुराण: वैशाख शुक्ल ७',
+  '5-janma': 'तिलोयपण्णत्ति, हरिवंशपुराण: श्रावण शुक्ल ११',
+  '5-jnan': 'तिलोयपण्णत्ति: पौष शुक्ल १५; हरिवंशपुराण: चैत्र शुक्ल १०',
+  '5-moksha': 'तिलोयपण्णत्ति, हरिवंशपुराण: चैत्र शुक्ल १०',
+  '6-janma': 'तिलोयपण्णत्ति: आश्विन कृष्ण १३',
+  '6-jnan': 'तिलोयपण्णत्ति: वैशाख शुक्ल १०; हरिवंशपुराण: चैत्र शुक्ल १०',
+  '7-jnan': 'उत्तरपुराण: फाल्गुन कृष्ण ६',
+  '7-moksha': 'उत्तरपुराण: फाल्गुन शुक्ल ७',
+  '8-moksha': 'तिलोयपण्णत्ति, हरिवंशपुराण: भाद्रपद शुक्ल ७',
+  '9-tap': 'तिलोयपण्णत्ति: पौष शुक्ल ११',
+  '9-jnan': 'तिलोयपण्णत्ति, हरिवंशपुराण: कार्तिक शुक्ल ३',
+  '9-moksha': 'तिलोयपण्णत्ति: आश्विन शुक्ल ८',
+  '10-moksha': 'तिलोयपण्णत्ति: कार्तिक शुक्ल ५; हरिवंशपुराण: आश्विन शुक्ल ५',
+  '12-janma': 'तिलोयपण्णत्ति: फाल्गुन शुक्ल १४',
+  '12-moksha': 'तिलोयपण्णत्ति, हरिवंशपुराण: फाल्गुन कृष्ण ५',
+  '13-janma': 'तिलोयपण्णत्ति, हरिवंशपुराण: माघ शुक्ल १४',
+  '13-jnan': 'तिलोयपण्णत्ति, हरिवंशपुराण: पौष शुक्ल १०',
+  '13-moksha': 'तिलोयपण्णत्ति, हरिवंशपुराण, उत्तरपुराण: आषाढ़ शुक्ल ८',
+  '15-tap': 'तिलोयपण्णत्ति: भाद्रपद शुक्ल १३',
+  '15-moksha': 'तिलोयपण्णत्ति: ज्येष्ठ कृष्ण १४',
+  '16-janma': 'तिलोयपण्णत्ति: ज्येष्ठ शुक्ल १२',
+  '16-tap': 'हरिवंशपुराण: ज्येष्ठ कृष्ण १३',
+  '16-jnan': 'तिलोयपण्णत्ति, हरिवंशपुराण: पौष शुक्ल ११',
+  '19-tap': 'हरिवंशपुराण: मार्गशीर्ष शुक्ल १',
+  '19-jnan': 'तिलोयपण्णत्ति, हरिवंशपुराण: फाल्गुन कृष्ण १२; उत्तरपुराण: मार्गशीर्ष शुक्ल ११',
+  '19-moksha': 'उत्तरपुराण: फाल्गुन शुक्ल ७',
+  '20-janma': 'तिलोयपण्णत्ति: आश्विन शुक्ल १२; हरिवंशपुराण: माघ कृष्ण १२',
+  '20-tap': 'हरिवंशपुराण: श्रावण शुक्ल ७; हरिवंशपुराण: वैशाख कृष्ण ९',
+  '20-jnan': 'तिलोयपण्णत्ति: फाल्गुन कृष्ण ६; हरिवंशपुराण: मार्गशीर्ष शुक्ल ५; उत्तरपुराण: चैत्र कृष्ण १०',
+  '20-moksha': 'हरिवंशपुराण, उत्तरपुराण: माघ शुक्ल १३',
+  '21-janma': 'तिलोयपण्णत्ति: आषाढ़ शुक्ल १०',
+  '21-tap': 'हरिवंशपुराण: श्रावण शुक्ल ४',
+  '21-jnan': 'तिलोयपण्णत्ति, हरिवंशपुराण: चैत्र शुक्ल ३',
+  '22-janma': 'तिलोयपण्णत्ति, हरिवंशपुराण: वैशाख शुक्ल १३',
+  '22-tap': 'तिलोयपण्णत्ति: माघ शुक्ल ११',
+  '22-jnan': 'उत्तरपुराण: आश्विन कृष्ण १',
+  '22-moksha': 'तिलोयपण्णत्ति: आषाढ़ कृष्ण ८; हरिवंशपुराण: आषाढ़ शुक्ल ८',
+  '23-jnan': 'उत्तरपुराण: चैत्र कृष्ण १३',
+};
 
 const KALYANAK_MONTH_MAP: Record<string, string> = {
   'चैत्र': 'Chaitra',
@@ -425,19 +489,27 @@ const KALYANAK_MONTH_MAP: Record<string, string> = {
   'फाल्गुन': 'Phalguna'
 };
 
+export interface KalyanakMatch {
+  id: number;
+  tirthankara: string;
+  eventHindi: string;
+  variantHindi?: string;
+}
+
 /**
  * Find kalyanaka anniversaries matching a lunar date.
  * @param month  Hindi masa, e.g. 'चैत्र'
  * @param paksha 'शुक्ल' | 'कृष्ण'
- * @param tithiNum 1–15 within the paksha (30 → amavasya convention maps to 15)
+ * @param tithiNum 1-15 within the paksha; krishna 15 is Amavasya
  */
-export function getKalyanakasForTithi(month: string, paksha: string, tithiNum: number): { tirthankara: string; eventHindi: string }[] {
+export function getKalyanakasForTithi(month: string, paksha: string, tithiNum: number): KalyanakMatch[] {
   const monthEn = KALYANAK_MONTH_MAP[month.trim()];
   if (!monthEn) return [];
   const pakshaCode = paksha.includes('शुक्ल') ? 'S' : 'K';
-  const t = tithiNum >= 30 ? 30 : tithiNum;
+  // The table writes Amavasya as K30; a panchang gives it as krishna 15.
+  const t = pakshaCode === 'K' && tithiNum >= 15 ? 30 : tithiNum;
 
-  const out: { tirthankara: string; eventHindi: string }[] = [];
+  const out: KalyanakMatch[] = [];
   const events: [keyof PanchKalyanaka, string][] = [
     ['garbha', 'गर्भ कल्याणक'], ['janma', 'जन्म कल्याणक'], ['tap', 'तप कल्याणक'],
     ['jnan', 'ज्ञान कल्याणक'], ['moksha', 'मोक्ष कल्याणक']
@@ -447,7 +519,7 @@ export function getKalyanakasForTithi(month: string, paksha: string, tithiNum: n
       const m = String(pk[key]).match(/^([A-Za-z]+)\s+([KS])(\d+)/);
       if (!m) continue;
       if (m[1] === monthEn && m[2] === pakshaCode && parseInt(m[3], 10) === t) {
-        out.push({ tirthankara: pk.name, eventHindi: label });
+        out.push({ id: pk.id, tirthankara: pk.name, eventHindi: label, variantHindi: KALYANAK_VARIANTS[`${pk.id}-${key}`] });
       }
     }
   }

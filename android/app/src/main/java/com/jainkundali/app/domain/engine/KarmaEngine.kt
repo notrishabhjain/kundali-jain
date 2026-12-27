@@ -2,6 +2,7 @@ package com.jainkundali.app.domain.engine
 
 import com.jainkundali.app.domain.models.KarmaState
 import com.jainkundali.app.domain.data.KARMA_SADHANA
+import com.jainkundali.app.domain.data.getKarmaUdaya
 import kotlin.math.max
 import kotlin.math.min
 
@@ -11,11 +12,10 @@ import kotlin.math.min
  * Sources (see references/sources.md):
  *  - The 8 karmas (4 ghātiyā + 4 aghātiyā): Shatkhandagama (SKD), distilled in MP-§G2/C and
  *    MP-§F1 (Namokar's 5-pada → karma-pair mapping).
- *  - State labels Udaya / Sattā / Nirjarā: SKD karma-prakṛti chapter — the three operative
- *    states of a karma-prakṛti at any instant; MP-§D4 for engine contract.
- *  - Intensity weights per karma (Mohaniya 65, Antaraya 60, Vedaniya 50, etc.): baseline
- *    derived from MP-§C1 (relative prabal-tā). Verse-level support for the exact numeric
- *    weights is pending OCR of SKD — flagged [REQUIRES_RESEARCH] until cited from a verse.
+ *  - All eight mool prakritis are in sattā and udaya together; the nakshatra and the dasha
+ *    only name which one to attend to. Source: GKK (udaya-prakarana)
+ *  - Base weights encode only an order, the share of matter bound at each moment: vedaniya,
+ *    mohaniya, the other three ghātiyā, naam and gotra, āyu. Never shown. Source: GKK §192-193
  *  - Gunasthāna damping (each step ≥ 2 reduces intensity): MP-§D4 + classical śloka
  *    "yathā-yathā gunasthāna-vṛddhi tathā tathā karma-kṣaya".
  *  - Charitra Mohaniya is a sub-prakṛti of Mohaniya — not a separate primary karma; the
@@ -29,10 +29,6 @@ import kotlin.math.min
 object KarmaEngine {
 
     private val GHATIYA_SET = setOf("Gyanavaraniya", "Darshanavaraniya", "Mohaniya", "Antaraya")
-
-    // Destructive karmas receiving the 1.4× Pancham Kāla multiplier while in dashā transit.
-    // Source: PARITY-REPORT-2026 (Karma Multiplier parity row).
-    private val PANCHAM_KAAL_DESTRUCTIVE = setOf("Mohaniya", "Antaraya")
 
     /** Count distinct ghātiyā karmas in simultaneous Udaya. Compound (≥2) creates confluent
      *  obscuration of jñāna + darśana + cāritra. Source: SKD + MP-§D4. */
@@ -48,14 +44,14 @@ object KarmaEngine {
     private data class KarmaBase(val en: String, val hi: String, val base: Int)
 
     private val ALL_KARMAS = listOf(
-        KarmaBase("Gyanavaraniya", "ज्ञानावरणीय", 45),
-        KarmaBase("Darshanavaraniya", "दर्शनावरणीय", 40),
-        KarmaBase("Vedaniya", "वेदनीय", 50),
-        KarmaBase("Mohaniya", "मोहनीय", 65),
-        KarmaBase("Ayushya", "आयुष्य", 30),
-        KarmaBase("Naam", "नाम", 45),
-        KarmaBase("Gotra", "गोत्र", 20),
-        KarmaBase("Antaraya", "अंतराय", 60)
+        KarmaBase("Gyanavaraniya", "ज्ञानावरणीय", 50),
+        KarmaBase("Darshanavaraniya", "दर्शनावरणीय", 50),
+        KarmaBase("Vedaniya", "वेदनीय", 70),
+        KarmaBase("Mohaniya", "मोहनीय", 60),
+        KarmaBase("Ayushya", "आयुष्य", 20),
+        KarmaBase("Naam", "नाम", 40),
+        KarmaBase("Gotra", "गोत्र", 40),
+        KarmaBase("Antaraya", "अंतराय", 50)
     )
 
     fun calculateKarmaProfile(dominantKarmaEn: String, dashaLord: String, gunasthana: Int, antarLord: String = ""): List<KarmaState> {
@@ -74,35 +70,26 @@ object KarmaEngine {
 
         return ALL_KARMAS.map { karma ->
             val sadhana = KARMA_SADHANA[karma.en]
-            // Pancham Kāla 1.4× multiplier applies to the DESTRUCTIVE karmas (Mohaniya,
-            // Antaraya) when in dashā transit — not blanket to all karmas.
-            // Source: PARITY-REPORT-2026 Karma Multiplier parity row (primary; supersedes
-            // the earlier blanket MP-§D2 L3 reading).
-            var intensity = if (karma.en in PANCHAM_KAAL_DESTRUCTIVE && karma.en == dashaLord) {
-                (karma.base * DashaEngine.PANCHAM_KAAL_KARMA_FACTOR).toInt()
-            } else {
-                karma.base
-            }
-            var state = "Satta"
+            var intensity = karma.base
+            var inFocus = false
 
             if (karma.en == effectiveDominant) {
                 intensity += 30
-                state = "Udaya"
+                inFocus = true
             }
 
             if (karma.en == dashaLord) {
                 intensity += 20
-                state = "Udaya"
+                inFocus = true
             }
 
             // Apply compound ghātiyā bonus to ghātiyā karmas in Udaya
-            if (karma.en in GHATIYA_SET && state == "Udaya") {
+            if (karma.en in GHATIYA_SET && inFocus) {
                 intensity += compoundBonus
             }
 
             if (effectiveGunasthana > 1) {
                 intensity -= (effectiveGunasthana - 1) * 5
-                if (intensity < 40) state = "Nirjara"
             }
 
             intensity = max(10, min(100, intensity))
@@ -115,11 +102,7 @@ object KarmaEngine {
                 KARMA_SADHANA["Charitra Mohaniya"] ?: sadhana
             } else sadhana
 
-            val manifestation = if (effectiveSadhana != null) {
-                if (intensity >= 70) effectiveSadhana.statusWhenDominant else effectiveSadhana.statusWhenNormal
-            } else {
-                karma.hi
-            }
+            val manifestation = getKarmaUdaya(karma.en)?.dailyHindi ?: karma.hi
 
             val nirjaraPractice = if (effectiveSadhana != null) {
                 "${effectiveSadhana.primaryMantra.count} बार ${effectiveSadhana.primaryMantra.text} (${effectiveSadhana.primaryMantra.timing})। ${effectiveSadhana.samanyaUpaya}"
@@ -132,7 +115,8 @@ object KarmaEngine {
                 karmaEn = karma.en,
                 karmaHindi = karma.hi,
                 intensity = intensity,
-                state = state,
+                inFocus = inFocus,
+                emphasisHindi = if (inFocus) "प्रमुख" else if (karma.base >= 50) "गौण" else "पृष्ठभूमि",
                 manifestation = manifestation,
                 nirjaraPractice = nirjaraPractice
             )

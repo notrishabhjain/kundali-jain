@@ -56,7 +56,7 @@ fun KarmaAshtadal(
 
                 karmaStates.forEachIndexed { index, karma ->
                     val angle = (index * (360.0 / 8.0) - 90) * (Math.PI / 180.0)
-                    val intensity = karma.intensity / 100f
+                    val intensity = when (karma.emphasisHindi) { "प्रमुख" -> 1f; "गौण" -> 0.62f; else -> 0.28f }
                     val petalLength = maxRadius * (0.5f + intensity * 0.5f)
 
                     drawPetal(
@@ -89,7 +89,7 @@ fun KarmaAshtadal(
 
         // Karma labels around
         Spacer(modifier = Modifier.height(8.dp))
-        val karmaNames = karmaStates.map { "${it.karmaHindi} (${it.intensity}%)" }
+        val karmaNames = karmaStates.map { "${it.karmaHindi} (${it.emphasisHindi})" }
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             karmaNames.chunked(2).forEach { row ->
                 Row(

@@ -14,7 +14,7 @@ export interface KarmaPetalData {
    */
   fillPercent: number;
   emphasisHindi: string;
-  inUdaya: boolean;
+  inFocus: boolean;
   manifestation: string;
   nirjaraPractice: string;
 }
@@ -54,7 +54,7 @@ export function KarmaAshtadal({ karmas, gunasthana, gunasthanaDeterminable = fal
             <div key={karma.id} className="border border-orange-200 rounded-xl p-3 bg-orange-50/40">
               <div className="flex justify-between items-center mb-1.5">
                 <h4 className="font-bold text-orange-900 text-sm">{karma.name} कर्म</h4>
-                <span className="text-xs font-bold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full border border-orange-200">{karma.inUdaya ? 'सत्ता + उदय' : 'सत्ता'} · {karma.emphasisHindi}</span>
+                <span className="text-xs font-bold text-orange-700 bg-orange-100 px-2 py-0.5 rounded-full border border-orange-200">{karma.inFocus ? 'चिन्तन-विषय' : 'सत्ता + उदय'} · {karma.emphasisHindi}</span>
               </div>
               <div className="w-full h-1.5 bg-orange-100 rounded-full mb-2">
                 <div className="h-full bg-orange-400 rounded-full" style={{ width: `${karma.fillPercent}%` }} />
@@ -161,7 +161,7 @@ export function KarmaAshtadal({ karmas, gunasthana, gunasthanaDeterminable = fal
                 </h3>
                 <div className="flex items-center gap-2 bg-orange-100/80 px-3 py-1 rounded-full border border-orange-200">
                   <span className="text-xs font-semibold text-orange-800 uppercase tracking-widest">स्थिति</span>
-                  <span className="text-sm font-bold text-orange-700">{selectedKarma.inUdaya ? 'सत्ता एवं वर्तमान उदय' : 'सत्ता में'} · {selectedKarma.emphasisHindi}</span>
+                  <span className="text-sm font-bold text-orange-700">{selectedKarma.inFocus ? 'इस काल का चिन्तन-विषय' : 'सत्ता और उदय में'} · {selectedKarma.emphasisHindi}</span>
                 </div>
               </div>
 

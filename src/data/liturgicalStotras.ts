@@ -15,7 +15,7 @@ export const LITURGICAL_STOTRAS: LiturgicalStotra[] = [
     key: 'uvasaggaharam',
     hindiName: 'उवसग्गहारं स्तोत्र',
     attribution: 'आचार्य भद्रबाहु',
-    application: 'शुद्ध जल पर ठीक १०८ बार पाठ करें; जल रोगी को पिलाएँ।',
+    application: 'शान्त चित्त से १०८ बार पाठ करें। यह भक्ति है, उपचार नहीं; रोग या विष में तुरन्त चिकित्सक के पास जाएँ।',
     target: 'अशुभ वेदनीय (उपसर्ग/विष) और ग्रह-पीड़ा का शमन',
     defaultCount: 108
   },
@@ -42,7 +42,7 @@ export const NAMOKAR_CRISIS_PRESCRIPTION = {
   totalJap: 12500,
   spanDays: 9,
   dailyJap: Math.ceil(12500 / 9),
-  occasionHindi: 'नवरात्रि अथवा दशलक्षण पर्व की ९ दिन',
+  occasionHindi: 'दशलक्षण पर्व के कोई ९ दिन',
   purposeHindi: 'गंडांत-जन्य बृहत् ग्रह-संकट का निवारण'
 } as const;
 
