@@ -5,6 +5,7 @@ import { NAKSHATRAS } from '../data/nakshatras';
 import { JAIN_ANNUAL_FESTIVALS, festivalTithiLabel } from '../data/jainFestivals';
 import { getObservances, toDateStr, type Observance } from '../lib/jainCalendar';
 import { BHAVANAS } from '../data/bhavanas';
+import FieldInfo from './FieldInfo';
 
 interface VratCalendarProps {
   profile: UserProfile;
@@ -82,7 +83,7 @@ export default function VratCalendar({ profile }: VratCalendarProps) {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
       <div className="bg-blue-50 p-6 rounded-xl border border-blue-200">
         <h2 className="text-2xl font-bold text-blue-900 flex items-center gap-2">
-          <Calendar className="w-6 h-6 text-blue-600" /> व्रत एवं साधना कैलेंडर
+          <Calendar className="w-6 h-6 text-blue-600" /> व्रत एवं साधना कैलेंडर<FieldInfo field="vratDates" className="ml-1.5" />
         </h2>
         <p className="text-blue-800 mt-2">
           यह कैलेंडर आपके व्यक्तिगत जन्म-नक्षत्र ({profile.birthNakshatraHindi || profile.birthNakshatra}) और जैन पंचांग के अनुसार आगामी ६० दिनों की अनुकूल तिथियाँ प्रस्तुत करता है।
@@ -91,7 +92,7 @@ export default function VratCalendar({ profile }: VratCalendarProps) {
 
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center flex-wrap gap-4">
-          <h3 className="text-xl font-bold text-gray-800">आगामी व्रत तिथियाँ</h3>
+          <h3 className="text-xl font-bold text-gray-800">आगामी व्रत तिथियाँ<FieldInfo field="vratDates" className="ml-1.5" /></h3>
           <div className="flex gap-4 text-sm font-medium flex-wrap">
             <span className="flex items-center gap-1.5"><Moon className="w-4 h-4 text-indigo-500" /> नक्षत्र व्रत</span>
             <span className="flex items-center gap-1.5"><Sun className="w-4 h-4 text-rose-500" /> चतुर्दशी</span>
@@ -125,7 +126,7 @@ export default function VratCalendar({ profile }: VratCalendarProps) {
       <div className="bg-amber-50 rounded-2xl border border-amber-200 p-6 flex items-start gap-4">
         <AlertCircle className="w-6 h-6 text-amber-600 shrink-0 mt-0.5" />
         <div>
-          <h4 className="font-bold text-amber-900 mb-1">जैन पंचांग संदर्भ</h4>
+          <h4 className="font-bold text-amber-900 mb-1">जैन पंचांग संदर्भ<FieldInfo field="vratDates" className="ml-1.5" /></h4>
           <p className="text-amber-800 text-sm leading-relaxed">
             जैन आगम के अनुसार प्रत्येक अष्टमी और चतुर्दशी को 'पर्व तिथि' माना जाता है। इन दिनों हरी सब्जी (सचित्त) का त्याग और ब्रह्मचर्य का पालन करना श्रावक का मूल कर्तव्य है। आपके '{profile.dominantKarma}' कर्म की प्रबलता को देखते हुए, इन पर्व तिथियों पर शक्ति अनुसार उपवास या एकासन करें; रोग, गर्भ या दवा की स्थिति में पहले चिकित्सक से पूछें।
           </p>
@@ -136,13 +137,13 @@ export default function VratCalendar({ profile }: VratCalendarProps) {
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-gray-100 bg-gray-50/50 flex items-center gap-2">
           <Star className="w-5 h-5 text-amber-500" />
-          <h3 className="text-xl font-bold text-gray-800">वार्षिक जैन पर्व-कैलेंडर</h3>
+          <h3 className="text-xl font-bold text-gray-800">वार्षिक जैन पर्व-कैलेंडर<FieldInfo field="parva" className="ml-1.5" /></h3>
         </div>
         <div className="p-6 grid sm:grid-cols-2 gap-4">
           {festivals.map((festival) => (
             <div key={festival.key} className={`rounded-xl border p-4 ${festival.color}`}>
               <div className="mb-2">
-                <h4 className="font-bold text-base">{festival.name}</h4>
+                <h4 className="font-bold text-base">{festival.name}<FieldInfo field="parva" className="ml-1.5" /></h4>
                 <span className="text-sm">
                   {festivalTithiLabel(festival)}
                 </span>
@@ -161,7 +162,7 @@ export default function VratCalendar({ profile }: VratCalendarProps) {
       {kalyanaks.length > 0 && (
         <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
           <div className="p-6 border-b border-gray-100 bg-gray-50/50">
-            <h3 className="text-xl font-bold text-gray-800">आगामी कल्याणक (६० दिन)</h3>
+            <h3 className="text-xl font-bold text-gray-800">आगामी कल्याणक (६० दिन)<FieldInfo field="panchKalyanak" className="ml-1.5" /></h3>
           </div>
           <div className="p-6 divide-y divide-gray-100">
             {kalyanaks.map((k) => (
@@ -184,7 +185,7 @@ export default function VratCalendar({ profile }: VratCalendarProps) {
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
         <div className="p-6 border-b border-gray-100 bg-violet-50/50 flex items-center gap-2">
           <Brain className="w-5 h-5 text-violet-500" />
-          <h3 className="text-xl font-bold text-gray-800">१२ भावनाएँ (अनुप्रेक्षाएँ)</h3>
+          <h3 className="text-xl font-bold text-gray-800">१२ भावनाएँ (अनुप्रेक्षाएँ)<FieldInfo field="bhavana" className="ml-1.5" /></h3>
         </div>
         <p className="px-6 pt-4 text-sm text-gray-600">
           जैन आगम (तत्त्वार्थसूत्र ९.७) के अनुसार ये बारह चिंतन-ध्यान कषायों को मंद करते हैं और कर्म-निर्जरा में सहायक होते हैं। आपके {profile.dominantKarma} कर्म की प्रबलता में विशेष उपयोगी भावनाएँ नीचे चिह्नित हैं।

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { CheckCircle2, Circle, Trophy, Target, Flame, BookOpen, Shield } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
 import { getKarmaSadhana } from '../data/sadhana';
+import FieldInfo from './FieldInfo';
 
 interface SadhanaDashboardProps {
   profile: UserProfile;
@@ -99,13 +100,13 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
       <div className="space-y-6">
         {(!part || part === 1) && (
           <div className="bg-gradient-to-r from-indigo-50 to-violet-50 p-5 rounded-xl border border-indigo-200">
-            <h2 className="text-xl font-bold text-indigo-900 mb-1">९०-दिवसीय साधना ट्रैकर — {profile.name} जी</h2>
+            <h2 className="text-xl font-bold text-indigo-900 mb-1">९०-दिवसीय साधना ट्रैकर — {profile.name} जी<FieldInfo field="tracker" className="ml-1.5" /></h2>
             <p className="text-indigo-700 text-sm">{profile.dominantKarma} कर्म-निर्जरा अभियान • सम्पूर्ण कार्य-सूची</p>
           </div>
         )}
         {part === 2 && (
           <div className="bg-indigo-50 px-5 py-3 rounded-xl border border-indigo-100">
-            <h2 className="font-bold text-indigo-900">साधना ट्रैकर — माह ३: तपस्या (जारी)</h2>
+            <h2 className="font-bold text-indigo-900">साधना ट्रैकर — माह ३: तपस्या (जारी)<FieldInfo field="tracker" className="ml-1.5" /></h2>
           </div>
         )}
         {monthsToShow.map(m => {
@@ -113,7 +114,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
           return (
             <div key={m} className="border border-indigo-200 rounded-xl overflow-hidden">
               <div className="bg-indigo-50 px-5 py-3 border-b border-indigo-100">
-                <h3 className="font-bold text-indigo-900">{MONTH_LABELS[m]}</h3>
+                <h3 className="font-bold text-indigo-900">{MONTH_LABELS[m]}<FieldInfo field="tracker" className="ml-1.5" /></h3>
                 <p className="text-xs text-indigo-600 mt-0.5">लक्ष्य: {monthGoals[m]}</p>
               </div>
               <div className="divide-y divide-gray-100">
@@ -125,7 +126,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
                       <div className="mt-0.5 shrink-0 text-gray-300"><Circle className="w-5 h-5" /></div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap mb-0.5">
-                          <h4 className="font-bold text-gray-900 text-sm">{task.title}</h4>
+                          <h4 className="font-bold text-gray-900 text-sm">{task.title}<FieldInfo field="tracker" className="ml-1.5" /></h4>
                           <span className={`text-xs font-bold px-2 py-0.5 rounded border flex items-center gap-1 ${cat.bg} ${cat.border} ${cat.color}`}>
                             <CatIcon className="w-3 h-3" />{cat.label}
                           </span>
@@ -158,7 +159,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
       <div className="bg-gradient-to-r from-indigo-50 to-violet-50 p-6 rounded-xl border border-indigo-200">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h2 className="text-2xl font-bold text-indigo-900 mb-1">९०-दिवसीय साधना ट्रैकर</h2>
+            <h2 className="text-2xl font-bold text-indigo-900 mb-1">९०-दिवसीय साधना ट्रैकर<FieldInfo field="tracker" className="ml-1.5" /></h2>
             <p className="text-indigo-700">{profile.name} जी का व्यक्तिगत {profile.dominantKarma} कर्म-निर्जरा अभियान</p>
           </div>
           <div className="text-right shrink-0">
@@ -222,7 +223,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
               </div>
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 flex-wrap mb-1">
-                  <h4 className={`font-bold ${isDone ? 'line-through text-gray-400' : 'text-gray-900'}`}>{task.title}</h4>
+                  <h4 className={`font-bold ${isDone ? 'line-through text-gray-400' : 'text-gray-900'}`}>{task.title}<FieldInfo field="tracker" className="ml-1.5" /></h4>
                   <span className={`text-xs font-bold px-2 py-0.5 rounded border flex items-center gap-1 ${cat.bg} ${cat.border} ${cat.color}`}>
                     <CatIcon className="w-3 h-3" />{cat.label}
                   </span>

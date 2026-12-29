@@ -3,6 +3,7 @@ import { Calendar, ChevronDown, ChevronUp, Droplets, Flame, Flower2, Sparkles, W
 import { UserProfile } from '../lib/engineFacade';
 import { getDashaSadhana, getKarmaSadhana } from '../data/sadhana';
 import NavagrahaVidhan from './NavagrahaVidhan';
+import FieldInfo from './FieldInfo';
 
 interface Kalyanak {
   id: string;
@@ -84,7 +85,7 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
       {(!part || part === 1) && (
         <>
           <div className="mb-6 text-gray-800 leading-relaxed bg-blue-50/50 p-6 rounded-xl border border-blue-100">
-            <h2 className="text-xl font-bold text-blue-900 mb-3">विशेष पूजाएँ: अष्ट-कर्म महायुद्ध</h2>
+            <h2 className="text-xl font-bold text-blue-900 mb-3">विशेष पूजाएँ: अष्ट-कर्म महायुद्ध<FieldInfo field="puja" className="ml-1.5" /></h2>
             <p>
               दिगम्बर परंपरा में पूजा कोई कर्मकांड नहीं है, बल्कि भगवान के वीतराग स्वरूप में स्वयं को स्थापित करने की प्रक्रिया है। 
               विशेष तिथियों पर की जाने वाली ये महा-पूजाएँ अचेतन कर्मों पर प्रचंड प्रहार करती हैं।
@@ -92,16 +93,15 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
           </div>
 
           <div className="bg-white rounded-2xl border border-blue-200 overflow-hidden shadow-md">
-            <button 
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 flex justify-between items-center text-left"
+            <div onClick={() => setIsExpanded(!isExpanded)}
+              className="cursor-pointer w-full px-6 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 flex justify-between items-center text-left"
             >
               <div>
-                <h3 className="text-2xl font-bold text-white tracking-wide">पंच कल्याणक महापूजा</h3>
+                <h3 className="text-2xl font-bold text-white tracking-wide">पंच कल्याणक महापूजा<FieldInfo field="panchKalyanak" className="ml-1.5" /></h3>
                 <p className="text-blue-100 font-medium">तीर्थंकर के 5 महाशुभ क्षणों का अनुभव एवं कर्म-क्षय</p>
               </div>
-              {isExpanded ? <ChevronUp className="text-white w-6 h-6" /> : <ChevronDown className="text-white w-6 h-6" />}
-            </button>
+              <button type="button" className="p-2.5 -m-2.5" aria-label="खोलें या बंद करें" aria-expanded={isExpanded}>{isExpanded ? <ChevronUp className="text-white w-6 h-6" /> : <ChevronDown className="text-white w-6 h-6" />}</button>
+            </div>
 
         {isExpanded && (
           <div className="p-6 md:p-8 space-y-10">
@@ -117,7 +117,7 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
 
             {/* The 5 Kalyanaks */}
             <div>
-              <h4 className="text-2xl font-bold text-gray-900 mb-6">पाँच महा-कल्याणक</h4>
+              <h4 className="text-2xl font-bold text-gray-900 mb-6">पाँच महा-कल्याणक<FieldInfo field="panchKalyanak" className="ml-1.5" /></h4>
               <div className="space-y-6">
                 {panchKalyanaks.map((kalyanak, index) => {
                   const IconName = kalyanak.icon;
@@ -150,17 +150,17 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
 
             {/* Simplified Sravak Vidhi */}
             <div className="bg-gradient-to-br from-indigo-50 to-blue-50 p-6 md:p-8 rounded-xl border border-indigo-100">
-              <h4 className="text-xl font-bold text-indigo-900 mb-4 border-b border-indigo-200 pb-2">श्रावक के लिए पूजा विधि</h4>
+              <h4 className="text-xl font-bold text-indigo-900 mb-4 border-b border-indigo-200 pb-2">श्रावक के लिए पूजा विधि<FieldInfo field="puja" className="ml-1.5" /></h4>
               
               <div className="grid md:grid-cols-2 gap-8">
                 <div>
-                  <h5 className="font-bold text-indigo-800 mb-3">सर्वोत्तम समय:</h5>
+                  <h5 className="font-bold text-indigo-800 mb-3">सर्वोत्तम समय:<FieldInfo field="puja" className="ml-1.5" /></h5>
                   <p className="text-gray-700 bg-white p-3 rounded-lg border border-indigo-100 mb-4">
                     कोई भी तीर्थंकर कल्याणक की तिथि (वर्ष में 100+ तिथियाँ होती हैं)। 
                     जैसे: महावीर जयंती, दीपावली (महावीर निर्वाण), पौष कृष्ण एकादशी (पार्श्वनाथ जन्म)।
                   </p>
                   
-                  <h5 className="font-bold text-indigo-800 mb-3">कल्याणक तिथि सूची (प्रमुख):</h5>
+                  <h5 className="font-bold text-indigo-800 mb-3">कल्याणक तिथि सूची (प्रमुख):<FieldInfo field="panchKalyanak" className="ml-1.5" /></h5>
                   <div className="bg-white rounded-lg border border-indigo-100 overflow-hidden text-sm">
                     {importantDates.map((item, i) => (
                       <div key={i} className="flex border-b border-gray-100 last:border-0 p-2 hover:bg-gray-50">
@@ -173,7 +173,7 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
                 </div>
 
                 <div>
-                  <h5 className="font-bold text-indigo-800 mb-3">चरणबद्ध विधि:</h5>
+                  <h5 className="font-bold text-indigo-800 mb-3">चरणबद्ध विधि:<FieldInfo field="puja" className="ml-1.5" /></h5>
                   <ul className="space-y-3">
                     {[
                       'जिन-मंदिर में या घर में शुद्ध स्थान पर बैठें।',
@@ -207,7 +207,7 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
         {/* Karma-specific puja from sadhana data */}
         <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl border border-blue-200 overflow-hidden shadow-sm">
           <div className="bg-blue-700 px-6 py-4">
-            <h3 className="text-xl font-bold text-white">{karmaSadhana.puja.name}</h3>
+            <h3 className="text-xl font-bold text-white">{karmaSadhana.puja.name}<FieldInfo field="puja" className="ml-1.5" /></h3>
             <p className="text-blue-100 text-sm mt-1">{profile.dominantKarma} कर्म की निर्जरा हेतु व्यक्तिगत पूजा</p>
           </div>
           <div className="p-6 space-y-4">
@@ -237,7 +237,7 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
 
         <div className="grid sm:grid-cols-2 gap-6">
           <div className="bg-white p-5 rounded-xl border border-gray-200">
-            <h3 className="font-bold text-gray-900 mb-2">सोलहकारण पूजा</h3>
+            <h3 className="font-bold text-gray-900 mb-2">सोलहकारण पूजा<FieldInfo field="solahKaran" className="ml-1.5" /></h3>
             <p className="text-sm text-gray-700 mb-3">तीर्थंकर नाम कर्म के 16 हेतु:</p>
             <ul className="text-xs text-gray-600 space-y-2 list-disc pl-4">
               <li><strong>दर्शनविशुद्धि:</strong> सम्यग्दर्शन की निर्मलता।</li>
@@ -246,7 +246,7 @@ export default function ViseshPujas({ profile, part }: ViseshPujasProps) {
             </ul>
           </div>
           <div className="bg-white p-5 rounded-xl border border-blue-200 bg-blue-50">
-            <h3 className="font-bold text-blue-900 mb-2">वर्तमान दशा — पूजा संकल्प</h3>
+            <h3 className="font-bold text-blue-900 mb-2">वर्तमान दशा — पूजा संकल्प<FieldInfo field="puja" className="ml-1.5" /></h3>
             <p className="text-sm text-blue-800 mb-3">
               {profile.currentDasha?.lord_hindi || profile.currentDashaLegacy} दशा के काल में:
             </p>

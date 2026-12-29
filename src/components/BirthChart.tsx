@@ -35,7 +35,7 @@ export default function BirthChart({ profile, part }: BirthChartProps) {
       {(!part || part === 1) && (
         <>
           <section className="card">
-            <h2 className="card-title mb-3">आपका जन्म-नक्षत्र: {name}</h2>
+            <h2 className="card-title mb-3">आपका जन्म-नक्षत्र: {name}<FieldInfo field="birthNakshatra" className="ml-1.5" /></h2>
             <dl className="grid grid-cols-2 md:grid-cols-4 gap-3">
               <Fact label="पाद" field="nakshatraPada">{profile.nakshatraPada || 1}</Fact>
               <Fact label="मुहूर्त-स्वभाव" field="nakshatraNature">{profile.nakshatraNatureHindi}</Fact>
@@ -60,7 +60,7 @@ export default function BirthChart({ profile, part }: BirthChartProps) {
 
           {grahas.length > 0 && (
             <section className="card">
-              <h2 className="card-title">{profile.dominantKarma} कर्म के सूचक ग्रह</h2>
+              <h2 className="card-title">{profile.dominantKarma} कर्म के सूचक ग्रह<FieldInfo field="dominantKarma" className="ml-1.5" /></h2>
               <p className="muted mb-3">ग्रह निमित्त है, कारण नहीं। आधार: भद्रबाहु संहिता।</p>
               <ul className="space-y-3">
                 {grahas.map((m) => <li key={m.graha}><strong>{m.grahaHindi}: </strong><span>{m.afflictionIndicator}</span></li>)}
@@ -70,7 +70,7 @@ export default function BirthChart({ profile, part }: BirthChartProps) {
 
           {profile.ishtakaal && (
             <section className="card">
-              <h2 className="card-title mb-3">काल-गणना</h2>
+              <h2 className="card-title mb-3">काल-गणना<FieldInfo field="ishtakaal" className="ml-1.5" /></h2>
               <dl className="grid md:grid-cols-2 gap-3">
                 <Fact label="इष्टकाल" field="ishtakaal">
                   <span>{profile.ishtakaal.ghatis} घटी {profile.ishtakaal.palas} पल {profile.ishtakaal.vipalas} विपल</span>

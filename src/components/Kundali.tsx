@@ -1,6 +1,7 @@
 import React from 'react';
 import Overview from './Overview';
 import LifeReadings from './LifeReadings';
+import VedicComparison from './VedicComparison';
 import VartamanTab from './VartamanTab';
 import BirthChart from './BirthChart';
 import KarmaProfile from './KarmaProfile';
@@ -15,19 +16,19 @@ import { Calendar, Flower2, LayoutGrid, Sun, UserRound } from 'lucide-react';
 import type { UserProfile } from '../lib/engineFacade';
 import { useKundali } from '../context/KundaliContext';
 
-type Tab = 'overview' | 'life' | 'vartaman' | 'kundali' | 'karma' | 'remedies' | 'dharma' | 'calendar' | 'tirtha' | 'muhurta' | 'sadhana' | 'report';
+type Tab = 'overview' | 'life' | 'compare' | 'vartaman' | 'kundali' | 'karma' | 'remedies' | 'dharma' | 'calendar' | 'tirtha' | 'muhurta' | 'sadhana' | 'report';
 
 /** Five places to go; a place with more than one screen shows them as a row. */
 const GROUPS: { label: string; icon: React.ElementType; tabs: [Tab, string][] }[] = [
   { label: 'परिचय', icon: UserRound, tabs: [['overview', 'परिचय']] },
-  { label: 'जीवन फल', icon: LayoutGrid, tabs: [['life', 'जीवन के क्षेत्र'], ['kundali', 'कुण्डली विवरण']] },
+  { label: 'जीवन फल', icon: LayoutGrid, tabs: [['life', 'जीवन के क्षेत्र'], ['kundali', 'कुण्डली विवरण'], ['compare', 'वैदिक से तुलना']] },
   { label: 'वर्तमान', icon: Sun, tabs: [['vartaman', 'वर्तमान']] },
   { label: 'साधना', icon: Flower2, tabs: [['remedies', 'उपाय'], ['karma', 'कर्म'], ['dharma', 'धर्म मार्ग'], ['sadhana', 'ट्रैकर']] },
   { label: 'कैलेंडर', icon: Calendar, tabs: [['calendar', 'कैलेंडर'], ['muhurta', 'मुहूर्त'], ['tirtha', 'तीर्थ यात्रा']] },
 ];
 
 const VIEWS: Record<Tab, React.ComponentType<{ profile: UserProfile }>> = {
-  overview: Overview, life: LifeReadings, vartaman: VartamanTab, kundali: BirthChart, karma: KarmaProfile, remedies: RemedyTab,
+  overview: Overview, life: LifeReadings, compare: VedicComparison, vartaman: VartamanTab, kundali: BirthChart, karma: KarmaProfile, remedies: RemedyTab,
   dharma: DharmaMarg, calendar: VratCalendar, tirtha: TirthaYatra, muhurta: MuhurtaCalculator, sadhana: SadhanaDashboard, report: PrintReport,
 };
 

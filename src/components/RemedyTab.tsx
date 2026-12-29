@@ -9,6 +9,7 @@ import { getKarmaSadhana } from '../data/sadhana';
 import { BHAKTAMAR_SADHANA_CATALOG } from '../data/bhaktamarTraditionalAssignments';
 import { LITURGICAL_STOTRAS, NAMOKAR_CRISIS_PRESCRIPTION } from '../data/liturgicalStotras';
 import { generateRemedies } from '../lib/remedyEngine';
+import FieldInfo from './FieldInfo';
 
 const GRAHA_HI: Record<string, string> = { Mercury: 'बुध', Sun: 'सूर्य', Mars: 'मंगल', Saturn: 'शनि', Rahu: 'राहु', Moon: 'चन्द्र', Jupiter: 'गुरु', Venus: 'शुक्र', Ketu: 'केतु' };
 
@@ -55,7 +56,7 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
           const combined = generateRemedies(profile);
           return (
             <div className="space-y-6">
-              <h3 className="text-xl font-bold text-orange-900 border-b border-orange-200 pb-2">दैनिक जैन जीवन-चर्या (आपके प्रबल कर्म अनुसार)</h3>
+              <h3 className="text-xl font-bold text-orange-900 border-b border-orange-200 pb-2">दैनिक जैन जीवन-चर्या (आपके प्रबल कर्म अनुसार)<FieldInfo field="dailyRoutine" className="ml-1.5" /></h3>
               <p className="text-gray-700">
                 सामान्य उपाय कोई चमत्कार नहीं हैं, बल्कि ये आपके उदय में आए {profile.dominantKarma} कर्म की तीव्रता को कम करने के लिए दैनिक जीवन-शैली में सुधार हैं। {sadhana.dailyManifestation}
               </p>
@@ -183,7 +184,7 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
                 <div className="grid sm:grid-cols-3 gap-3">
                   {LITURGICAL_STOTRAS.map(s => (
                     <div key={s.key} className="bg-white p-3 rounded-lg border border-teal-100">
-                      <h4 className="font-bold text-sm text-teal-900">{s.hindiName}</h4>
+                      <h4 className="font-bold text-sm text-teal-900">{s.hindiName}<FieldInfo field="anushthaan" className="ml-1.5" /></h4>
                       <p className="text-[11px] text-gray-500 mb-1">{s.attribution}</p>
                       <p className="text-xs text-gray-700">{s.application}</p>
                       <p className="text-xs text-teal-800 font-medium mt-1">{s.target}</p>

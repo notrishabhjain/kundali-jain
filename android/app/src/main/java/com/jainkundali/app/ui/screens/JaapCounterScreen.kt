@@ -67,7 +67,7 @@ fun JaapCounterScreen(
 
     Scaffold(
         topBar = {
-            ScreenBar("जाप माला", onNavigateBack) {
+            ScreenBar("जाप माला", onNavigateBack, sources = "jaap") {
                 IconButton(onClick = { viewModel.reset() }) {
                     Icon(Icons.Default.Refresh, contentDescription = tr("रीसेट"))
                 }

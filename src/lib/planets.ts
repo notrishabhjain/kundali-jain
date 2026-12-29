@@ -36,6 +36,7 @@
 // The Sun and Moon do NOT use this theory — they keep the full Meeus series
 // already in astronomy.ts, which is an order of magnitude better.
 
+import { buildChalit, chalitHouse } from './chalit';
 import {
   normDeg, toJulianDay, julianCentury, getLahiriAyanamsa,
   getSunSiderealLongitude, getMoonSiderealLongitude,
@@ -278,6 +279,14 @@ export function getLagna(jde: number, latDeg: number, lonDegEast: number): numbe
   return normDeg(tropical - getLahiriAyanamsa(jde));
 }
 
+/** Sidereal degree crossing the meridian, the middle of the tenth house. Source: Meeus ch. 13, 24 */
+export function getTenth(jde: number, lonDegEast: number): number {
+  const eps = meanObliquity(julianCentury(jde));
+  const lst = normDeg(gmstDegrees(jde) + lonDegEast);
+  const tropical = toDeg(Math.atan2(Math.sin(toRad(lst)), Math.cos(toRad(lst)) * Math.cos(toRad(eps))));
+  return normDeg(tropical - getLahiriAyanamsa(jde));
+}
+
 export interface BhavaChart {
   /** Sidereal ascendant longitude, degrees. */
   lagnaLongitude: number;
@@ -289,6 +298,8 @@ export interface BhavaChart {
   houses: number[];
   /** Which bhava (1-12) each graha falls in. */
   grahaBhava: Record<string, number>;
+  /** The bhava of each graha by the boundary chart (chalit). */
+  grahaChalit: Record<string, number>;
 }
 
 /**
@@ -296,7 +307,8 @@ export interface BhavaChart {
  * following rashi is the next. Chosen over quadrant systems (Placidus, Sripati)
  * because it needs no further interpretive commitment and degenerates
  * gracefully at high latitudes, where quadrant houses become unstable or
- * undefined.
+ * undefined. The chalit houses of BJ-NCS pp. 177-181 are computed beside them,
+ * and every screen that reads a graha by its house says where the two differ.
  */
 export function buildBhavaChart(
   jde: number, latDeg: number, lonDegEast: number, grahas: GrahaPosition[]
@@ -310,6 +322,7 @@ export function buildBhavaChart(
     grahaBhava[g.key] = ((g.rashiIndex - lagnaRashi + 12) % 12) + 1;
   }
 
+  const chalit = buildChalit(lagna, getTenth(jde, lonDegEast));
   const nakIndex = Math.min(26, Math.floor(lagna / NAKSHATRA_SPAN));
   return {
     lagnaLongitude: lagna,
@@ -318,6 +331,7 @@ export function buildBhavaChart(
     lagnaPada: Math.min(4, Math.floor((lagna - nakIndex * NAKSHATRA_SPAN) / PADA_SPAN) + 1),
     houses,
     grahaBhava,
+    grahaChalit: Object.fromEntries(grahas.map((g) => [g.key, chalitHouse(chalit, g.siderealLongitude)])),
   };
 }
 

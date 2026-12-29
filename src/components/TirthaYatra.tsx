@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { MapPin, Star, Navigation, Shield, Mountain, Heart } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
 import { TIRTHANKARAS } from '../data/tirthankaras';
+import FieldInfo from './FieldInfo';
+import { kshetraPages } from '../data/sources';
 
 const KARMA_EN_TO_HI: Record<string, string> = {
   Gyanavaraniya:    'ज्ञानावरणीय',
@@ -170,7 +172,7 @@ export default function TirthaYatra({ profile, forExport, part }: TirthaYatraPro
         <>
           <div className="bg-emerald-50 p-6 rounded-xl border border-emerald-200">
             <h2 className="text-2xl font-bold text-emerald-900 mb-2 flex items-center gap-2">
-              <Mountain className="w-6 h-6 text-emerald-600" /> तीर्थ यात्रा मार्गदर्शन
+              <Mountain className="w-6 h-6 text-emerald-600" /> तीर्थ यात्रा मार्गदर्शन<FieldInfo field="tirtha" className="ml-1.5" />
             </h2>
             <p className="text-emerald-800 leading-relaxed">
               {profile.name} जी, आपके {profile.dominantKarma} कर्म और श्री {profile.tirthankarAffinity} की भक्ति के आधार पर नीचे तीर्थ-क्षेत्रों की प्राथमिकता निर्धारित की गई है।
@@ -192,7 +194,7 @@ export default function TirthaYatra({ profile, forExport, part }: TirthaYatraPro
       )}
       {part === 2 && (
         <div className="bg-emerald-50 px-5 py-3 rounded-xl border border-emerald-100">
-          <h2 className="font-bold text-emerald-900">तीर्थ यात्रा मार्गदर्शन (जारी) — अन्य तीर्थ-क्षेत्र</h2>
+          <h2 className="font-bold text-emerald-900">तीर्थ यात्रा मार्गदर्शन (जारी) — अन्य तीर्थ-क्षेत्र<FieldInfo field="tirtha" className="ml-1.5" /></h2>
         </div>
       )}
 
@@ -217,7 +219,7 @@ export default function TirthaYatra({ profile, forExport, part }: TirthaYatraPro
                 <div className="flex items-start gap-3">
                   <MapPin className={`w-5 h-5 mt-0.5 shrink-0 ${isRec ? 'text-amber-600' : 'text-gray-400'}`} />
                   <div>
-                    <h3 className="font-bold text-gray-900 text-base leading-tight">{kshetra.nameHindi}</h3>
+                    <h3 className="font-bold text-gray-900 text-base leading-tight">{kshetra.nameHindi}<FieldInfo field="tirtha" extra={kshetraPages(kshetra.id)} className="ml-1.5" /></h3>
                     <p className="text-xs text-gray-500 mt-0.5">{kshetra.location}</p>
                   </div>
                 </div>
@@ -265,12 +267,12 @@ export default function TirthaYatra({ profile, forExport, part }: TirthaYatraPro
         <div className="bg-white rounded-xl border border-indigo-200 overflow-hidden">
           <div className="bg-indigo-50 px-5 py-3 border-b border-indigo-100 flex items-center gap-2">
             <Heart className="text-indigo-600 w-5 h-5" />
-            <h3 className="font-bold text-indigo-900">{profile.birthNakshatraHindi || profile.birthNakshatra} नक्षत्र के तीर्थंकर — उनकी तीर्थ-भूमियाँ</h3>
+            <h3 className="font-bold text-indigo-900">{profile.birthNakshatraHindi || profile.birthNakshatra} नक्षत्र के तीर्थंकर — उनकी तीर्थ-भूमियाँ<FieldInfo field="tirthankarMantra" className="ml-1.5" /></h3>
           </div>
           <div className="p-4 grid sm:grid-cols-2 gap-3">
             {nakshatraTirthankaras.map(t => (
               <div key={t.id} className="bg-indigo-50/40 p-3 rounded-lg border border-indigo-100">
-                <h4 className="font-bold text-indigo-900 mb-2">भगवान {t.hindi_name}</h4>
+                <h4 className="font-bold text-indigo-900 mb-2">भगवान {t.hindi_name}<FieldInfo field="tirtha" className="ml-1.5" /></h4>
                 <div className="space-y-1 text-sm">
                   <div className="flex justify-between"><span className="text-gray-500">जन्मभूमि:</span><span className="font-medium text-gray-800">{t.birth_place}</span></div>
                   <div className="flex justify-between"><span className="text-gray-500">निर्वाण:</span><span className="font-medium text-gray-800">{t.nirvana_place}</span></div>
@@ -286,7 +288,7 @@ export default function TirthaYatra({ profile, forExport, part }: TirthaYatraPro
       {(!part || part === 2) && <div className="bg-white rounded-xl border border-gray-200 p-6">
         <div className="flex items-center gap-3 mb-4">
           <Shield className="text-emerald-600 w-6 h-6" />
-          <h3 className="text-xl font-bold text-gray-900">आपका ३-वर्षीय तीर्थ-संकल्प</h3>
+          <h3 className="text-xl font-bold text-gray-900">आपका ३-वर्षीय तीर्थ-संकल्प<FieldInfo field="tirtha" className="ml-1.5" /></h3>
         </div>
         <div className="grid sm:grid-cols-3 gap-4 text-sm">
           {sorted.slice(0, 3).map((kshetra, i) => (

@@ -3,6 +3,8 @@ import React from 'react';
 import { Scale, Info, Zap, ShieldAlert, AlertTriangle } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
 import { calculateKarmaProfile, KarmaState } from '../lib/karmaEngine';
+import FieldInfo from './FieldInfo';
+import { karmaPage } from '../data/sources';
 
 interface KarmaProfileProps {
   profile: UserProfile;
@@ -89,7 +91,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2 duration-300">
       <div className="bg-rose-50 p-6 rounded-xl border border-rose-200 ">
         <h2 className="text-2xl font-bold text-rose-900 mb-2 flex items-center gap-2">
-          <Scale className="w-6 h-6 text-rose-600" /> अष्ट-कर्म मण्डला (आपका संचित कर्म-चक्र)
+          <Scale className="w-6 h-6 text-rose-600" /> अष्ट-कर्म मण्डला (आपका संचित कर्म-चक्र)<FieldInfo field="eightKarmas" className="ml-1.5" />
         </h2>
         <p className="text-rose-800 mb-3">
           जैन दर्शन के अनुसार आत्मा अनन्त शक्तिशाली है, किंतु वह ८ प्रकार के कर्मों से आच्छादित है।
@@ -99,17 +101,17 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
         </p>
         <div className="grid sm:grid-cols-3 gap-3 mt-3">
           <div className="bg-white p-3 rounded-lg border border-rose-100">
-            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">जन्म-नक्षत्र का कर्म</span>
+            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">जन्म-नक्षत्र का कर्म<FieldInfo field="dominantKarma" className="ml-1.5" /></span>
             <span className="text-base font-bold text-rose-800">{profile.dominantKarma}</span>
             <span className="block text-xs text-rose-600 mt-0.5">चिन्तन का विषय</span>
           </div>
           <div className="bg-white p-3 rounded-lg border border-rose-100">
-            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">वर्तमान दशा कर्म</span>
+            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">वर्तमान दशा कर्म<FieldInfo field="mahadasha" className="ml-1.5" /></span>
             <span className="text-base font-bold text-rose-800">{profile.currentDasha?.lord_hindi || '-'}</span>
             <span className="block text-xs text-rose-600 mt-0.5">चिन्तन का विषय</span>
           </div>
           <div className="bg-white p-3 rounded-lg border border-rose-100">
-            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">उदय में कर्म</span>
+            <span className="text-[10px] font-bold text-rose-500 uppercase block mb-1">उदय में कर्म<FieldInfo field="eightKarmas" className="ml-1.5" /></span>
             <span className="text-base font-bold text-rose-800">आठों</span>
             <span className="block text-xs text-rose-600 mt-0.5">प्रतिसमय, साथ-साथ</span>
           </div>
@@ -122,7 +124,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
           <div className="bg-white rounded-2xl border border-rose-100 shadow-sm overflow-hidden">
             <div className="bg-rose-50/80 border-b border-rose-100 p-4">
               <h3 className="font-bold text-rose-900 flex items-center gap-2">
-                <ShieldAlert className="w-5 h-5 text-rose-600" /> घाती कर्म (आत्म-घातक)
+                <ShieldAlert className="w-5 h-5 text-rose-600" /> घाती कर्म (आत्म-घातक)<FieldInfo field="eightKarmas" className="ml-1.5" />
               </h3>
               <p className="text-xs text-rose-700 mt-1">ये कर्म आत्मा के मूल गुणों (ज्ञान, दर्शन, सुख, वीर्य) का घात करते हैं। इन्हें नष्ट करना मुख्य ध्येय है।</p>
             </div>
@@ -133,6 +135,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
                     <span className="font-bold flex items-center gap-1.5 flex-wrap">
                       {k.isDominant && <Zap className="w-4 h-4 text-rose-600" />}
                       {k.name}
+                      <FieldInfo field="eightKarmas" extra={[karmaPage(k.karmaEn)]} />
                       {k.isDashaActive && <span className="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-bold uppercase tracking-wide">वर्तमान दशा</span>}
                     </span>
                     <span className="text-sm font-bold flex items-center gap-2">
@@ -154,7 +157,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
           <div className="bg-white rounded-2xl border border-indigo-100 shadow-sm overflow-hidden">
             <div className="bg-indigo-50/80 border-b border-indigo-100 p-4">
               <h3 className="font-bold text-indigo-900 flex items-center gap-2">
-                <Info className="w-5 h-5 text-indigo-600" /> अघाती कर्म (शारीरिक / बाह्य)
+                <Info className="w-5 h-5 text-indigo-600" /> अघाती कर्म (शारीरिक / बाह्य)<FieldInfo field="eightKarmas" className="ml-1.5" />
               </h3>
               <p className="text-xs text-indigo-700 mt-1">ये कर्म केवल शरीर, आयु, सुख-सुविधाओं का निर्धारण करते हैं। ज्ञानी इनसे प्रभावित नहीं होते।</p>
             </div>
@@ -165,6 +168,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
                     <span className="font-bold flex items-center gap-1.5 flex-wrap">
                       {k.isDominant && <Zap className="w-4 h-4 text-indigo-600" />}
                       {k.name}
+                      <FieldInfo field="eightKarmas" extra={[karmaPage(k.karmaEn)]} />
                       {k.isDashaActive && <span className="text-[10px] bg-amber-200 text-amber-900 px-1.5 py-0.5 rounded font-bold uppercase tracking-wide">वर्तमान दशा</span>}
                     </span>
                     <span className="text-sm font-bold flex items-center gap-2">
@@ -189,7 +193,7 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
       {/* Pancham Kaal reminder — Digambar Jain rule */}
       <div className="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-xl">
         <h4 className="font-bold text-amber-900 flex items-center gap-2 mb-2">
-          <AlertTriangle className="w-5 h-5 text-amber-600" /> पंचम काल का सिद्धान्त (दिगम्बर मान्यता)
+          <AlertTriangle className="w-5 h-5 text-amber-600" /> पंचम काल का सिद्धान्त (दिगम्बर मान्यता)<FieldInfo field="panchamKaal" className="ml-1.5" />
         </h4>
         <p className="text-amber-950 text-sm leading-relaxed">
           हम वर्तमान में पंचम काल (दुषमा) में हैं, जो ईस्वी पूर्व 525 के लगभग आरम्भ हुआ और लगभग

@@ -6,6 +6,7 @@ import { NAKSHATRAS } from '../data/nakshatras';
 import { getNavatara } from '../lib/navataraEngine';
 import { getFixedDailyWindows } from '../lib/muhurtaEngine';
 import { asIndianClock, toJulianDay, getSiderealLongitude } from '../lib/calendarEngine';
+import FieldInfo from './FieldInfo';
 
 interface MuhurtaCalculatorProps {
   profile: UserProfile;
@@ -115,7 +116,7 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
       {/* Header */}
       <div className="bg-indigo-50 p-6 rounded-xl border border-indigo-200">
         <h2 className="text-2xl font-bold text-indigo-900 mb-2 flex items-center gap-2">
-          <Clock className="w-6 h-6 text-indigo-600" /> मुहूर्त एवं शुभ काल
+          <Clock className="w-6 h-6 text-indigo-600" /> मुहूर्त एवं शुभ काल<FieldInfo field="muhurta" className="ml-1.5" />
         </h2>
         <p className="text-indigo-800 leading-relaxed">
           {profile.name} जी, आपके {nakshatraHindi} नक्षत्र, {dashaLord} महादशा और {profile.dominantKarma} कर्म के आधार पर आगामी ९० दिनों के शुभ तिथि-काल यहाँ प्रस्तुत हैं।
@@ -137,7 +138,7 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
         navatara.key === 'vadha' || navatara.key === 'vipat' || navatara.key === 'pratyari'
           ? 'bg-rose-50 border-rose-200' : 'bg-emerald-50 border-emerald-200'}`}>
         <div className="flex items-center justify-between flex-wrap gap-2 mb-1">
-          <h3 className="font-bold text-gray-900">आज का नवतारा: <span className="text-indigo-800">{navatara.hindi}</span></h3>
+          <h3 className="font-bold text-gray-900">आज का नवतारा: <span className="text-indigo-800">{navatara.hindi}</span><FieldInfo field="navatara" className="ml-1.5" /></h3>
           <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
             navatara.key === 'vadha' || navatara.key === 'vipat' || navatara.key === 'pratyari'
               ? 'border-rose-300 text-rose-700 bg-white' : 'border-emerald-300 text-emerald-700 bg-white'}`}>
@@ -150,14 +151,14 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
       {/* Fixed daily windows (GG.5) */}
       <div>
         <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-          <Clock className="w-5 h-5 text-indigo-600" /> दैनिक निश्चित मुहूर्त
+          <Clock className="w-5 h-5 text-indigo-600" /> दैनिक निश्चित मुहूर्त<FieldInfo field="muhurta" className="ml-1.5" />
         </h3>
         <div className="grid sm:grid-cols-3 gap-4">
           {fixedWindows.map(w => (
             <div key={w.hindiName} className={`p-4 rounded-xl border ${
               w.qualityHindi === 'परिहार्य' ? 'bg-gray-50 border-gray-200' : 'bg-indigo-50 border-indigo-200'}`}>
               <div className="flex items-center justify-between mb-1">
-                <h4 className="font-bold text-gray-900 text-sm">{w.hindiName}</h4>
+                <h4 className="font-bold text-gray-900 text-sm">{w.hindiName}<FieldInfo field="muhurta" className="ml-1.5" /></h4>
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded-full border bg-white border-indigo-200 text-indigo-700">
                   {w.qualityHindi}
                 </span>
@@ -174,7 +175,7 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
       {/* Featured 3 */}
       <div>
         <h3 className="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
-          <Star className="w-5 h-5 text-amber-500" /> आगामी विशेष तिथियाँ
+          <Star className="w-5 h-5 text-amber-500" /> आगामी विशेष तिथियाँ<FieldInfo field="muhurta" className="ml-1.5" />
         </h3>
         <div className="grid md:grid-cols-3 gap-4">
           {featured.map((m, idx) => {
@@ -182,7 +183,7 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
             return (
               <div key={idx} className={`rounded-xl border-2 p-5 flex flex-col gap-3 ${qs.bg} ${qs.border}`}>
                 <div className="flex items-start justify-between gap-2">
-                  <h4 className="font-bold text-gray-900">{m.title}</h4>
+                  <h4 className="font-bold text-gray-900">{m.title}<FieldInfo field="muhurta" className="ml-1.5" /></h4>
                   <span className={`text-xs font-bold px-2 py-0.5 rounded-full border shrink-0 ${qs.border} ${qs.color}`}>{qs.label}</span>
                 </div>
                 <div className="flex items-center gap-2 text-gray-700">
@@ -206,7 +207,7 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
       {/* Rest as table */}
       <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
         <div className="bg-gray-50 px-4 py-3 border-b border-gray-200">
-          <h3 className="font-bold text-gray-800 text-sm">आगामी तिथियाँ (पूर्ण सूची)</h3>
+          <h3 className="font-bold text-gray-800 text-sm">आगामी तिथियाँ (पूर्ण सूची)<FieldInfo field="muhurta" className="ml-1.5" /></h3>
         </div>
         <div className="divide-y divide-gray-100">
           {rest.map((m, idx) => {
@@ -231,14 +232,14 @@ export default function MuhurtaCalculator({ profile }: MuhurtaCalculatorProps) {
         <div className="bg-amber-50 p-5 rounded-xl border border-amber-200">
           <div className="flex items-center gap-2 mb-2">
             <Sun className="w-5 h-5 text-amber-600" />
-            <h3 className="font-bold text-amber-900">{profile.dominantKarma} कर्म का विशेष काल</h3>
+            <h3 className="font-bold text-amber-900">{profile.dominantKarma} कर्म का विशेष काल<FieldInfo field="muhurta" className="ml-1.5" /></h3>
           </div>
           <p className="text-sm text-amber-800 leading-relaxed">
             <strong>शुभ तिथि:</strong> {sadhana.tapasya?.tithi || 'अष्टमी और चतुर्दशी'} — इस तिथि पर {sadhana.tapasya?.anusthana || sadhana.primaryMantra.text} का अनुष्ठान करें।
           </p>
         </div>
         <div className="bg-indigo-50 p-5 rounded-xl border border-indigo-200">
-          <h3 className="font-bold text-indigo-900 mb-2">महायोग</h3>
+          <h3 className="font-bold text-indigo-900 mb-2">महायोग<FieldInfo field="mahayoga" className="ml-1.5" /></h3>
           <p className="text-sm text-indigo-800 leading-relaxed">
             जब {nakshatraHindi} नक्षत्र और अष्टमी एक ही दिन पड़ें — वह दिन महा-अनुष्ठान का दिन है।
             उस दिन {sadhana.primaryMantra.count} × २ बार जाप करें।

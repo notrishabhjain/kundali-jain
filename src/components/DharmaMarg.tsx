@@ -3,6 +3,7 @@ import { Compass, Calendar as CalendarIcon, FileWarning, Route, ShieldCheck, Che
 import { UserProfile } from '../lib/engineFacade';
 import { getKarmaSadhana } from '../data/sadhana';
 import { VRATAS, getVratasByCategory } from '../data/vratas';
+import FieldInfo from './FieldInfo';
 
 interface DharmaMargProps {
   profile: UserProfile;
@@ -79,7 +80,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
           <Compass size={120} />
         </div>
         <h2 className="text-2xl md:text-3xl font-bold text-orange-900 mb-6 border-b border-orange-200 pb-4 relative z-10">
-          आपका आध्यात्मिक मूल्यांकन (निष्पक्ष आकलन)
+          आपका आध्यात्मिक मूल्यांकन (निष्पक्ष आकलन)<FieldInfo field="dominantKarma" className="ml-1.5" />
         </h2>
         <div className="space-y-5 text-gray-800 leading-relaxed text-lg relative z-10">
           <p>
@@ -99,7 +100,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
       {(!part || part === 1) && <section className="bg-white p-6 md:p-10 rounded-2xl border border-gray-200 shadow-sm">
         <div className="flex items-center gap-3 mb-8 border-b border-gray-200 pb-4">
           <Route className="text-amber-600 w-8 h-8" />
-          <h2 className="text-2xl font-bold text-gray-900">१२-माह का आध्यात्मिक मार्ग-नक्शा</h2>
+          <h2 className="text-2xl font-bold text-gray-900">१२-माह का आध्यात्मिक मार्ग-नक्शा<FieldInfo field="dharmaMarg" className="ml-1.5" /></h2>
         </div>
 
         <div className="space-y-4">
@@ -107,7 +108,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
             <div key={q.q} className="border border-gray-200 rounded-xl overflow-hidden">
               {forExport ? (
                 <div className="bg-gray-50 px-6 py-4">
-                  <h3 className="font-bold text-lg text-gray-900">{q.title}</h3>
+                  <h3 className="font-bold text-lg text-gray-900" data-part-of="dharmaMarg">{q.title}</h3>
                   <p className="text-sm text-gray-500 mb-3">उद्देश्य: {q.focus}</p>
                   <div className="space-y-3 bg-white p-4 rounded-lg border border-gray-100">
                     {q.months.map((m, idx) => (
@@ -125,7 +126,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
                     className="w-full bg-gray-50 px-6 py-4 flex justify-between items-center hover:bg-gray-100 transition-colors"
                   >
                     <div className="text-left">
-                      <h3 className="font-bold text-lg text-gray-900">{q.title}</h3>
+                      <h3 className="font-bold text-lg text-gray-900" data-part-of="dharmaMarg">{q.title}</h3>
                       <p className="text-sm text-gray-500">उद्देश्य: {q.focus}</p>
                     </div>
                     {expandedQuarter === q.q ? <ChevronUp className="text-gray-500" /> : <ChevronDown className="text-gray-500" />}
@@ -154,7 +155,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm md:col-span-2 lg:col-span-1">
           <div className="flex items-center gap-3 mb-4 border-b border-gray-100 pb-3">
             <ShieldCheck className="text-emerald-600 w-6 h-6" />
-            <h3 className="text-xl font-bold text-gray-900">१२ श्रावक व्रत विधान</h3>
+            <h3 className="text-xl font-bold text-gray-900">१२ श्रावक व्रत विधान<FieldInfo field="shravakVrat" className="ml-1.5" /></h3>
           </div>
           <p className="text-sm text-gray-600 mb-4">
             स्रोत: तत्त्वार्थसूत्र अ. ७ + रत्नकरंड श्रावकाचार। {sadhana.karmaHindi} शमन हेतु प्रमुख व्रत चिह्नित हैं।
@@ -208,7 +209,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
           <div className="flex items-center gap-3 mb-4 border-b border-gray-100 pb-3">
             <FileWarning className="text-rose-600 w-6 h-6" />
-            <h3 className="text-xl font-bold text-gray-900">प्रायश्चित्त की विधि</h3>
+            <h3 className="text-xl font-bold text-gray-900">प्रायश्चित्त की विधि<FieldInfo field="prayashchitta" className="ml-1.5" /></h3>
           </div>
           <p className="text-sm text-gray-600 mb-4">यदि नियम टूट जाए या कषाय तीव्र हो जाए, तो आत्मा को शल्य-रहित करने की विधि:</p>
           <ul className="space-y-3 text-sm text-gray-700">
@@ -232,7 +233,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm lg:col-span-1 md:col-span-2">
           <div className="flex items-center gap-3 mb-4 border-b border-gray-100 pb-3">
             <CalendarIcon className="text-amber-600 w-6 h-6" />
-            <h3 className="text-xl font-bold text-gray-900">९०-दिवसीय साधना कार्य-योजना</h3>
+            <h3 className="text-xl font-bold text-gray-900">९०-दिवसीय साधना कार्य-योजना<FieldInfo field="tracker" className="ml-1.5" /></h3>
           </div>
           <p className="text-sm text-gray-600 mb-4">तुरंत आरंभ करने योग्य कर्म-निर्जरा अनुष्ठान:</p>
           

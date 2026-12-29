@@ -2,7 +2,7 @@
 source_id: BJ-NCS
 title: Bharatiya Jyotish, Dr. Nemichandra Shastri
 edition: Bharatiya Jnanpith, 9th edition, 1981
-pages: "121-123, 195, 198-202, 254-266, 366, 376-377, 379-385"
+pages: "121-123, 177-181, 195, 198-202, 254-266, 366, 376-377, 379-385"
 topic: judging a bhava, graha in bhava and rashi, Vimshottari and its results, rise of fortune
 retrieved: 2026-12-26
 ---
@@ -10,7 +10,7 @@ retrieved: 2026-12-26
 # Results of the chart
 
 Read from the OCR text of the scanned book on jainqq.org (Bharatiya Jyotish,
-002676). Printed page = scan page minus 17. The author is a Digambar scholar.
+002676). Printed page = scan page minus 17 (minus 18 for pp. 177-200). The author is a Digambar scholar.
 The book collects the common Indian jyotish rules; it does not present them as
 agama, and neither does the app.
 
@@ -56,3 +56,16 @@ as tendencies, and the graha is a sign (nimitta), never a cause.
 
 The period results for Mercury in Libra and Rahu in Capricorn could not be read.
 Both are empty in the data, and the app prints nothing for them.
+
+## Chalit, pp. 177-181
+
+- The first house is centred on the rising degree, the tenth on the meridian degree;
+  the fourth is opposite the tenth.
+- One sixth of the arc from the first to the fourth, added step by step, gives the end
+  of house 1, middle of 2, end of 2, middle of 3, end of 3, middle of 4. What is left of
+  30 degrees after that sixth does the same for houses 4-6. Houses 7-12 are opposite.
+- "चलित चक्र की जन्मपत्री में अत्यावश्यकता रहती है। चलित के बिना ग्रहों के स्थान का ठीक ज्ञान नहीं हो सकता है।" (p. 180)
+- Note on p. 180: a graha on a boundary is weak; before it, it gives the result of the
+  house behind, past it, of the house ahead; the result is full at the middle.
+- Worked example, pp. 178-181: rising 4-23-25-27, tenth 1-24-43-21. `check-chalit`
+  reproduces all 24 middles and boundaries.

@@ -11,7 +11,7 @@ export function readingInput(chart: GrahaChart, dob: string): ReadingInput {
     longitude[g.key as ReadingGraha] = g.siderealLongitude;
     retrograde[g.key as ReadingGraha] = g.retrograde;
   }
-  return { longitude, retrograde, lagna: chart.bhava.lagnaLongitude, ayanamsa: getLahiriAyanamsa(chart.jde), dob };
+  return { longitude, retrograde, lagna: chart.bhava.lagnaLongitude, chalit: chart.bhava.grahaChalit as Record<ReadingGraha, number>, ayanamsa: getLahiriAyanamsa(chart.jde), dob };
 }
 
 const localIso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

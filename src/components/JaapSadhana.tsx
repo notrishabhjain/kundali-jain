@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, BookOpen, Info, CheckCircle2, RotateCcw, MessageCircle } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
 import { getKarmaSadhana } from '../data/sadhana';
+import FieldInfo from './FieldInfo';
 
 interface MantraData {
   id: string;
@@ -154,7 +155,7 @@ function PracticeTimer() {
 
   return (
     <div className="bg-indigo-50 p-6 rounded-2xl border border-indigo-200 shadow-sm text-center flex flex-col items-center justify-center">
-      <h3 className="text-xl font-bold text-indigo-900 mb-2">डिजिटल ध्यान टाइमर</h3>
+      <h3 className="text-xl font-bold text-indigo-900 mb-2">डिजिटल ध्यान टाइमर<FieldInfo field="meditation" className="ml-1.5" /></h3>
       <p className="text-sm text-indigo-700 mb-4">जाप और ध्यान के लिए समय निर्धारित करें।</p>
       <div className="text-4xl font-mono font-bold text-indigo-800 mb-6 bg-white px-6 py-3 rounded-xl border border-indigo-100 shadow-inner">
         {formatTime(seconds)}
@@ -182,7 +183,7 @@ function DigitalMala() {
 
   return (
     <div className="bg-amber-50 p-6 rounded-2xl border border-amber-200 shadow-sm text-center">
-      <h3 className="text-xl font-bold text-amber-900 mb-2">डिजिटल जाप माला (108 मोती)</h3>
+      <h3 className="text-xl font-bold text-amber-900 mb-2">डिजिटल जाप माला (108 मोती)<FieldInfo field="navkarJaap" className="ml-1.5" /></h3>
       <p className="text-sm text-amber-700 mb-6">प्रत्येक जाप के बाद नीचे मोती पर टैप करें।</p>
 
       <div className="mb-8">
@@ -246,7 +247,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
       {(!part || part === 1) && (
         <>
           <div className="mb-6 text-gray-800 leading-relaxed bg-orange-50/50 p-6 rounded-xl border border-orange-100">
-            <h2 className="text-xl font-bold text-orange-900 mb-3">जाप साधना: अध्यात्म विज्ञान</h2>
+            <h2 className="text-xl font-bold text-orange-900 mb-3">जाप साधना: अध्यात्म विज्ञान<FieldInfo field="navkarJaap" className="ml-1.5" /></h2>
             <p>
               जैन दर्शन में जाप केवल शब्दों का उच्चारण नहीं है, बल्कि अपनी चेतना को उन शब्दों के अर्थ-रूप में परिणत करना है।
               जब आप किसी मंत्र का जाप करते हैं, तो ध्वनि-तरंगों से अधिक आपके भावों की विशुद्धि कार्य करती है।{' '}
@@ -263,16 +264,15 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
           {/* Navkar Mantra Card — Full content in one card */}
           <div className="bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-md">
             {/* Header */}
-            <button
-              onClick={() => setIsExpanded(!isExpanded)}
-              className="w-full px-6 py-4 bg-gradient-to-r from-amber-500 to-orange-500 flex justify-between items-center text-left"
+            <div onClick={() => setIsExpanded(!isExpanded)}
+              className="cursor-pointer w-full px-6 py-4 bg-gradient-to-r from-amber-500 to-orange-500 flex justify-between items-center text-left"
             >
               <div>
-                <h3 className="text-2xl font-bold text-white tracking-wide">{navkarMantra.title}</h3>
+                <h3 className="text-2xl font-bold text-white tracking-wide">{navkarMantra.title}<FieldInfo field="navkarJaap" className="ml-1.5" /></h3>
                 <p className="text-amber-100 font-medium">{navkarMantra.subtitle}</p>
               </div>
-              {isExpanded ? <ChevronUp className="text-white w-6 h-6" /> : <ChevronDown className="text-white w-6 h-6" />}
-            </button>
+              <button type="button" className="p-2.5 -m-2.5" aria-label="खोलें या बंद करें" aria-expanded={isExpanded}>{isExpanded ? <ChevronUp className="text-white w-6 h-6" /> : <ChevronDown className="text-white w-6 h-6" />}</button>
+            </div>
 
             {/* Content */}
             {isExpanded && (
@@ -284,7 +284,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
                     <div className="absolute -right-4 -top-4 opacity-5">
                       <BookOpen size={100} />
                     </div>
-                    <h4 className="text-lg font-bold text-amber-900 mb-4 border-b border-amber-200 pb-2">पूर्ण पाठ (प्राकृत)</h4>
+                    <h4 className="text-lg font-bold text-amber-900 mb-4 border-b border-amber-200 pb-2">पूर्ण पाठ (प्राकृत)<FieldInfo field="navkarJaap" className="ml-1.5" /></h4>
                     <div className="text-2xl font-medium text-gray-900 leading-10 font-serif">
                       {navkarMantra.prakritText.map((line, idx) => (
                         <div key={idx} className={line === '' ? 'h-6' : ''}>{line}</div>
@@ -293,7 +293,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
                   </div>
 
                   <div className="bg-orange-50/50 p-6 rounded-xl border border-orange-100/50">
-                    <h4 className="text-lg font-bold text-orange-900 mb-4 border-b border-orange-200 pb-2">रोमन लिपि में</h4>
+                    <h4 className="text-lg font-bold text-orange-900 mb-4 border-b border-orange-200 pb-2">रोमन लिपि में<FieldInfo field="navkarJaap" className="ml-1.5" /></h4>
                     <div className="text-xl text-gray-700 leading-9 font-mono tracking-tight">
                       {navkarMantra.romanization.map((line, idx) => (
                         <div key={idx} className={line === '' ? 'h-4' : ''}>{line}</div>
@@ -305,7 +305,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
                 {/* Quick Hindi Meaning */}
                 <div className="bg-emerald-50 p-5 rounded-xl border-l-4 border-emerald-500">
                   <h4 className="text-base font-bold text-emerald-900 mb-2 flex items-center gap-2">
-                    <MessageCircle className="w-5 h-5" /> सम्पूर्ण मंत्र का हिंदी अर्थ
+                    <MessageCircle className="w-5 h-5" /> सम्पूर्ण मंत्र का हिंदी अर्थ<FieldInfo field="navkarJaap" className="ml-1.5" />
                   </h4>
                   <p className="text-emerald-950 text-lg leading-relaxed">
                     {navkarMantra.fullHindiMeaning}
@@ -316,7 +316,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
                 <div>
                   <h4 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
                     <Info className="text-amber-500" />
-                    {navkarMantra.meaningTitle}
+                    {navkarMantra.meaningTitle}<FieldInfo field="navkarJaap" className="ml-1.5" />
                   </h4>
                   <div className="space-y-6">
                     {navkarMantra.meaningParts.map((mp, idx) => (
@@ -350,7 +350,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
                 {/* Falashruti & Speciality Grid */}
                 <div className="grid md:grid-cols-2 gap-8">
                   <div>
-                    <h4 className="text-lg font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">फलश्रुति (अंतिम चार पंक्तियाँ)</h4>
+                    <h4 className="text-lg font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">फलश्रुति (अंतिम चार पंक्तियाँ)<FieldInfo field="navkarJaap" className="ml-1.5" /></h4>
                     <div className="bg-gray-50 rounded-xl border border-gray-200 p-5 space-y-3">
                       {navkarMantra.falashruti?.map((fala, idx) => (
                         <div key={idx} className="flex flex-col sm:flex-row sm:items-start gap-1 sm:gap-4 border-b border-gray-100 last:border-0 pb-2 last:pb-0">
@@ -362,7 +362,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
                   </div>
 
                   <div>
-                    <h4 className="text-lg font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">जैन दर्शन से विशेषता</h4>
+                    <h4 className="text-lg font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">जैन दर्शन से विशेषता<FieldInfo field="navkarJaap" className="ml-1.5" /></h4>
                     <ul className="space-y-3">
                       {navkarMantra.speciality.map((item, idx) => (
                         <li key={idx} className="flex gap-3 text-gray-700">
@@ -376,7 +376,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
 
                 {/* Practice Instructions */}
                 <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 md:p-8 rounded-xl border border-amber-200">
-                  <h4 className="text-2xl font-bold text-amber-900 mb-6 text-center border-b border-amber-200/50 pb-4">सटीक जाप साधना विधि</h4>
+                  <h4 className="text-2xl font-bold text-amber-900 mb-6 text-center border-b border-amber-200/50 pb-4">सटीक जाप साधना विधि<FieldInfo field="navkarJaap" className="ml-1.5" /></h4>
 
                   <div className="flex flex-wrap gap-4 mb-8 justify-center">
                     <div className="bg-white px-4 py-2 rounded-lg border border-amber-100 shadow-sm text-center">
@@ -395,7 +395,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
 
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
-                      <h5 className="font-bold text-amber-900 mb-4 px-2">दैनिक विधि:</h5>
+                      <h5 className="font-bold text-amber-900 mb-4 px-2">दैनिक विधि:<FieldInfo field="navkarJaap" className="ml-1.5" /></h5>
                       <ul className="space-y-3">
                         {navkarMantra.practice.vidhi.map((step, idx) => (
                           <li key={idx} className="flex gap-3 bg-white/60 p-3 rounded-lg border border-white">
@@ -412,7 +412,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
                       <div className="absolute -top-3 -right-3">
                         <span className="bg-red-700 text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm uppercase tracking-wider animate-pulse">विशेष</span>
                       </div>
-                      <h5 className="text-lg font-bold text-amber-900 mb-3">40-दिन की अखंड साधना</h5>
+                      <h5 className="text-lg font-bold text-amber-900 mb-3">40-दिन की अखंड साधना<FieldInfo field="anushthaan" className="ml-1.5" /></h5>
                       <p className="text-amber-950 font-medium leading-relaxed">
                         {navkarMantra.practice.specialRoutine}
                       </p>
@@ -429,7 +429,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
       <div className="space-y-6">
         {/* Primary karma-specific mantra */}
         <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-6 rounded-xl border border-amber-200 shadow-sm">
-          <h3 className="text-2xl font-bold text-amber-900 mb-1">{profile.dominantKarma} कर्म — विशेष मंत्र साधना</h3>
+          <h3 className="text-2xl font-bold text-amber-900 mb-1">{profile.dominantKarma} कर्म — विशेष मंत्र साधना<FieldInfo field="karmaMantra" className="ml-1.5" /></h3>
           <p className="text-sm text-amber-700 mb-5">आपके प्रबल कर्म की निर्जरा हेतु शास्त्र-सम्मत व्यक्तिगत मंत्र</p>
           <div className="bg-white p-5 rounded-xl border-2 border-amber-300 font-serif text-xl font-bold text-center text-amber-950 mb-4 shadow-inner leading-10">
             {karmaSadhana.primaryMantra.text}
@@ -461,7 +461,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
 
         {/* Secondary stotra */}
         <div className="bg-white p-6 rounded-xl border border-blue-200 shadow-sm">
-          <h3 className="text-xl font-bold text-blue-900 mb-1">{karmaSadhana.secondaryMantra.stotraName}</h3>
+          <h3 className="text-xl font-bold text-blue-900 mb-1">{karmaSadhana.secondaryMantra.stotraName}<FieldInfo field="bhaktamar" className="ml-1.5" /></h3>
           <p className="text-sm text-blue-700 mb-4">{profile.dominantKarma} कर्म शांति हेतु द्वितीय स्तोत्र</p>
           <div className="bg-blue-50 p-5 rounded-lg border border-blue-100 text-center">
             <p className="text-lg font-serif text-gray-800 leading-9 whitespace-pre-line">{karmaSadhana.secondaryMantra.shloka}</p>
@@ -481,7 +481,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
         {/* Dasha-specific mantra */}
         {profile.currentDasha?.lord && profile.currentDasha.lord !== profile.dominantKarmaEn && (
           <div className="bg-white p-6 rounded-xl border border-rose-200 shadow-sm">
-            <h3 className="text-xl font-bold text-rose-900 mb-1">{profile.currentDasha.lord_hindi} दशा — दशा मंत्र</h3>
+            <h3 className="text-xl font-bold text-rose-900 mb-1">{profile.currentDasha.lord_hindi} दशा — दशा मंत्र<FieldInfo field="karmaMantra" className="ml-1.5" /></h3>
             <p className="text-sm text-rose-700 mb-4">वर्तमान दशा की शांति हेतु विशेष साधना</p>
             <div className="bg-rose-50 p-4 rounded-lg border border-rose-100 font-serif text-lg font-bold text-center text-rose-900 mb-3">
               {dashaSadhana.primaryMantra.text}
@@ -498,7 +498,7 @@ export default function JaapSadhana({ profile, part }: JaapSadhanaProps) {
 
         {/* Tirthankar personal mantra */}
         <div className="bg-white p-6 rounded-xl border border-amber-200 bg-gradient-to-br from-amber-50 to-orange-50 shadow-sm">
-          <h3 className="text-xl font-bold text-amber-900 mb-4 text-center">इष्ट तीर्थंकर मंत्र</h3>
+          <h3 className="text-xl font-bold text-amber-900 mb-4 text-center">इष्ट तीर्थंकर मंत्र<FieldInfo field="tirthankarMantra" className="ml-1.5" /></h3>
           <p className="text-sm text-amber-800 mb-4 text-center">जन्म-नक्षत्र ({profile.birthNakshatraHindi || profile.birthNakshatra}) आधारित आपके इष्ट तीर्थंकर:</p>
           <div className="bg-white p-5 rounded-xl border-2 border-amber-300 font-serif text-lg font-bold text-center text-amber-950 mb-3 shadow-inner">
             ॐ ह्रीं श्री {profile.tirthankarAffinity} भगवतो दीक्षा-कल्याणकाय अर्घ्यं निर्वपामि नमः

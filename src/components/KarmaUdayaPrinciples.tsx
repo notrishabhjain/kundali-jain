@@ -2,12 +2,13 @@
 // reader can see which part is āgama and which is this app's arrangement.
 // Source: GKK §127, §155-162, §69-85; Tattvarthasutra 6/10-27
 import { KARMA_UDAYA, KARMA_TIMING_RULES, DASHA_BASIS_HINDI, DASHA_YEARS, getKarmaUdaya } from '../data/karmaUdaya';
+import FieldInfo from './FieldInfo';
 
 export default function KarmaUdayaPrinciples({ lord }: { lord?: string }) {
   const current = lord ? getKarmaUdaya(lord) : undefined;
   return (
     <section className="bg-white p-6 rounded-xl border border-amber-100 shadow-sm space-y-6">
-      <h2 className="text-2xl font-bold text-amber-900 border-b border-amber-100 pb-2">दशा का आधार: कर्म कब और कैसे फलता है</h2>
+      <h2 className="text-2xl font-bold text-amber-900 border-b border-amber-100 pb-2">दशा का आधार: कर्म कब और कैसे फलता है<FieldInfo field="karmaTiming" className="ml-1.5" /></h2>
 
       {current && (
         <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-gray-800 space-y-2">

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, Clock, Target, CalendarDays, ShieldAlert, Zap, CheckCircle2 } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
 import { getKarmaSadhana } from '../data/sadhana';
+import FieldInfo from './FieldInfo';
 
 interface SadhanaPhase {
   days: string;
@@ -116,7 +117,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
   return (
     <div className="space-y-8">
       <div className="mb-6 text-gray-800 leading-relaxed bg-red-50/50 p-6 rounded-xl border border-red-100">
-        <h2 className="text-xl font-bold text-red-900 mb-3">जैन महा-साधना अनुष्ठान</h2>
+        <h2 className="text-xl font-bold text-red-900 mb-3">जैन महा-साधना अनुष्ठान<FieldInfo field="anushthaan" className="ml-1.5" /></h2>
         <p>
           दिगम्बर परंपरा में साधना मोक्ष-मार्ग की ओर त्वरित गति से अग्रसर होने का नाम है। यह उन श्रावकों के लिए है 
           जो अपने प्रचंड कर्म-उदयों (जैसे तीव्र {profile.dominantKarma} या ज्ञानावरणीय) को तोड़ने के लिए दृढ़-संकल्पित हैं। 
@@ -125,16 +126,15 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
       </div>
 
       <div className="bg-white rounded-2xl border border-red-200 overflow-hidden shadow-md">
-        <button 
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="w-full px-6 py-4 bg-gradient-to-r from-red-600 to-rose-600 flex justify-between items-center text-left"
+        <div onClick={() => setIsExpanded(!isExpanded)}
+          className="cursor-pointer w-full px-6 py-4 bg-gradient-to-r from-red-600 to-rose-600 flex justify-between items-center text-left"
         >
           <div>
-            <h3 className="text-2xl font-bold text-white tracking-wide">108-दिन की नवकार मंत्र महा-साधना</h3>
+            <h3 className="text-2xl font-bold text-white tracking-wide">108-दिन की नवकार मंत्र महा-साधना<FieldInfo field="anushthaan" className="ml-1.5" /></h3>
             <p className="text-red-100 font-medium">गहन कर्म-निर्जरा का सघन अनुष्ठान</p>
           </div>
-          {isExpanded ? <ChevronUp className="text-white w-6 h-6" /> : <ChevronDown className="text-white w-6 h-6" />}
-        </button>
+          <button type="button" className="p-2.5 -m-2.5" aria-label="खोलें या बंद करें" aria-expanded={isExpanded}>{isExpanded ? <ChevronUp className="text-white w-6 h-6" /> : <ChevronDown className="text-white w-6 h-6" />}</button>
+        </div>
 
         {isExpanded && (
           <div className="p-6 md:p-8 space-y-10">
@@ -143,7 +143,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-rose-50 p-6 rounded-xl border border-rose-100 flex flex-col items-start">
                 <Target className="w-10 h-10 text-rose-500 mb-3" />
-                <h4 className="text-lg font-bold text-rose-900 mb-2">उद्देश्य एवं महत्व</h4>
+                <h4 className="text-lg font-bold text-rose-900 mb-2">उद्देश्य एवं महत्व<FieldInfo field="anushthaan" className="ml-1.5" /></h4>
                 <p className="text-gray-700 mb-3">
                   यह साधना उन श्रावकों के लिए है जो किसी विशेष कर्म की तीव्र निर्जरा चाहते हैं।
                 </p>
@@ -155,7 +155,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
 
               <div className="bg-orange-50 p-6 rounded-xl border border-orange-100 flex flex-col items-start">
                 <CalendarDays className="w-10 h-10 text-orange-500 mb-3" />
-                <h4 className="text-lg font-bold text-orange-900 mb-2">प्रारंभ की तैयारी</h4>
+                <h4 className="text-lg font-bold text-orange-900 mb-2">प्रारंभ की तैयारी<FieldInfo field="anushthaan" className="ml-1.5" /></h4>
                 <div className="space-y-3 w-full">
                   <div className="flex gap-2">
                     <span className="font-bold text-orange-800 shrink-0">शुभ तिथि:</span>
@@ -173,7 +173,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
             <div>
               <h4 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2 border-b border-gray-200 pb-2">
                 <Clock className="text-red-500" />
-                साधना क्रम
+                साधना क्रम<FieldInfo field="anushthaan" className="ml-1.5" />
               </h4>
               
               <div className="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-red-200 before:via-rose-300 before:to-red-200">
@@ -191,7 +191,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
                         <span className="text-xs font-bold text-gray-400 uppercase">{phase.title}</span>
                       </div>
                       
-                      <h5 className="font-bold text-lg text-gray-900 mb-3">{phase.goal}</h5>
+                      <h5 className="font-bold text-lg text-gray-900 mb-3">{phase.goal}<FieldInfo field="anushthaan" className="ml-1.5" /></h5>
                       
                       <div className="mb-3">
                         <span className="text-xs font-bold text-gray-500 block mb-1 uppercase">जाप/अनुष्ठान</span>
@@ -226,7 +226,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
             <div className="grid md:grid-cols-2 gap-8">
               <div className="bg-gray-50 p-6 rounded-xl border border-gray-200">
                 <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
-                  <ShieldAlert className="text-rose-500" /> आचार-नियम
+                  <ShieldAlert className="text-rose-500" /> आचार-नियम<FieldInfo field="anushthaan" className="ml-1.5" />
                 </h4>
                 <ul className="space-y-3">
                   {[
@@ -247,7 +247,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
 
               <div className="bg-emerald-50 p-6 rounded-xl border border-emerald-100">
                 <h4 className="text-lg font-bold text-emerald-900 mb-4 flex items-center gap-2">
-                  <Zap className="text-emerald-500" /> प्रगति के संकेत
+                  <Zap className="text-emerald-500" /> प्रगति के संकेत<FieldInfo field="anushthaan" className="ml-1.5" />
                 </h4>
                 <p className="text-sm text-emerald-800 mb-4 font-medium">
                   ये जैन परंपरा में वर्णित ज्ञानावरणीय और मोहनीय कर्म के क्षयोपशम के प्रत्यक्ष संकेत हैं:
@@ -276,7 +276,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
       {/* Dynamic Tantra Content */}
       <div className="grid sm:grid-cols-2 gap-6">
         <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm md:col-span-2">
-          <h3 className="font-bold text-xl text-gray-900 mb-4 border-b border-gray-100 pb-2">पंच परमेष्ठी ध्यान (गहन अंतर्दृष्टि साधना)</h3>
+          <h3 className="font-bold text-xl text-gray-900 mb-4 border-b border-gray-100 pb-2">पंच परमेष्ठी ध्यान (गहन अंतर्दृष्टि साधना)<FieldInfo field="meditation" className="ml-1.5" /></h3>
           <p className="text-sm text-gray-700 mb-6">जैन ध्यान-पद्धति (पदस्थ ध्यान) में पंच परमेष्ठी के वर्ण (रंग) और उनके गुणों का ध्यान अतीव फलदायी है:</p>
           
           <div className="grid md:grid-cols-2 gap-4">
@@ -307,7 +307,7 @@ export default function TantraSadhana({ profile }: TantraSadhanaProps) {
           </div>
         </div>
         <div className="bg-red-50 p-5 rounded-xl border border-red-200">
-          <h3 className="font-bold text-red-900 mb-2">४०-दिन {sadhana.karmaHindi}-विशिष्ट अनुष्ठान</h3>
+          <h3 className="font-bold text-red-900 mb-2">४०-दिन {sadhana.karmaHindi}-विशिष्ट अनुष्ठान<FieldInfo field="anushthaan" className="ml-1.5" /></h3>
           <p className="text-sm text-red-800 mb-3">{sadhana.dailyManifestation}</p>
           <ul className="text-xs text-red-900 space-y-2 list-disc pl-4">
             <li><strong>मुख्य मंत्र:</strong> {sadhana.primaryMantra.text} — {sadhana.primaryMantra.count} बार ({sadhana.primaryMantra.timing}), {sadhana.primaryMantra.maala} माला।</li>

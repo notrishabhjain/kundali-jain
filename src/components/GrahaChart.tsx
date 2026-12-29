@@ -61,25 +61,27 @@ export default function GrahaChart({ profile }: { profile: UserProfile }) {
         ग्रह ज्योतिषी देव हैं और निमित्त हैं, कारण नहीं। वे पहले से बँधे कर्म के उदय-काल का संकेत देते हैं। उनसे निकला फल “जीवन के क्षेत्र” में कारण सहित लिखा है। रत्न का कोई विधान नहीं है।
       </p>
 
-      <table className="w-full text-sm">
+      <table className="w-full text-xs min-[380px]:text-[13px] sm:text-sm">
         <thead>
           <tr className="text-left text-gray-600 border-b border-gray-300">
-            <th className="py-2 pr-2">ग्रह</th>
-            <th className="py-2 pr-2">राशि, अंश</th>
-            <th className="py-2 pr-2">नक्षत्र, पाद</th>
-            <th className="py-2">भाव</th>
+            <th className="py-2 pr-1 sm:pr-2">ग्रह</th>
+            <th className="py-2 pr-1 sm:pr-2">राशि, अंश</th>
+            <th className="py-2 pr-1 sm:pr-2">नक्षत्र, पाद</th>
+            <th className="py-2 pr-1 sm:pr-2">भाव</th>
+            <th className="py-2">चलित <FieldInfo field="chalit" /></th>
           </tr>
         </thead>
         <tbody>
           {grahas.map((g) => (
             <tr key={g.key} className="border-b border-gray-200 last:border-0">
-              <td className="py-2 pr-2 font-bold text-gray-900">
+              <td className="py-2 pr-1 sm:pr-2 font-bold text-gray-900">
                 <span>{GRAHA_HINDI[g.key]}</span>
                 {g.retrograde && g.key !== 'Rahu' && g.key !== 'Ketu' && <span className="block text-xs font-normal">वक्री</span>}
               </td>
-              <td className="py-2 pr-2"><span>{RASHI_HINDI[g.rashiIndex]}</span> <span className="whitespace-nowrap">{dms(g.degreeInRashi)}</span></td>
-              <td className="py-2 pr-2"><span>{NAKSHATRA_HINDI[g.nakshatraIndex]}</span> <span>{g.pada}{g.padaConfident ? '' : ' ≈'}</span></td>
-              <td className="py-2">{bhava.grahaBhava[g.key]}</td>
+              <td className="py-2 pr-1 sm:pr-2"><span>{RASHI_HINDI[g.rashiIndex]}</span> <span className="whitespace-nowrap">{dms(g.degreeInRashi)}</span></td>
+              <td className="py-2 pr-1 sm:pr-2"><span>{NAKSHATRA_HINDI[g.nakshatraIndex]}</span> <span>{g.pada}{g.padaConfident ? '' : ' ≈'}</span></td>
+              <td className="py-2 pr-1 sm:pr-2">{bhava.grahaBhava[g.key]}</td>
+              <td className={`py-2 ${bhava.grahaChalit[g.key] !== bhava.grahaBhava[g.key] ? 'font-bold text-amber-900' : ''}`}>{bhava.grahaChalit[g.key]}</td>
             </tr>
           ))}
         </tbody>

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ChevronDown, ChevronUp, CircleDot, Info, CheckCircle2, Star } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
 import { getKarmaSadhana } from '../data/sadhana';
+import FieldInfo from './FieldInfo';
 
 interface YantraData {
   id: string;
@@ -175,7 +176,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
       {(!part || part === 1) && (
         <>
           <div className="mb-6 text-gray-800 leading-relaxed bg-orange-50/50 p-6 rounded-xl border border-orange-100">
-        <h2 className="text-xl font-bold text-orange-900 mb-3">यंत्र साधना: ध्यान का आलम्बन</h2>
+        <h2 className="text-xl font-bold text-orange-900 mb-3">यंत्र साधना: ध्यान का आलम्बन<FieldInfo field="yantra" className="ml-1.5" /></h2>
         <p>
           जैन धर्म में यंत्र कोई तांत्रिक जादू-टोना नहीं है। यह आध्यात्मिक शक्तियों की ज्यामितीय संरचना है। 
           यंत्र में प्रतिष्ठित परमेष्ठी और गुण आपके अंतरंग गुणों को जागृत करने के लिए एक आलंबन का कार्य करते हैं। 
@@ -184,16 +185,15 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
       </div>
 
       <div className="bg-white rounded-2xl border border-amber-200 overflow-hidden shadow-md">
-        <button 
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="w-full px-6 py-4 bg-gradient-to-r from-amber-600 to-orange-600 flex justify-between items-center text-left"
+        <div onClick={() => setIsExpanded(!isExpanded)}
+          className="cursor-pointer w-full px-6 py-4 bg-gradient-to-r from-amber-600 to-orange-600 flex justify-between items-center text-left"
         >
           <div>
-            <h3 className="text-2xl font-bold text-white tracking-wide">{siddhachakraYantra.title}</h3>
+            <h3 className="text-2xl font-bold text-white tracking-wide">{siddhachakraYantra.title}<FieldInfo field="yantra" className="ml-1.5" /></h3>
             <p className="text-amber-100 font-medium">{siddhachakraYantra.subtitle}</p>
           </div>
-          {isExpanded ? <ChevronUp className="text-white w-6 h-6" /> : <ChevronDown className="text-white w-6 h-6" />}
-        </button>
+          <button type="button" className="p-2.5 -m-2.5" aria-label="खोलें या बंद करें" aria-expanded={isExpanded}>{isExpanded ? <ChevronUp className="text-white w-6 h-6" /> : <ChevronDown className="text-white w-6 h-6" />}</button>
+        </div>
 
         {isExpanded && (
           <div className="p-6 md:p-8 space-y-10">
@@ -205,7 +205,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
                   <div className="absolute -right-4 -top-4 opacity-5">
                     <CircleDot size={100} />
                   </div>
-                  <h4 className="text-lg font-bold text-amber-900 mb-2 border-b border-amber-200 pb-2">{struct.name}</h4>
+                  <h4 className="text-lg font-bold text-amber-900 mb-2 border-b border-amber-200 pb-2">{struct.name}<FieldInfo field="yantra" className="ml-1.5" /></h4>
                   <p className="text-amber-700 text-sm font-medium mb-4">{struct.description}</p>
                   <ul className="space-y-2">
                     {struct.items.map((item, i) => (
@@ -223,7 +223,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
             <div>
               <h4 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-2">
                 <Info className="text-amber-500" /> 
-                नव-पद एवं कर्म-निर्जरा
+                नव-पद एवं कर्म-निर्जरा<FieldInfo field="yantra" className="ml-1.5" />
               </h4>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {siddhachakraYantra.karmaConnections.map((conn, idx) => (
@@ -248,7 +248,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
             {part === 2 && (
               <div className="w-full px-6 py-4 bg-gradient-to-r from-amber-600 to-orange-600 flex justify-between items-center text-left">
                 <div>
-                  <h3 className="text-2xl font-bold text-white tracking-wide">{siddhachakraYantra.title} (क्रमशः)</h3>
+                  <h3 className="text-2xl font-bold text-white tracking-wide">{siddhachakraYantra.title} (क्रमशः)<FieldInfo field="yantra" className="ml-1.5" /></h3>
                 </div>
               </div>
             )}
@@ -257,7 +257,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
                 {/* Pratishtha Procedure */}
             <div className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
               <div className="bg-gray-50 px-6 py-4 border-b border-gray-200">
-                <h4 className="text-xl font-bold text-amber-900">प्रतिष्ठा विधि</h4>
+                <h4 className="text-xl font-bold text-amber-900">प्रतिष्ठा विधि<FieldInfo field="yantra" className="ml-1.5" /></h4>
               </div>
               <div className="p-6">
                 <div className="flex flex-wrap gap-4 mb-6">
@@ -277,7 +277,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
                         {idx + 1}
                       </div>
                       <div className="flex-1 pb-4 border-b border-gray-100 last:border-0 last:pb-0">
-                        <h5 className="font-bold text-gray-900">{step.name}</h5>
+                        <h5 data-part-of="puja" className="font-bold text-gray-900">{step.name}</h5>
                         <p className="text-gray-700 mt-1">{step.action}</p>
                         {step.mantra && (
                           <div className="mt-2 bg-orange-50/50 p-2 rounded border border-orange-100 font-medium text-orange-800 text-sm">
@@ -294,7 +294,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
             {/* Daily Puja & Sadhana Plan */}
             <div className="grid md:grid-cols-2 gap-8">
               <div>
-                <h4 className="text-xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">नित्य पूजा विधि</h4>
+                <h4 className="text-xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">नित्य पूजा विधि<FieldInfo field="puja" className="ml-1.5" /></h4>
                 <div className="bg-gradient-to-br from-white to-amber-50/30 p-5 rounded-xl border border-gray-200 h-full">
                   <div className="mb-4 inline-block bg-white px-3 py-1 rounded-full border border-gray-200 text-xs font-bold text-amber-700 uppercase">
                     अवधि: {siddhachakraYantra.dailyPuja.duration}
@@ -314,9 +314,9 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
               </div>
 
               <div>
-                <h4 className="text-xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">90-दिन / 9-दिन विशेष साधना</h4>
+                <h4 className="text-xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">90-दिन / 9-दिन विशेष साधना<FieldInfo field="anushthaan" className="ml-1.5" /></h4>
                 <div className="bg-gradient-to-br from-amber-50 to-orange-50 p-5 rounded-xl border border-amber-200 h-full">
-                  <h5 className="font-bold text-amber-900 mb-2">{siddhachakraYantra.sadhanaPlan.title}</h5>
+                  <h5 className="font-bold text-amber-900 mb-2">{siddhachakraYantra.sadhanaPlan.title}<FieldInfo field="anushthaan" className="ml-1.5" /></h5>
                   <p className="text-sm text-amber-800 mb-4 font-medium">{siddhachakraYantra.sadhanaPlan.timing}</p>
                   
                   <div className="bg-white p-3 rounded-lg border border-amber-100 mb-4 text-gray-800 text-sm">
@@ -349,7 +349,7 @@ export default function YantraSadhana({ profile, part }: YantraSadhanaProps) {
           {/* Karma-specific yantra from sadhana data */}
           <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-xl border border-amber-200 overflow-hidden shadow-sm">
             <div className="bg-amber-600 px-6 py-4">
-              <h4 className="text-xl font-bold text-white">आपका व्यक्तिगत कर्म-यंत्र: {karmaSadhana.yantra.name}</h4>
+              <h4 className="text-xl font-bold text-white">आपका व्यक्तिगत कर्म-यंत्र: {karmaSadhana.yantra.name}<FieldInfo field="yantra" className="ml-1.5" /></h4>
               <p className="text-amber-100 text-sm mt-1">{profile.dominantKarma} कर्म की निर्जरा हेतु विशेष यंत्र</p>
             </div>
             <div className="p-6 grid sm:grid-cols-2 gap-5">

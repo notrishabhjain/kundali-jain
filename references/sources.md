@@ -49,6 +49,7 @@ in `src/engine/*` and `android/.../domain/engine/*` must trace back to a citatio
 | JJPP | Jain Jyotish: Pragati aur Parampara | `127GOAH0K64WS7Q-0Nd1IzLZ6i8iaw8MO` | 1.7 MB | scanned | doctrinal frame of Jain jyotish tradition |
 | JSS | Jyotish Sar Sangrah (Manuscript, Ram Narayan Paliyar) | `1mk9NH07yIFCdOK0KpfRP5kZkZFuP9U72` | 110 MB | scanned | classical jyotish synthesis |
 | BJ-NCS | Bharatiya Jyotish, Dr. Nemichandra Shastri, Bharatiya Jnanpith, 9th ed. 1981 (text on jainqq.org, 002676) | not in Drive | n/a | OCR text | direct readings: bhava, graha, Vimshottari; see `references/extracted/BJ-NCS__graha_bhava_dasha_phala.md` |
+| PD-VSS | Phaladeepika, Mantreswara, tr. V. Subrahmanya Sastri, 1950 (text on wisdomlib.org). **Vedic; comparison only** | not in Drive | n/a | OCR text, not proofread | the Vedic column of the comparison screen; see `references/extracted/PD-VSS__phaladeepika_rules.md` |
 | BJ-NCS-1 | Bharatiya Jyotish — Nemi Chandra Shastri (33 MB ed.) | `1GvUo4QOmSRPzyMgNVeoxAbTrUZZSipyb` | 33 MB | scanned | tirthankar nakshatras, kalyanak data, jain calendar |
 | BJ-NCS-2 | Bharatiya Jyotish — Nemi Chandra Shastri (46 MB ed.) | `1nMrD9hoaX-Acd2KCnrBh-_jhb0XlG1NJ` | 46 MB | scanned | same, alt. edition |
 

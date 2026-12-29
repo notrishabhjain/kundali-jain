@@ -3,6 +3,7 @@
 import { NAVAGRAHA_VIDHAN, NAVAGRAHA_STEPS, NAVAGRAHA_FRAME, NAVAGRAHA_JAAP_COUNT } from '../data/navagrahaVidhan';
 import { grahasOnLagnaOrRashi } from '../lib/navagrahaGochar';
 import { UserProfile } from '../lib/engineFacade';
+import FieldInfo from './FieldInfo';
 
 const hi = (n: number) => n.toLocaleString('hi-IN-u-nu-deva');
 
@@ -17,7 +18,7 @@ export default function NavagrahaVidhan({ profile }: { profile: UserProfile }) {
   return (
     <section className="bg-white rounded-xl border border-blue-200 p-6 space-y-6">
       <div>
-        <h3 className="text-xl font-bold text-blue-900">नवग्रह विधान (चौबीस जिनेन्द्र की पूजा)</h3>
+        <h3 className="text-xl font-bold text-blue-900">नवग्रह विधान (चौबीस जिनेन्द्र की पूजा)<FieldInfo field="navagraha" className="ml-1.5" /></h3>
         <p className="text-sm text-gray-700 mt-2">{NAVAGRAHA_FRAME.nimitta}</p>
       </div>
 

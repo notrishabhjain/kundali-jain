@@ -6,6 +6,7 @@ const mainTabs = readFileSync('src/components/Kundali.tsx', 'utf8');
 const groups: Array<{ ui: string; pdf: string }> = [
   { ui: 'वर्तमान', pdf: 'वर्तमान' },
   { ui: 'कुण्डली', pdf: 'जन्म-नक्षत्र विश्लेषण' },
+  { ui: 'वैदिक से तुलना', pdf: 'वैदिक पद्धति से तुलना' },
   { ui: 'कर्म', pdf: 'कर्म मण्डला' },
   { ui: 'उपाय', pdf: 'दैनिक चर्या एवं जाप' },
   { ui: 'धर्म मार्ग', pdf: 'धर्ममार्ग भाग १' },

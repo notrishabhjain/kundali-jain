@@ -20,6 +20,8 @@
     "check:android-doctrine": "tsx scripts/gen-android-doctrine.ts --check",
     "check:calendar": "tsx scripts/check-calendar.ts",
     "check:readings": "tsx scripts/check-readings.ts",
+    "check:chalit": "tsx scripts/check-chalit.ts",
+    "check:sources": "tsx scripts/check-sources.ts",
     "check:ui": "tsx scripts/check-ui.ts",
     "check:english": "tsx scripts/check-english.ts",
     "check:doctrine": "tsx scripts/check-doctrine.ts",
