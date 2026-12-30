@@ -14,8 +14,8 @@
 // None of those is carried over, and an entry whose source line holds nothing
 // else is left empty. The grahas stay nimitta: they indicate, they do not cause.
 
-export interface Bi { hi: string; en: string }
-const b = (hi: string, en: string): Bi => ({ hi, en });
+import { b, type Bi } from './bi';
+export type { Bi };
 
 export const GRAHA_KEYS = ['Surya', 'Chandra', 'Mangal', 'Budha', 'Guru', 'Shukra', 'Shani', 'Rahu', 'Ketu'] as const;
 export type ReadingGraha = (typeof GRAHA_KEYS)[number];
@@ -341,7 +341,7 @@ const DASHA_ROWS: Record<ReadingGraha, string> = {
 धन, यश और प्रतिष्ठा|money, a good name and standing|अचानक झंझट|sudden complications
 ||आर्थिक कष्ट और विरोधियों से हानि|money trouble and loss through rivals
 यश, प्रतिष्ठा और ऊँचा पद|a good name, standing and a high position||
-||||
+||आर्थिक संकट|a money crisis
 धन-लाभ|gain of money||
 थोड़ा लाभ|small gains|विरोध और झगड़ा|opposition and quarrels`,
   Ketu: `धन और यश|money and a good name||

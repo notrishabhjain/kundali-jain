@@ -37,7 +37,7 @@ export default function DharmaMarg({ profile, forExport, part }: DharmaMargProps
       months: [
         { m: 'माह १', desc: `${sadhana.pratahNiyam} का दृढ़ संकल्प। रात्रि-भोजन और अभक्ष्य-भक्षण का सर्वथा त्याग।` },
         { m: 'माह २', desc: `दैनिक स्वाध्याय का प्रारंभ (१५ मिनट)। ${sadhana.primaryMantra.text} का ${sadhana.primaryMantra.count} बार नियमित जाप।` },
-        { m: 'माह ३', desc: `${profile.dominantKarma} कर्म की निर्जरा हेतु सप्ताह में एक दिन ${sadhana.tapasya.anusthana} या एकासन।` }
+        { m: 'माह ३', desc: `हर अष्टमी या चतुर्दशी को शक्ति अनुसार एकासन।` }
       ]
     },
     {

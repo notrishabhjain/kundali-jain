@@ -10,8 +10,9 @@
 // The rule was tested against both published Digambar calendars, not assumed:
 // it gives every usable date, where a plain sunrise rule misses the start of
 // Dashalakshana 2026 and Mahavira Janma Kalyanaka 2026. check-calendar enforces it.
-// [REQUIRES_RESEARCH] the verse that states the six-ghati rule; no catalogued
-// text has been read for it.
+// The text of the rule: Pratishtha Pradip p. 17 (six ghati from sunrise, and the
+// first day when it falls twice) and pp. 232-233, quoting Acharya Simhanandi's
+// Vrata Tithi Nirnaya: "कुन्दकुन्दाद्युपदेशात् रस (६) घटिका ग्राह्या कार्या".
 //
 // A birth tithi, or the tithi running now, is a different question and stays
 // with getJainPanchang and getAnchoredTithi.

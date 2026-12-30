@@ -9,7 +9,7 @@ import type { UserProfile } from '../lib/engineFacade';
 import { getReading, readingInput } from '../lib/reading';
 import { compareChart, type AreaRow, type Comparison, type Match, type PeriodRow } from '../lib/vedicEngine';
 import { GRAHA_NAME, type Bi, type PlacementReading } from '../data/jyotishReadings';
-import { bj, dashaPage, grahaInBhavaPage, pd, type SourceLink } from '../data/sources';
+import { bj, dashaPage, grahaInBhavaPage, pd, PD_COPY, type SourceLink } from '../data/sources';
 import FieldInfo, { PageLink } from './FieldInfo';
 import { VerdictChip } from './LifeReadings';
 
@@ -56,6 +56,7 @@ const verse = (ref: string) => {
 interface CalcRow { name: Bi; match: Match; jain: Bi; vedic: Bi; note?: Bi }
 function calcRows(c: Comparison): CalcRow[] {
   const moved = c.shifts.map((s) => ({ hi: `${GRAHA_NAME[s.graha].hi} ${s.whole} से ${s.chalit}`, en: `${GRAHA_NAME[s.graha].en} ${s.whole} to ${s.chalit}` }));
+  const low = c.strength.filter((x) => x.total < x.least).map((x) => x.graha);
   return [
     { name: b('ग्रहों की स्थिति, राशि और लग्न', 'Positions, rashis and rising sign'), match: 'same',
       jain: b('खगोल-गणना और लाहिड़ी अयनांश', 'Astronomy with the Lahiri ayanamsa'), vedic: b('वही गणना', 'The same calculation'),
@@ -65,19 +66,31 @@ function calcRows(c: Comparison): CalcRow[] {
     { name: b('दृष्टि', 'Aspects'), match: 'same',
       jain: b('सब सातवें को; मंगल ४, ८; गुरु ५, ९; शनि ३, १० को भी', 'All see the seventh; Mars also 4 and 8, Jupiter 5 and 9, Saturn 3 and 10'), vedic: b('पूर्ण दृष्टि के वही नियम', 'The same rules for full sight') },
     { name: b('ग्रहों की मैत्री', 'Friendship of the grahas'), match: c.sameFriendship ? 'same' : 'partly',
-      jain: b('नैसर्गिक तालिका; पुस्तक तात्कालिक मैत्री भी सिखाती है, पर इस ऐप का फल केवल नैसर्गिक से है', 'The natural table. The book also teaches temporary friendship, but this app’s reading uses the natural one only'), vedic: b('वही नैसर्गिक तालिका; यहाँ तात्कालिक मैत्री भी जोड़ी गई है', 'The same natural table; temporary friendship is added here') },
+      jain: b('स्वामी की राशि नैसर्गिक तालिका से; छह बलों में नैसर्गिक और तात्कालिक, दोनों', 'The natural table for the lord’s sign; natural and temporary together in the six strengths'), vedic: b('वही नैसर्गिक तालिका; स्वामी की राशि में भी तात्कालिक मैत्री जुड़ती है', 'The same natural table; temporary friendship counts for the lord’s sign too') },
     { name: b('शुभ और पाप ग्रह', 'Benefics and malefics'), match: 'partly',
-      jain: b('चन्द्र और बुध शुभ गिने गए हैं', 'The Moon and Mercury are counted as benefic'), vedic: b('घटता चन्द्र और पाप ग्रह के साथ बैठा बुध पाप गिना जाता है', 'A waning Moon, and Mercury with a malefic, count as malefic'),
-      note: c.waningMoon ? b('आपके जन्म पर चन्द्र घट रहा था, इसलिए यह अन्तर आप पर लागू है।', 'The Moon was waning at your birth, so this difference applies to you.') : b('आपके जन्म पर चन्द्र बढ़ रहा था, इसलिए चन्द्र दोनों में शुभ है।', 'The Moon was waxing at your birth, so it is benefic in both.') },
+      jain: b('चन्द्र शुक्ल 10 से कृष्ण 5 तक शुभ; पाप ग्रह के साथ बैठा बुध पाप', 'The Moon is benefic from bright 10 to dark 5; Mercury with a malefic is malefic'), vedic: b('बढ़ता चन्द्र शुभ, घटता पाप; पाप ग्रह के साथ बैठा बुध पाप', 'A waxing Moon is benefic and a waning one malefic; Mercury with a malefic is malefic'),
+      note: c.moonDiffers ? b('आपके जन्म का चन्द्र एक पुस्तक में शुभ और दूसरी में पाप है, इसलिए यह अन्तर आप पर लागू है।', 'The Moon at your birth is benefic in one book and malefic in the other, so this difference applies to you.') : b('आपके जन्म का चन्द्र दोनों पुस्तकों में एक ही गिना जाता है।', 'Both books count the Moon at your birth the same way.') },
     { name: b('वक्री ग्रह', 'Retrograde grahas'), match: 'different',
       jain: b('पढ़े गए पृष्ठों में वक्री से भाव का निर्णय नहीं बदलता; केवल दशा में फल का समय बदलता है', 'In the pages read, it does not change the verdict on a house, only the timing within a period'), vedic: b('वक्री ग्रह उच्च के समान फल देता है', 'A retrograde graha gives the results of exaltation') },
     { name: b('भाव की सीमा (चलित)', 'House boundaries (chalit)'), match: 'same',
-      jain: b('चलित आवश्यक है; सीमा पार का ग्रह अगले भाव में गिना जाता है', 'The chalit is needed; a graha past the boundary counts in the next house'), vedic: b('भाव के मध्य में पूरा फल, दूर होने पर कम', 'Full results at the middle of a house, less further away'),
+      jain: b('चलित के बिना ग्रह का भाव ठीक ज्ञात नहीं होता; सारा फल चलित से है', 'A graha’s house is not rightly known without the chalit; every reading uses it'), vedic: b('भाव के मध्य में पूरा फल, सन्धि पर कुछ नहीं', 'Full results at the middle of a house, none at the edge'),
       note: moved.length
-        ? b(`दोनों पुस्तकें चलित मानती हैं, पर इस ऐप का मुख्य फल पूरी राशि को एक भाव मानता है। आपकी कुण्डली में चलित से ये भाव बदलते हैं: ${moved.map((m) => m.hi).join(', ')}।`, `Both books use the chalit, but this app’s main reading takes each rashi as one whole house. In your chart the chalit moves: ${moved.map((m) => m.en).join(', ')}.`)
-        : b('दोनों पुस्तकें चलित मानती हैं। इस ऐप का मुख्य फल पूरी राशि को एक भाव मानता है, और आपकी कुण्डली में दोनों से भाव एक ही आते हैं।', 'Both books use the chalit. This app’s main reading takes each rashi as one whole house, and in your chart both give the same houses.') },
+        ? b(`आपकी कुण्डली में चलित से ये भाव बदलते हैं: ${moved.map((m) => m.hi).join(', ')}।`, `In your chart the chalit moves: ${moved.map((m) => m.en).join(', ')}.`)
+        : b('आपकी कुण्डली में हर ग्रह राशि और चलित, दोनों से एक ही भाव में है।', 'In your chart every graha is in the same house by rashi and by chalit.') },
+    { name: b('छह बल', 'The six strengths'), match: 'partly',
+      jain: b('जोड़ 3 से कम निर्बल, 6 से अधिक पूर्ण बलवान; सब ग्रहों के लिए एक', 'Below 3 is weak and above 6 is fully strong, for every graha alike'), vedic: b('हर ग्रह का अपना न्यूनतम जोड़ है', 'Each graha has its own least sum'),
+      note: b(`वैदिक न्यूनतम से कम: ${low.map((g) => GRAHA_NAME[g].hi).join(', ') || 'कोई नहीं'}। जोड़ दोनों ओर एक ही गणना से है।`, `Below the Vedic least: ${low.map((g) => GRAHA_NAME[g].en).join(', ') || 'none'}. The sum is the same calculation on both sides.`) },
+    { name: b('अस्त ग्रह', 'Combust grahas'), match: 'same',
+      jain: b('अस्त स्वामी से उसके भाव का फल घटता है', 'A combust lord lessens the results of its house'), vedic: b('अस्त ग्रह नीच के समान फल देता है', 'A combust graha gives results like one in debility'),
+      note: b(`आपकी कुण्डली में अस्त: ${c.combust.map((g) => GRAHA_NAME[g].hi).join(', ') || 'कोई नहीं'}। अस्त के अंश दोनों पुस्तकों में नहीं हैं; वे सूर्यसिद्धान्त से हैं।`, `Combust in your chart: ${c.combust.map((g) => GRAHA_NAME[g].en).join(', ') || 'none'}. Neither book gives the degrees; they are from the Surya Siddhanta.`) },
+    { name: b('नवांश और वर्गोत्तम', 'Navamsha and vargottama'), match: 'same',
+      jain: b('राशि और नवांश एक हों तो ग्रह बलवान', 'A graha with the same sign in both is strong'), vedic: b('वर्गोत्तम ग्रह अपनी राशि के समान फल देता है', 'A vargottama graha gives the results of its own sign'),
+      note: b(`आपकी कुण्डली में वर्गोत्तम: ${c.vargottama.map((g) => GRAHA_NAME[g].hi).join(', ') || 'कोई नहीं'}।`, `Vargottama in your chart: ${c.vargottama.map((g) => GRAHA_NAME[g].en).join(', ') || 'none'}.`) },
+    { name: b('अष्टकवर्ग', 'Ashtakavarga'), match: 'none',
+      jain: b('पुस्तक के पढ़े गए पृष्ठों में भाव का निर्णय इससे नहीं होता', 'In the pages read, a house is not judged by it'), vedic: b('हर राशि के अंक; 30 से अधिक शुभ, 25 से कम कष्ट', 'Points for each rashi; more than 30 is good, fewer than 25 shows trouble') },
     { name: b('नक्षत्र', 'Stars'), match: 'partly',
-      jain: b('फल के लिए २७ बराबर नक्षत्र; आगम में अभिजित सहित २८ असमान नक्षत्र', '27 equal stars for the reading; the agama counts 28 unequal stars with Abhijit'), vedic: b('२७ बराबर नक्षत्र', '27 equal stars') },
+      jain: b('फल के लिए २७ बराबर नक्षत्र; आगम में अभिजित सहित २८ असमान नक्षत्र', '27 equal stars for the reading; the agama counts 28 unequal stars with Abhijit'), vedic: b('२७ बराबर नक्षत्र', '27 equal stars'),
+      note: b('आगम के असमान नक्षत्र “कुण्डली” में अलग से दिखाए गए हैं।', 'The unequal stars of the agama are shown separately under “Chart”.') },
     { name: b('आठ कर्मों की दशा', 'Eight-karma sequence'), match: 'different',
       jain: b('कर्मों की स्थिति के अनुपात से; यह इस ऐप की रचना है, पुस्तक की नहीं', 'By the proportion of the karmas’ duration; this is the app’s own, not the book’s'), vedic: b('ऐसी कोई दशा नहीं', 'No such sequence') },
   ];
@@ -130,7 +143,17 @@ function Period({ title, row, rashi }: { title: Bi; row: PeriodRow; rashi: numbe
       <div className="flex items-center justify-between gap-3"><h3 className="font-bold text-gray-900" data-no-translate="">{tb(title)}: {tb(GRAHA_NAME[row.graha])}<FieldInfo field="compareDasha" className="ml-1" /></h3><MatchChip match={row.match} /></div>
       <Pair>
         <Side side="jain"><Lines r={row.jain} />{page(dashaPage(row.graha, rashi))}</Side>
-        <Side side="vedic"><Lines r={row.vedic} />{verse(`19.${row.verses}`)}</Side>
+        <Side side="vedic">
+          <Lines r={row.vedic} />
+          {verse(`19.${row.verses}`)}
+          {(row.helps.length > 0 || row.harms.length > 0) && (
+            <p className="mt-1 text-sm" data-no-translate="">
+              {row.helps.length > 0 && tb(b(`इस काल में बढ़ने वाले क्षेत्र: ${row.helps.map((x) => x.hi).join('; ')}। `, `Areas that grow in this period: ${row.helps.map((x) => x.en).join('; ')}. `))}
+              {row.harms.length > 0 && tb(b(`दबाव वाले क्षेत्र: ${row.harms.map((x) => x.hi).join('; ')}। `, `Areas under strain: ${row.harms.map((x) => x.en).join('; ')}. `))}
+              {verse('15.7')}
+            </p>
+          )}
+        </Side>
       </Pair>
     </div>
   );
@@ -195,7 +218,7 @@ export default function VedicComparison({ profile, forExport }: { profile: UserP
 
       <section className="card">
         <h2 className="card-title">बारह क्षेत्रों का निर्णय<FieldInfo field="compareArea" className="ml-1.5" /></h2>
-        <p className="muted">दोनों ओर हर नियम का एक अंक है। वैदिक पक्ष में तात्कालिक मैत्री, वक्री ग्रह और कारक भी गिने गए हैं।</p>
+        <p className="muted">दोनों ओर हर नियम का एक अंक है। वैदिक पक्ष में तात्कालिक मैत्री, वक्री और वर्गोत्तम ग्रह, कारक, घिराव और अष्टकवर्ग भी गिने गए हैं।</p>
         <ul className="divide-y divide-gray-200">{c.areas.map((r) => <Area key={r.house} row={r} forExport={forExport} />)}</ul>
       </section>
 
@@ -210,9 +233,12 @@ export default function VedicComparison({ profile, forExport }: { profile: UserP
               </div>
               <Pair>
                 <Side side="jain"><Lines r={g.jain} />{page(grahaInBhavaPage(g.graha, g.house))}</Side>
-                <Side side="vedic"><Lines r={g.vedic} />{verse(`8.${g.verses}`)}</Side>
+                <Side side="vedic">
+                  <Lines r={g.vedic} />
+                  {g.points !== null && <p className="text-sm text-gray-800" data-no-translate="">{tb(b(`अपने अष्टकवर्ग में इस राशि के 8 में ${g.points} अंक: ${g.points > 4 ? 'अनुकूल' : g.points < 4 ? 'प्रतिकूल' : 'साधारण'}`, `${g.points} of 8 points for this rashi in its own ashtakavarga: ${g.points > 4 ? 'favourable' : g.points < 4 ? 'unfavourable' : 'ordinary'}`))} {verse('23.10-11')}</p>}
+                  {g.graha === 'Surya' && g.house <= 6 ? <PageLink link={PD_COPY}>{tb(b('श्लोक 8.1-3, दूसरी प्रति', 'verses 8.1-3, second copy'))}</PageLink> : verse(`8.${g.verses}`)}
+                </Side>
               </Pair>
-              {g.graha === 'Surya' && g.house <= 6 && <p className="mt-2 text-sm text-gray-700" data-no-translate="">{tb(b('फलदीपिका की उपलब्ध प्रति में सूर्य के भाव १ से ६ वाला पन्ना नहीं है।', 'The available copy of Phaladeepika is missing the leaf with the Sun in houses 1 to 6.'))}</p>}
             </li>
           ))}
         </ul>

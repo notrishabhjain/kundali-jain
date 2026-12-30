@@ -64,7 +64,6 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
   const dynamicKarmas: KarmaPetalData[] = calculateKarmaProfile(
     profile.dominantKarmaEn,
     profile.currentDasha?.lord || 'Guru',
-    profile.gunasthana || 4
   ).map(k => ({
     id: k.id,
     name: k.karmaHindi,

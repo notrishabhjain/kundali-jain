@@ -15,7 +15,8 @@ data class Milan(val rows: List<MilanRow>, val sharedSadhana: List<String>)
  *
  * It gives no score. The earlier one added up eleven weights that no source gives,
  * five of them for a gunasthana no chart can show, and called the sum the couple's
- * "karma compatibility". [REQUIRES_RESEARCH] a Digambar source for grading a match.
+ * "karma compatibility". BJ-NCS pp. 456-466 does grade a match by gunas, but for
+ * marriage alone; this screen compares what two people can practise.
  */
 object MilanEngine {
     fun compare(a: UserProfile, b: UserProfile): Milan {

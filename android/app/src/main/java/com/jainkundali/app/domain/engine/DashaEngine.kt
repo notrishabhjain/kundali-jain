@@ -16,61 +16,10 @@ import kotlin.math.*
  * smallest (GKK §192), and a cycle of 120 years, the greatest lifespan as the fifth ara
  * opens (TLP-1 ch. 4).
  * This app's own arrangement: dividing a life among the karmas, half a year per
- * koḍākoḍī sāgara, and nakshatra-index mod 8 choosing the start. [REQUIRES_RESEARCH]
+ * koḍākoḍī sāgara, and nakshatra-index mod 8 choosing the start. No text states these.
  * All eight karmas are in udaya together; a period names what to work on.
  */
 object DashaEngine {
-
-    // ── LAYER 3: Pancham Kāla position modifier ─────────────────────────────────────────────
-    // Source: MP-§D2 L3 — about 2,550 of the 21,000 years of the fifth ara have passed.
-    const val PANCHAM_KAAL_TOTAL_YEARS = 21000
-    const val PANCHAM_KAAL_ELAPSED_YEARS = 2550
-    const val PANCHAM_KAAL_MAX_GUNASTHANA = 4
-
-    /** Fraction of the 5th Ara already elapsed (≈ 0.121). Source: MP-§D2 L3. */
-    fun panchamKaalPosition(): Double =
-        PANCHAM_KAAL_ELAPSED_YEARS.toDouble() / PANCHAM_KAAL_TOTAL_YEARS
-
-    // ── LAYER 2: Tithi Pravāh (monthly tithi cycle vs. birth tithi) ─────────────────────────
-    // Source: MP-§D2 L2 — karma PEAK days are the birth tithi and the 5th and 10th tithi from
-    // it; karma NIRJARĀ days are the 6th, 11th and 16th tithi from it (offsets within the
-    // 30-tithi lunar month).
-
-    enum class TithiPravahStatus { KARMA_PEAK, NIRJARA, SAMANYA }
-
-    data class TithiPravah(
-        val status: TithiPravahStatus,
-        // 0..29 — how many tithis today is ahead of the birth tithi in the lunar month.
-        val offsetFromBirthTithi: Int,
-        val detail: String
-    )
-
-    /**
-     * Layer-2 status for today. [birthTithi] and [todayTithi] are 1..30 lunar-month tithi
-     * numbers; returns SAMANYA when either is unknown (0). Source: MP-§D2 L2.
-     */
-    fun tithiPravah(birthTithi: Int, todayTithi: Int): TithiPravah {
-        if (birthTithi !in 1..30 || todayTithi !in 1..30) {
-            return TithiPravah(TithiPravahStatus.SAMANYA, -1, "तिथि-प्रवाह की गणना उपलब्ध नहीं है।")
-        }
-        val offset = ((todayTithi - birthTithi) % 30 + 30) % 30
-        return when (offset) {
-            // Source: MP-§D2 L2 — birth tithi, 5th and 10th from it = karma peak days.
-            0, 5, 10 -> TithiPravah(
-                TithiPravahStatus.KARMA_PEAK, offset,
-                "आज की तिथि आपकी जन्म-तिथि से $offset स्थान पर है — आपके मासिक क्रम में संयम-स्मरण का दिन (यह क्रम इस ऐप का संकलन है)। आज कषाय पर विशेष सजगता रखें।"
-            )
-            // Source: MP-§D2 L2 — 6th, 11th and 16th from birth tithi = karma nirjarā days.
-            6, 11, 16 -> TithiPravah(
-                TithiPravahStatus.NIRJARA, offset,
-                "आज की तिथि आपकी जन्म-तिथि से $offset स्थान पर है — आपके मासिक क्रम में तप-स्मरण का दिन (यह क्रम इस ऐप का संकलन है)। आज यथाशक्ति एकाशन या स्वाध्याय करें।"
-            )
-            else -> TithiPravah(
-                TithiPravahStatus.SAMANYA, offset,
-                "आज की तिथि आपकी जन्म-तिथि से $offset स्थान पर है — सामान्य प्रवाह। नित्य-नियम निरंतर रखें।"
-            )
-        }
-    }
 
     val JAIN_DASHA_ORDER: List<String> = KARMA_UDAYA.map { it.key }
 

@@ -9,8 +9,9 @@
 //   SANKALITA (this app's arrangement) that a person's years are divided among
 //           the karmas at all, the scale of half a year per koḍākoḍī sāgara,
 //           and the birth-nakshatra choosing where the cycle begins. No
-//           Digambar text consulted so far states any of these three.
-//           [REQUIRES_RESEARCH] a text that assigns nakshatras to karmas.
+//           Digambar text states any of these three. Looked for in JainKosh
+//           (नक्षत्र, कर्म, दशा, उदय), the Encyclopedia of Jainism, the
+//           Bhadrabahu Samhita, Bharatiya Jyotish and the Trilokasara.
 //
 // Source: GKK §127 (sthiti), §155-162 (ābādhā, niṣeka), §192-193 (shares),
 //         §21 (similes), §69-85 (nokarma)

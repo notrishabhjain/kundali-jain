@@ -31,21 +31,21 @@ export default function KarmaUdayaPrinciples({ lord }: { lord?: string }) {
       </ol>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-sm min-w-[520px]">
+        <table className="w-full text-xs sm:text-sm break-words">
           <thead>
             <tr className="text-left text-gray-600 border-b border-amber-200">
-              <th className="py-2 pr-3">कर्म</th>
-              <th className="py-2 pr-3">उत्कृष्ट स्थिति</th>
-              <th className="py-2 pr-3">उसकी आबाधा</th>
+              <th className="py-2 pr-2 sm:pr-3">कर्म</th>
+              <th className="py-2 pr-2 sm:pr-3">उत्कृष्ट स्थिति</th>
+              <th className="py-2 pr-2 sm:pr-3">उसकी आबाधा</th>
               <th className="py-2">दशा-वर्ष</th>
             </tr>
           </thead>
           <tbody>
             {KARMA_UDAYA.map((k) => (
               <tr key={k.key} className={`border-b border-gray-100 ${k.key === lord ? 'bg-amber-50 font-bold' : ''}`}>
-                <td className="py-1.5 pr-3">{k.hindi}</td>
-                <td className="py-1.5 pr-3">{k.sthitiHindi}</td>
-                <td className="py-1.5 pr-3">{k.abadhaHindi}</td>
+                <td className="py-1.5 pr-2 sm:pr-3 [overflow-wrap:anywhere] min-w-16">{k.hindi}</td>
+                <td className="py-1.5 pr-2 sm:pr-3">{k.sthitiHindi}</td>
+                <td className="py-1.5 pr-2 sm:pr-3">{k.abadhaHindi}</td>
                 <td className="py-1.5">{DASHA_YEARS[k.key].toLocaleString('hi-IN-u-nu-deva')}</td>
               </tr>
             ))}

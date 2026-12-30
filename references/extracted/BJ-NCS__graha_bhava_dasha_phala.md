@@ -54,8 +54,10 @@ as tendencies, and the graha is a sign (nimitta), never a cause.
 
 ## Gaps in the scan
 
-The period results for Mercury in Libra and Rahu in Capricorn could not be read.
-Both are empty in the data, and the app prints nothing for them.
+p. 381 (scan 398) runs from Virgo straight to Scorpio in the period of Mercury, so Libra has no
+result; it is empty in the data. For Rahu in Capricorn, p. 382 (scan 399), the scan splits the line:
+"मकर का राहु हो तो सिर में रोग," goes on further down with "वातरोग, आर्थिक संकट". Only the money
+trouble is used; disease is left out as everywhere.
 
 ## Chalit, pp. 177-181
 

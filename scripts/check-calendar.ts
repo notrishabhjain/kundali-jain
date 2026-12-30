@@ -67,9 +67,9 @@ for (const f of JAIN_ANNUAL_FESTIVALS) {
 }
 fail(new Set(JAIN_ANNUAL_FESTIVALS.map((f) => f.key)).size === JAIN_ANNUAL_FESTIVALS.length, 'duplicate parva key');
 const A = 'android/app/src/main/java/com/jainkundali/app/domain/';
-for (const file of ['src/data/sadhana.ts', 'src/data/jainFestivals.ts', 'src/data/liturgicalStotras.ts', 'src/components/VratCalendar.tsx',
+for (const file of ['src/data/sadhana.ts', 'src/data/jainFestivals.ts', 'src/data/practice.ts', 'src/data/bhaktamar.ts', 'src/lib/muhurtaEngine.ts', 'src/components/VratCalendar.tsx',
   'src/components/ViseshPujas.tsx', 'src/components/YantraSadhana.tsx', 'src/components/SadhanaDashboard.tsx', 'src/components/TirthaYatra.tsx',
-  `${A}data/SadhanaData.kt`, `${A}data/MantraData.kt`, `${A}data/SourcedCalendar.kt`, `${A}engine/CalendarEngine.kt`]) {
+  `${A}data/SourcedSadhana.kt`, `${A}data/MantraData.kt`, `${A}data/SourcedCalendar.kt`, `${A}engine/CalendarEngine.kt`]) {
   readFileSync(file, 'utf8').split('\n').forEach((line, i) => {
     if (/^\s*(\/\/|\*)/.test(line)) return;
     fail(!NOT_DIGAMBAR.test(line), `${file}:${i + 1} names a Svetambara observance: ${line.trim().slice(0, 80)}`);

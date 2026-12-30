@@ -41,7 +41,7 @@ export function resolveSource(field: string): ResolvedSource | null {
 
 const BASIS_STYLE: Record<Basis, string> = {
   ganita: 'bg-sky-100 text-sky-900', agama: 'bg-emerald-100 text-emerald-900', grantha: 'bg-indigo-100 text-indigo-900',
-  sankalita: 'bg-amber-100 text-amber-900', shesh: 'bg-rose-100 text-rose-900',
+  sankalita: 'bg-amber-100 text-amber-900',
 };
 export function BasisChip({ basis }: { basis: Basis }) {
   return <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-semibold ${BASIS_STYLE[basis]}`} data-no-translate="">{tb(BASIS[basis].name)}</span>;

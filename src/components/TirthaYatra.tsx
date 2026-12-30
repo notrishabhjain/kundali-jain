@@ -10,6 +10,7 @@ const KARMA_EN_TO_HI: Record<string, string> = {
   Darshanavaraniya: 'दर्शनावरणीय',
   Vedaniya:         'वेदनीय',
   Mohaniya:         'मोहनीय',
+  'Charitra Mohaniya': 'चारित्र मोहनीय',
   Ayushya:          'आयुष्य',
   Naam:             'नाम',
   Gotra:            'गोत्र',

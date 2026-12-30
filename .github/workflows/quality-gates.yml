@@ -99,6 +99,9 @@ jobs:
       - name: House boundaries (chalit)
         run: npm run check:chalit
 
+      - name: Six strengths and divisional charts
+        run: npm run check:strength
+
       - name: Sources guard
         run: npm run check:sources
 

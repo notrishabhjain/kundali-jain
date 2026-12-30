@@ -8,21 +8,17 @@ import kotlin.math.floor
  * Jain Cosmological and Astrological Framework
  *
  * Sources (see references/sources.md):
- *  - Panch Samvay (Five-fold Causality): Tattvarthasutra ch. 5 + Research Report §1.
- *  - Planetary → karma mapping: Research Report §1 (karma-graha table).
- *    [REQUIRES_RESEARCH] verse-level OCR from Bhadrabahu Samhita pending.
- *  - Jain sidereal geometry: Surya Prajnapti (SP-1) + Jambudvipa Prajnapti (JP-1);
- *    distilled in Research Report §3-§4.
- *  - 28 nakshatra model with unequal muhurta spans: SP-1 ch. 3;
- *    Research Report §4 (Sidereal Geometry table).
- *  - Bhadrabahu Samhita transit rules: BDS-1; Research Report §5.
- *    [REQUIRES_RESEARCH] full BDS-1 OCR pending.
+ *  - Panch Samvay: JainKosh नियति, समवाय.
+ *  - What a graha indicates: BJ-NCS pp. 249-252. Setting a karma beside it is this
+ *    app's own reading; BDS introduction p. 19 has the grahas give notice, not results.
+ *  - 28 nakshatras with unequal spans: TLP-1 7.470-472, Trilokasara 398-400.
+ *  - Heights of the jyotish world: TLP-1 7.36-108.
  */
 
 // ─── Panch Samvay (Five-fold Causality Matrix) ───────────────────────────────
 // Governs all worldly occurrences. The kundali engine treats the first four vectors
 // as a fixed coordinate system; Pursharth (free will) is the open interface for remedies.
-// Source: Tattvarthasutra ch. 5 + Research Report §1.
+// Source: JainKosh नियति, समवाय
 data class PanchSamvayVector(
     val name: String,
     val hindiName: String,
@@ -38,13 +34,13 @@ val PANCH_SAMVAY = listOf(
     ),
     PanchSamvayVector(
         name = "Swabhav", hindiName = "स्वभाव",
-        description = "Intrinsic disposition of the soul — nakshatra nature, gunasthana level.",
+        description = "A person's own nature, read from the birth star and rashi.",
         engineRole = "Fixed input: nakshatra nature classification, birth karma type."
     ),
     PanchSamvayVector(
         name = "Purakrit", hindiName = "पूरकृत",
         description = "Feedback loops from past karmic acquisitions — 8 karmas in Udaya/Satta/Nirjara state.",
-        engineRole = "Fixed input: dominant karma, karma intensity scores from KarmaEngine."
+        engineRole = "Fixed input: the karma to attend to, from KarmaEngine."
     ),
     PanchSamvayVector(
         name = "Niyati", hindiName = "नियति",
@@ -58,9 +54,10 @@ val PANCH_SAMVAY = listOf(
     )
 )
 
-// ─── Planetary → Karma Mapping ────────────────────────────────────────────────
-// Planets are Nimitta Gyana (indicative science), NOT causal agents.
-// Source: Research Report §1 + [REQUIRES_RESEARCH] BDS-1.
+// ─── Graha → karma pairing ────────────────────────────────────────────────────
+// What each graha indicates is Source: BJ-NCS pp. 249-251. Its link to a karma is
+// this app's own applied reading; no text read pairs them. Same table as
+// src/data/jainCosmology.ts.
 data class GrahaKarmaMapping(
     val graha: String,
     val grahaHindi: String,
@@ -71,35 +68,37 @@ data class GrahaKarmaMapping(
 
 val GRAHA_KARMA_MAPPINGS = listOf(
     GrahaKarmaMapping("Mercury", "बुध", "Gyanavaraniya", "ज्ञानावरणीय",
-        "बुध की पीड़ा — ज्ञानावरणीय कर्म का सूचक; बुद्धि, स्मृति, वाणी में बाधा"),
+        "बुध से विद्या, विवेक और वाणी देखी जाती है। ज्ञान ढकने वाला कर्म यहीं दिखता है: याद न रहना या बात न समझा पाना।"),
     GrahaKarmaMapping("Jupiter", "बृहस्पति", "Gyanavaraniya", "ज्ञानावरणीय",
-        "बृहस्पति की पीड़ा — श्रुत-ज्ञान और गुरु-भक्ति में बाधा का सूचक"),
+        "गुरु से बुद्धि और ज्ञान देखा जाता है। ज्ञान ढकने वाला कर्म यहाँ शास्त्र और गुरु से दूरी के रूप में दिखता है।"),
     GrahaKarmaMapping("Sun", "सूर्य", "Darshanavaraniya", "दर्शनावरणीय",
-        "सूर्य की पीड़ा — दर्शनावरणीय कर्म का सूचक"),
-    GrahaKarmaMapping("Moon", "चन्द्र", "Darshanavaraniya", "दर्शनावरणीय",
-        "चन्द्र की पीड़ा — दर्शन-बाधा और वेदनीय (सुख-दुःख) दोनों का सूचक"),
+        "सूर्य से नेत्र और आत्मा का विचार होता है। दर्शन ढकने वाला कर्म यहाँ आलस्य, नींद और अनदेखी के रूप में दिखता है।"),
+    GrahaKarmaMapping("Moon", "चन्द्र", "Vedaniya", "वेदनीय",
+        "चन्द्र से मन और चित्त की दशा देखी जाती है। वेदनीय कर्म यहाँ मन के सुख-दुःख के रूप में दिखता है।"),
     GrahaKarmaMapping("Venus", "शुक्र", "Mohaniya", "मोहनीय",
-        "शुक्र की पीड़ा — मोहनीय कर्म (कषाय, आसक्ति, कलह) का सूचक"),
+        "शुक्र से सांसारिक सुख और इच्छा देखी जाती है। मोहनीय कर्म यहाँ वस्तु और सम्बन्ध के लगाव के रूप में दिखता है।"),
     GrahaKarmaMapping("Mars", "मंगल", "Mohaniya", "मोहनीय",
-        "मंगल की पीड़ा — चारित्र-मोहनीय, क्रोध-कषाय का तीव्र सूचक"),
+        "मंगल उत्तेजना और तृष्णा का सूचक है। मोहनीय कर्म यहाँ क्रोध और उतावलेपन के रूप में दिखता है।"),
     GrahaKarmaMapping("Saturn", "शनि", "Antaraya", "अंतराय",
-        "शनि की पीड़ा — अंतराय कर्म (लाभ-दान-भोग-उपभोग-वीर्य-अंतराय) का सूचक"),
-    GrahaKarmaMapping("Moon (Transit)", "चन्द्र (गोचर)", "Vedaniya", "वेदनीय",
-        "गोचर चन्द्र — वेदनीय कर्म के उदय-काल का सूचक; सुख-दुःख का ज्वार"),
+        "शनि से विपत्ति और शारीरिक बल देखा जाता है। अन्तराय कर्म यहाँ देर, रुकावट और थकान के रूप में दिखता है।"),
+    GrahaKarmaMapping("Rahu", "राहु", "Antaraya", "अंतराय",
+        "राहु जिस स्थान में हो उसकी उन्नति रोकता है, ऐसा पुस्तक कहती है। अन्तराय कर्म भी लाभ और प्रयत्न में रुकावट से पहचाना जाता है।"),
+    GrahaKarmaMapping("Ketu", "केतु", "Vedaniya", "वेदनीय",
+        "केतु से भूख जैसे कष्ट देखे जाते हैं। वेदनीय कर्म का असाता रूप यहाँ शरीर की असुविधा में दिखता है।"),
     GrahaKarmaMapping("Ascendant (Lagna)", "लग्न", "Naam", "नाम",
-        "लग्न-दुर्बलता — नाम कर्म का शरीर-रचना पक्ष, रूप-सम्बन्धी चिंताओं का सूचक"),
-    GrahaKarmaMapping("Sun (9th/10th)", "सूर्य (नवम/दशम)", "Gotra", "गोत्र",
-        "नवम-दशम सूर्य-पीड़ा — गोत्र कर्म, कुल-प्रतिष्ठा और सामाजिक स्थान का सूचक"),
+        "लग्न से शरीर और रूप देखा जाता है। शरीर की रचना नाम कर्म का कार्य है; यह अपने रूप की चिन्ता के रूप में दिखता है।"),
+    GrahaKarmaMapping("Sun (10th house)", "सूर्य (दशम भाव)", "Gotra", "गोत्र",
+        "दसवें भाव से मान-प्रतिष्ठा देखी जाती है और सूर्य उसका एक कारक है। गोत्र कर्म यहाँ पद के अभिमान या हीनता के रूप में दिखता है।"),
     GrahaKarmaMapping("Saturn (longevity)", "शनि (आयु-कारक)", "Ayushya", "आयुष्य",
-        "शनि की स्थिति — आयुष्य कर्म के चिन्तन का सूचक; इससे आयु की लम्बाई नहीं जानी जाती")
+        "पुस्तक शनि से आयु का विचार करती है। यह ऐप आयु की लम्बाई नहीं बताता; यह समय का सदुपयोग करने का स्मरण है।")
 )
 
 // ─── Jain Sidereal Geometry — Nakshatra Span Classes ─────────────────────────
-// Source: Surya Prajnapti (SP-1) + Research Report §3-§4.
-// Total zodiacal circumference: 819 + 11/67 muhurtas ≈ 819.164179 muhurtas.
-// Verification: (1 × 9+11/67) + (6 × 15) + (6 × 45) + (15 × 30) = 819 + 11/67 ✓
+// Source: TLP-1 7.470-472; Trilokasara 398-400.
+// Total zodiacal circumference: 819 + 27/67 muhurtas ≈ 819.402985 muhurtas.
+// Verification: (1 × 9+27/67) + (6 × 15) + (6 × 45) + (15 × 30) = 819 + 27/67 ✓
 
-const val JAIN_ZODIAC_TOTAL_MUHURTAS = 819.0 + 11.0 / 67.0
+const val JAIN_ZODIAC_TOTAL_MUHURTAS = 819.0 + 27.0 / 67.0
 
 data class JainNakshatraSpan(
     val name: String,
@@ -139,17 +138,21 @@ val JAIN_NAKSHATRAS_ORDERED = listOf(
     JainNakshatraSpan("Mula",             "standard_span", 30.0, 13, 12),
     JainNakshatraSpan("Poorvashadha",     "standard_span", 30.0, 13, 12),
     JainNakshatraSpan("Uttarashadha",     "long_span",     45.0, 20, 3),
-    JainNakshatraSpan("Abhijit",          "abhijit",       9.0 + 11.0 / 67.0, 4, 6)
+    JainNakshatraSpan("Abhijit",          "abhijit",       9.0 + 27.0 / 67.0, 4, 6)
 )
 
 // ─── Coordinate Transformation: Standard Longitude → Jain Zodiac ─────────────
-// Source: Research Report §4 algorithm + SP-1.
+// Counted from Ashwini, where sidereal longitude begins. Setting the spans against
+// a longitude is this app's own step.
+private val FROM_ASHWINI = JAIN_NAKSHATRAS_ORDERED.indexOfFirst { it.name == "Ashwini" }
+    .let { JAIN_NAKSHATRAS_ORDERED.drop(it) + JAIN_NAKSHATRAS_ORDERED.take(it) }
+
 fun calculateJainZodiacProjection(standardLongitude: Double): JainZodiacProjection {
     val normalized = ((standardLongitude % 360.0) + 360.0) % 360.0
     val gradMuhurtas = normalized / 360.0 * JAIN_ZODIAC_TOTAL_MUHURTAS
 
     var accumulated = 0.0
-    for (n in JAIN_NAKSHATRAS_ORDERED) {
+    for (n in FROM_ASHWINI) {
         val end = accumulated + n.zodiacStretchMuhurtas
         if (gradMuhurtas >= accumulated && gradMuhurtas < end) {
             return JainZodiacProjection(
@@ -161,18 +164,16 @@ fun calculateJainZodiacProjection(standardLongitude: Double): JainZodiacProjecti
         }
         accumulated = end
     }
-    val last = JAIN_NAKSHATRAS_ORDERED.last()
+    val last = FROM_ASHWINI.last()
     return JainZodiacProjection(gradMuhurtas, last.name, 0.0, last.spanClass)
 }
 
 // ─── Ishtakaal Calculation ────────────────────────────────────────────────────
 // Elapsed time from the APPARENT astronomical sunrise (Meeus Ch. 15 — see
 // SunriseEngine) to the precise birth moment.
-// Source: PARITY-REPORT-2026 §"Precise Ishtakaal Conversion" (primary; supersedes
-// the earlier RESEARCH-REPORT-2025 Ucchvasa/Stoka/Lava hierarchy).
-//
-// Unit hierarchy: 1 Ghati = 24 min = 60 Palas; 1 Pala = 24 s = 60 Vipalas (Prāṇas);
-// 1 Prāṇa = 7 Stokas; 1 Stoka = 7 Lavas; 1 Lava = innumerable Āvalis.
+// Source: BJ-NCS p. 128 (units), pp. 146-147 (rules).
+// The agama's units: 7 ucchvasa = 1 stoka, 7 stoka = 1 lava, 77 lava = 1 muhurta.
+// Source: JainKosh गणित, table of time
 fun calculateIshtakaal(birthTimeHHMM: String, sunriseTimeHHMM: String): IshtakaalResult {
     fun toDecimalHours(hhmm: String): Double {
         val parts = hhmm.split(":").mapNotNull { it.toDoubleOrNull() }
@@ -191,159 +192,16 @@ fun calculateIshtakaal(birthTimeHHMM: String, sunriseTimeHHMM: String): Ishtakaa
     val v = floor(((ishtakaalGhatis - g) * 60.0 - p) * 60.0).toInt()
     val equivalentMuhurtas = ishtakaalGhatis / 2.0
 
-    // Sub-Vipala: fractional Vipala → Stokas (×7) → Lavas (×7).
-    val vipalaFrac = ((ishtakaalGhatis - g) * 60.0 - p) * 60.0 - v
-    val stokas = floor(vipalaFrac * 7.0).toInt()
-    val lavas = floor((vipalaFrac * 7.0 - stokas) * 7.0).toInt()
+    val inStoka = floor(equivalentMuhurtas * 539.0 + 1e-9).toInt()
 
     return IshtakaalResult(
         ghatis = g,
         palas = p,
         vipalas = v,
         equivalentMuhurtas = Math.round(equivalentMuhurtas * 100.0) / 100.0,
-        stokaMicro = stokas,
-        lavaMicro = lavas,
+        muhurtas = inStoka / 539,
+        lavas = (inStoka % 539) / 7,
+        stokas = inStoka % 7,
         formatted = "$g घटी $p पल $v विपल (${Math.round(equivalentMuhurtas * 10.0) / 10.0} मुहूर्त)"
     )
-}
-
-// ─── Bhaktamar Stotra Remedial Matrix ────────────────────────────────────────
-// Source: Research Report §5-§7 + BKT-1 (Manatunga Acharya's 48-verse hymn).
-// [REQUIRES_RESEARCH] Full BKT-1 verse OCR pending.
-data class BhaktamarShloka(
-    val shlokaNumber: Int,
-    val name: String,
-    val targetKarma: List<String>,
-    val targetAffliction: String,
-    val sanskritVerse: String,
-    val riddhiMantra: String,
-    val remedialMantra: String,
-    val repetitionShloka: Int,
-    val repetitionRiddhi: Int,
-    val repetitionMantra: Int,
-    val direction: String,
-    val timeWindow: String,
-    val somaticProtocol: String,
-    val dietaryRestrictions: String,
-    val timelineDays: Int,
-    val karmaConnection: String
-)
-
-val BHAKTAMAR_SHLOKAS = listOf(
-    BhaktamarShloka(3, "जिन-दर्शन श्लोक",
-        listOf("Darshanavaraniya"),
-        "जिन-दर्शन में मन न लगना, दर्शनावरणीय कर्म का चिन्तन",
-        "बुद्ध्या विनापि विबुधाचित-पाद-पीठ! स्तोतुं समुद्यतमति विगतत्रपोऽहम्।",
-        "ॐ ह्रीं अहं णमो परमोहिजणाणं",
-        "ॐ ह्रीं श्रीं क्लीं सिद्धेभ्यो बुद्धेभ्यः सर्व सिद्धि दायकेभ्यो नमः स्वाहा",
-        27, 108, 108, "उत्तर-पूर्व (ईशान कोण)", "प्रातः ४:०० से ७:०० बजे",
-        "शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है, उपचार नहीं; रोग में चिकित्सक के पास जाएँ और दवा न रोकें।",
-        "सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें", 21,
-        "दर्शनावरणीय कर्म के क्षयोपशम की भावना के साथ पाठ।"),
-
-    BhaktamarShloka(5, "जिन-भक्ति श्लोक",
-        listOf("Darshanavaraniya", "Vedaniya"),
-        "शरीर-कष्ट में समता रखने में कठिनाई",
-        "सोऽहं तथापि तव भक्तिवशान्मुनीश! कर्त्तुं स्तवं विगतशक्तिरपि प्रवृत्तः।",
-        "ॐ ह्रीं अहं णमो अणंतोहिजणाणं",
-        "ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः",
-        21, 108, 108, "पूर्व", "सायंकाल सूर्यास्त के बाद",
-        "शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है, उपचार नहीं; रोग में चिकित्सक के पास जाएँ और दवा न रोकें।",
-        "सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें", 40,
-        "असाता वेदनीय के उदय में समता का अभ्यास।"),
-
-    BhaktamarShloka(6, "बुद्धि-विकास श्लोक",
-        listOf("Gyanavaraniya"),
-        "बुद्धि-मंदता, स्मृति-दोष, ज्ञानावरणीय कर्म (बुध-बृहस्पति पीड़ा)",
-        "अल्पश्रुतं श्रुतवतां परिहासधाम, त्वद्भक्तिरेव मुखरीकुरुते बलान्माम्।",
-        "ॐ ह्रीं अहं णमो लोगस्सुज्जोअगराणं",
-        "ॐ ह्रीं श्रीं क्लीं सरस्वत्यै नमः स्वाहा",
-        27, 108, 108, "उत्तर-पूर्व (ईशान कोण)", "प्रातः ४:०० से ७:०० बजे",
-        "शास्त्र-ग्रंथ के सामने बैठ कर साधना करें। जाप के बाद १० मिनट स्वाध्याय अनिवार्य।",
-        "मीठा भोजन; तामसिक पदार्थों का त्याग; ब्रह्मचर्य का पालन", 40,
-        "ज्ञानावरणीय कर्म का मति-ज्ञानावरण पक्ष — स्पष्ट समझ की भावना।"),
-
-    BhaktamarShloka(12, "घर में सामंजस्य श्लोक",
-        listOf("Mohaniya", "Charitra Mohaniya"),
-        "वैवाहिक कलह, पारिवारिक विघटन, मोहनीय कर्म (शुक्र-मंगल पीड़ा)",
-        "यैः शान्तरागरुचिभिः परमाणुभिस्त्वं, निर्मापितस्त्रिभुवनैक-ललाम-भूत!",
-        "ॐ ह्रीं अहं णमो णिव्वाणगमणस्स",
-        "ॐ ह्रीं श्रीं क्लीं पार्श्वनाथाय नमः स्वाहा",
-        12, 108, 108, "पूर्व", "शुक्रवार को प्रातःकाल",
-        "दम्पती साथ में या अलग-अलग (पर एक ही समय पर) यह जाप करें। पार्श्वनाथ की प्रतिमा के सामने फूल अर्पित करें।",
-        "शक्ति अनुसार एकासन; मांस-मदिरा का सम्पूर्ण त्याग", 21,
-        "मोहनीय कर्म का चारित्र-मोहनीय पक्ष — क्रोध, मान, माया, लोभ को शान्त करने और एक-दूसरे से मृदु बोलने का अभ्यास।"),
-
-    BhaktamarShloka(17, "वेदना में समता श्लोक",
-        listOf("Vedaniya"),
-        "शरीर-कष्ट में खिन्नता, असाता वेदनीय का चिन्तन",
-        "नास्तं कदाचिदुपयासि न राहुगम्यः, स्पष्टीकरोषि सहसा युगपज्जगन्ति।",
-        "ॐ ह्रीं अहं णमो सव्वसाहूणं",
-        "ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः",
-        17, 108, 108, "उत्तर", "प्रातः ५:०० से ७:०० बजे",
-        "शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है, उपचार नहीं; रोग में चिकित्सक के पास जाएँ और दवा न रोकें।",
-        "हल्का सुपाच्य भोजन; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें", 21,
-        "असाता वेदनीय के उदय में समता। यह भक्ति है, उपचार नहीं।"),
-
-    BhaktamarShloka(18, "मानसिक-शान्ति श्लोक",
-        listOf("Mohaniya"),
-        "मानसिक अशान्ति, भ्रम-दर्शन, बाधक विचार, द्वादश-भाव का दबाव",
-        "नित्योदयं दलितमोहमहान्धकारं, गम्यं न राहुवदनस्य न वारिदानाम्।",
-        "ॐ ह्रीं अहं णमो अरहंताणं",
-        "ॐ ह्रीं श्रीं क्लीं मन:शुद्धि दायिने नमः स्वाहा",
-        18, 108, 108, "उत्तर-पूर्व (ईशान कोण)", "रात्रि सोने से पूर्व",
-        "सोने से पूर्व कपाल पर चन्दन का लेप करें। जाप के बाद ५ मिनट श्वास-ध्यान।",
-        "उत्तेजक पदार्थों (चाय, कॉफी, तीखा) का त्याग; सात्विक भोजन", 27,
-        "मोहनीय का मिथ्यात्व-मोहनीय पक्ष — मन की भटकन और मिथ्या-दृष्टि को शान्त करने की भावना।"),
-
-    BhaktamarShloka(19, "कार्य में धैर्य श्लोक",
-        listOf("Antaraya"),
-        "काम में रुकावट के समय धैर्य; अंतराय कर्म का चिन्तन",
-        "कि शर्वरीषु शशिनाह्नि विवस्वता वा, युष्मन्मुखेन्दुदलितेषु तमःसु नाथ!",
-        "ॐ ह्रीं अहं णमो सिद्धाणं",
-        "ॐ ह्रीं श्रीं क्लीं कार्य-सिद्धि दायकेभ्यो नमः स्वाहा",
-        19, 108, 108, "पूर्व", "रविवार प्रातःकाल",
-        "कार्य-क्षेत्र से सम्बन्धित कोई वस्तु साधना-स्थल पर रखें। जाप के बाद उसे माथे से लगाएँ।",
-        "शक्ति अनुसार एकासन", 19,
-        "अंतराय कर्म का वीर्य-अंतराय और लाभ-अंतराय पक्ष — रुकावट में भी प्रयास न छोड़ने का संकल्प।"),
-
-    BhaktamarShloka(45, "दीर्घ कष्ट में समता श्लोक",
-        listOf("Ayushya", "Vedaniya"),
-        "लम्बे रोग में निराशा और भय",
-        "उद्भूतभीषणजलोदर भारभुग्नाः, शोच्यां दशामुपगताश्च्युतजीविताशाः।",
-        "ॐ ह्रीं अहं णमो लोगस्सुज्जोअगराणं",
-        "ॐ ह्रीं श्री वृषभनाथ-जिनेन्द्राय नमः",
-        45, 108, 108, "उत्तर", "प्रातःकाल ब्रह्म-मुहूर्त (३:३० - ४:३०)",
-        "शान्त चित्त से जिनेन्द्र की छवि के सामने पाठ करें। यह भक्ति है, उपचार नहीं; रोग में चिकित्सक के पास जाएँ और दवा न रोकें।",
-        "सात्विक आहार; रोग, गर्भ या दवा की स्थिति में चिकित्सक की सलाह से ही आहार बदलें", 45,
-        "असाता वेदनीय के उदय में समता। पाठ से रोग मिटने का आश्वासन नहीं है।"),
-
-    BhaktamarShloka(48, "पुण्य और मोक्ष-मार्ग श्लोक",
-        listOf("Antaraya", "Gotra"),
-        "आर्थिक कठिनाई में धैर्य, आध्यात्मिक उन्नति",
-        "स्तोत्रस्रजं तव जिनेन्द्र! गुणं निबद्धां, भक्त्या मया रुचिरवर्णविचित्रपुष्पाम्।",
-        "ॐ ह्रीं अहं णमो अरहंताणं",
-        "ॐ ह्रीं श्रीं क्लीं धन-लक्ष्मी समृद्धि दायकेभ्यो नमः स्वाहा",
-        48, 108, 108, "उत्तर-पूर्व (ईशान कोण)", "गुरुवार प्रातःकाल",
-        "तुलसी/बेलपत्र + श्रीफल के साथ जाप। जाप के बाद आदिनाथ भगवान के चरणों में अर्पित करें।",
-        "गुरुवार को शक्ति अनुसार एकासन", 48,
-        "अंतराय का लाभ-अंतराय और दान-अंतराय पक्ष — सन्तोष, ईमानदार पुरुषार्थ और दान का अभ्यास।")
-)
-
-// Karma → Bhaktamar shloka mapping
-val KARMA_TO_BHAKTAMAR: Map<String, List<Int>> = mapOf(
-    "Gyanavaraniya"     to listOf(6),
-    "Darshanavaraniya"  to listOf(3, 5),
-    "Mohaniya"          to listOf(12, 18),
-    "Charitra Mohaniya" to listOf(12, 18),
-    "Antaraya"          to listOf(19, 48),
-    "Vedaniya"          to listOf(17),
-    "Ayushya"           to listOf(45),
-    "Naam"              to listOf(6),
-    "Gotra"             to listOf(48)
-)
-
-fun getBhaktamarForKarma(karmaEn: String): List<BhaktamarShloka> {
-    val numbers = KARMA_TO_BHAKTAMAR[karmaEn] ?: emptyList()
-    return numbers.mapNotNull { n -> BHAKTAMAR_SHLOKAS.find { it.shlokaNumber == n } }
 }

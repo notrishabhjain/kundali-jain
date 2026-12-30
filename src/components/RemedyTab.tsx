@@ -3,15 +3,14 @@ import JaapSadhana from './JaapSadhana';
 import YantraSadhana from './YantraSadhana';
 import ViseshPujas from './ViseshPujas';
 import TantraSadhana from './TantraSadhana';
-import { BookOpen, Layers, Flower2, Flame, ShieldCheck } from 'lucide-react';
+import { ChevronDown, BookOpen, Layers, Flower2, Flame, ShieldCheck } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
 import { getKarmaSadhana } from '../data/sadhana';
-import { BHAKTAMAR_SADHANA_CATALOG } from '../data/bhaktamarTraditionalAssignments';
-import { LITURGICAL_STOTRAS, NAMOKAR_CRISIS_PRESCRIPTION } from '../data/liturgicalStotras';
+import { RECITATIONS } from '../data/practice';
+import { b } from '../data/bi';
+import { Facts, Panel, Recite, Say, Sub } from './PracticeUi';
 import { generateRemedies } from '../lib/remedyEngine';
 import FieldInfo from './FieldInfo';
-
-const GRAHA_HI: Record<string, string> = { Mercury: 'बुध', Sun: 'सूर्य', Mars: 'मंगल', Saturn: 'शनि', Rahu: 'राहु', Moon: 'चन्द्र', Jupiter: 'गुरु', Venus: 'शुक्र', Ketu: 'केतु' };
 
 type RemedySubTab = 'samanya' | 'jaap' | 'yantra' | 'puja' | 'tantra';
 
@@ -58,7 +57,7 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
             <div className="space-y-6">
               <h3 className="text-xl font-bold text-orange-900 border-b border-orange-200 pb-2">दैनिक जैन जीवन-चर्या (आपके प्रबल कर्म अनुसार)<FieldInfo field="dailyRoutine" className="ml-1.5" /></h3>
               <p className="text-gray-700">
-                सामान्य उपाय कोई चमत्कार नहीं हैं, बल्कि ये आपके उदय में आए {profile.dominantKarma} कर्म की तीव्रता को कम करने के लिए दैनिक जीवन-शैली में सुधार हैं। {sadhana.dailyManifestation}
+                उपाय चमत्कार नहीं हैं। ये रोज़ के अभ्यास हैं, जो {profile.dominantKarma} कर्म के बन्ध के कारण घटाते हैं। यह कर्म ऐसे दिखता है: {sadhana.dailyManifestation}
               </p>
 
               <div className="grid md:grid-cols-2 gap-6 mt-4">
@@ -96,120 +95,41 @@ export default function RemedyTab({ profile }: RemedyTabProps) {
                 </p>
               </div>
 
-              {/* ── Bhaktamar prescription allotted to THIS birth ───────────────
-                  The engine used to compute the eligible set for the dominant
-                  karma and then show only its first element, so 8 shlokas of 48
-                  were reachable across every possible birth. Eligibility is
-                  traditional; the allotment within it is this engine's own and
-                  the provenance line below says so. */}
-              {combined.bhaktamarPrimary && (
-                <div className="bg-fuchsia-50 p-5 rounded-xl border border-fuchsia-200">
-                  <span className="block text-sm font-bold text-fuchsia-700 uppercase mb-2">
-                    आपके जन्म-नक्षत्र ({profile.birthNakshatraHindi}) हेतु नियत भक्तामर श्लोक
-                  </span>
-                  <p className="text-gray-900 text-sm leading-relaxed font-medium">{combined.bhaktamarShloka}</p>
-                  {combined.bhaktamarPrimary.firstLine && (
-                    <p className="text-base text-fuchsia-950 mt-2 leading-relaxed" lang="sa">
-                      {combined.bhaktamarPrimary.firstLine}
-                      <span className="block text-[11px] text-fuchsia-700 mt-1">
-                        दिगम्बर ४८-श्लोकी पाठ की आरम्भिक पंक्ति। श्वेताम्बर पाठ में ४४ श्लोक हैं, अतः क्रमांक भिन्न हो सकता है —
-                        अपनी पुस्तक में इसी पंक्ति से श्लोक पहचानें।
-                      </span>
-                    </p>
-                  )}
-                  <p className="text-gray-800 text-sm leading-relaxed mt-2">{combined.bhaktamarMantra}</p>
-                  <p className="text-gray-800 text-sm leading-relaxed mt-1">{combined.bhaktamarProtocol}</p>
-                  {combined.bhaktamarPrimary.versePending && (
-                    <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-3">
-                      इस श्लोक की संस्कृत पंक्ति अभी मुद्रित संस्करण से सत्यापित नहीं है — इसीलिए यहाँ उद्धृत नहीं की गई।
-                      यह ऐप अप्रमाणित पद्य-पाठ नहीं गढ़ता।
-                    </p>
-                  )}
+              <Panel title={b('आपके लिए भक्तामर का श्लोक', 'Your Bhaktamar verse')} field="bhaktamar">
+                <p className="font-bold text-gray-900">{combined.bhaktamarShloka}</p>
+                <Recite>{combined.bhaktamarPrimary.firstLine}</Recite>
+                <p className="text-gray-900 leading-relaxed">{combined.bhaktamarPrimary.teaching}</p>
+                <p className="text-orange-900 leading-relaxed">{combined.bhaktamarPrimary.reflection}</p>
+                <Facts rows={[
+                  [b('ऋद्धि', 'Riddhi'), <span lang="sa">{combined.bhaktamarPrimary.riddhi}</span>],
+                  [b('मंत्र', 'Mantra'), <span lang="sa">{combined.bhaktamarMantra}</span>],
+                  [b('कैसे', 'How'), combined.bhaktamarProtocol],
+                ]} />
+                <details>
+                  <summary className="cursor-pointer min-h-11 flex items-center font-bold text-orange-900"><Say t={b('इसी कर्म के और श्लोक', 'More verses for this karma')} /><ChevronDown className="w-4 h-4 ml-1.5" aria-hidden /></summary>
+                  <ul className="mt-2 space-y-2 text-sm text-gray-900">
+                    {combined.bhaktamarAlternates.map((v) => <li key={v.number}><strong>{`श्लोक ${v.number}: ${v.name}`}</strong> <span>{v.teaching}</span></li>)}
+                  </ul>
+                </details>
+              </Panel>
 
-                  {combined.bhaktamarAlternates.length > 0 && (
-                    <div className="mt-4">
-                      <span className="block text-xs font-bold text-fuchsia-700 uppercase mb-2">
-                        इसी कर्म हेतु विहित अन्य श्लोक ({combined.bhaktamarAlternates.length})
-                      </span>
-                      <div className="grid sm:grid-cols-2 gap-2">
-                        {combined.bhaktamarAlternates.map((a) => (
-                          <div key={a.shlokaNumber} className="bg-white rounded-lg border border-fuchsia-100 px-3 py-2">
-                            <span className="text-xs font-bold text-fuchsia-900">श्लोक {a.shlokaNumber} — {a.name}</span>
-                            <p className="text-[11px] text-gray-600 mt-0.5">{a.targetAffliction}</p>
-                            <p className="text-[11px] text-gray-500 mt-0.5">{a.repetitionShloka}× जाप | {a.direction} | {a.timeWindow}</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  <p className="text-[11px] text-fuchsia-800 bg-white/70 border border-fuchsia-200 rounded-lg px-3 py-2 mt-3 leading-relaxed">
-                    {combined.bhaktamarProvenance}
-                  </p>
-                </div>
-              )}
-
-              {/* Bhaktamar graha-shanti mapping (blueprint §B.4) */}
-              <div className="bg-violet-50 p-5 rounded-xl border border-violet-200">
-                <span className="block text-sm font-bold text-violet-700 uppercase mb-3">भक्तामर स्तोत्र — पारम्परिक ग्रह-सम्बन्ध</span>
-                <div className="space-y-2">
-                  {BHAKTAMAR_SADHANA_CATALOG.map(b => (
-                    <div key={b.shlokaNumber} className="bg-white p-3 rounded-lg border border-violet-100">
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
-                        <span className="font-bold text-sm text-violet-900">श्लोक {b.shlokaNumber} — {GRAHA_HI[b.planetaryTarget] ?? 'सर्व ग्रह'}</span>
-                        <span className="text-xs font-bold px-2 py-0.5 rounded-full border border-violet-200 bg-white text-violet-700">{b.jaapCount}× जाप</span>
-                      </div>
-                      <p className="text-xs text-gray-600 mt-1">{b.remedyTarget}</p>
-                    </div>
-                  ))}
-                </div>
-                {/* Applied-interpretation label. The audit's point: the
-                    Navagraha-Tirthankara and graha-shloka correspondences come
-                    from practitioner material, not a canonical Digambar text,
-                    and must be presented as a living convention rather than
-                    core doctrine. */}
-                <p className="text-[11px] text-violet-900 bg-white/80 border border-violet-300 rounded-lg px-3 py-2 mt-3 leading-relaxed">
-                  <strong>प्रयुक्त व्याख्या (आगम-विधान नहीं):</strong> यह ग्रह-श्लोक सम्बन्ध मानतुंगाचार्य की
-                  परम्परागत चिकित्सा-सूची एवं प्रचलित साधक-सामग्री से है — किसी दिगम्बर आगम-ग्रंथ का
-                  शब्दशः विधान नहीं। इसे जीवित परम्परा की प्रथा मानें, मूल सिद्धांत नहीं। स्मरण रहे कि
-                  ग्रह निमित्त हैं, कारण नहीं — कोई श्लोक ग्रह को नहीं बदलता, वह आपके
-                  भाव को बदलता है।
-                </p>
-                <p className="text-[11px] text-violet-700 mt-2">पूर्ण विधि (दिशा, समय और क्रम) हेतु जाप साधना टैब देखें।</p>
-              </div>
-
-              {/* Liturgical remedies (blueprint §B.6) */}
-              <div className="bg-teal-50 p-5 rounded-xl border border-teal-200">
-                <span className="block text-sm font-bold text-teal-700 uppercase mb-3">आगम-लौकिक स्तोत्र एवं माला-विधि</span>
-                <div className="grid sm:grid-cols-3 gap-3">
-                  {LITURGICAL_STOTRAS.map(s => (
-                    <div key={s.key} className="bg-white p-3 rounded-lg border border-teal-100">
-                      <h4 className="font-bold text-sm text-teal-900">{s.hindiName}<FieldInfo field="anushthaan" className="ml-1.5" /></h4>
-                      <p className="text-[11px] text-gray-500 mb-1">{s.attribution}</p>
-                      <p className="text-xs text-gray-700">{s.application}</p>
-                      <p className="text-xs text-teal-800 font-medium mt-1">{s.target}</p>
-                    </div>
-                  ))}
-                </div>
-                <p className="text-xs text-teal-900 mt-3">
-                  <strong>महा-संकट जाप:</strong> {NAMOKAR_CRISIS_PRESCRIPTION.totalJap} बार णमोकार — {NAMOKAR_CRISIS_PRESCRIPTION.occasionHindi} में
-                  (प्रतिदिन ≈ {NAMOKAR_CRISIS_PRESCRIPTION.dailyJap}) — {NAMOKAR_CRISIS_PRESCRIPTION.purposeHindi}
-                </p>
-              </div>
+              <Panel title={b('रोज़ के पाठ', 'Daily recitations')} field="recitations">
+                {RECITATIONS.map((r) => (
+                  <div key={r.name.hi}>
+                    <Sub t={r.name} />
+                    <p className="text-sm text-gray-800"><Say t={r.by} /></p>
+                    <p className="text-sm text-gray-900"><strong><Say t={r.how} />:</strong> <Say t={r.why} /></p>
+                  </div>
+                ))}
+              </Panel>
 
               <div className="bg-white p-5 rounded-xl border border-rose-200 shadow-sm">
                 <span className="block text-sm font-bold text-rose-600 uppercase mb-2">विशेष व्यक्तिगत उपाय ({profile.dominantKarma} कर्म शमन हेतु)</span>
                 <p className="text-gray-800 font-medium text-sm leading-relaxed">{combined.karmaRemedy}</p>
                 <p className="text-rose-800 text-sm mt-2">{sadhana.dailyManifestation}</p>
-                <div className="mt-4 grid sm:grid-cols-2 gap-4">
-                  <div className="bg-rose-50 p-3 rounded-lg border border-rose-100">
-                    <span className="block text-[11px] font-bold text-rose-500 uppercase mb-1">यंत्र / मंडल स्थापना</span>
-                    <p className="text-rose-900 text-sm font-medium">{combined.yantraRecommendation}</p>
-                  </div>
-                  <div className="bg-rose-50 p-3 rounded-lg border border-rose-100">
-                    <span className="block text-[11px] font-bold text-rose-500 uppercase mb-1">तपस्या / उपवास</span>
-                    <p className="text-rose-900 text-sm font-medium">{combined.tapasyaRecommendation}</p>
-                  </div>
+                <div className="mt-4 bg-rose-50 p-3 rounded-lg border border-rose-100">
+                  <span className="block text-xs font-bold text-rose-800 mb-1">व्रत</span>
+                  <p className="text-rose-900 text-sm font-medium">{combined.tapasyaRecommendation}</p>
                 </div>
                 <p className="text-rose-700 font-medium text-sm mt-4 pt-3 border-t border-rose-100">
                   <strong>सर्वोत्तम तिथियाँ:</strong> {combined.recommendedTithi}

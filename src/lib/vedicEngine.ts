@@ -1,14 +1,19 @@
 // Reads the same chart by the rules of the Vedic Phaladeepika, so that the
 // comparison screen can put it beside this app's own reading.
 //
-// Method. Source: PD-VSS 15.1-5, 9-10, 17-19, 25 (judging a bhava), 2.21-23, 27
-// (friendship, benefic and malefic), 9.20 (retrograde), ch. 6 (yogas).
+// Method. Source: PD-VSS 15.1-7, 9-10, 13-14, 17-19, 25 (judging a bhava), 2.21-23, 27
+// (friendship, benefic and malefic), 3.1, 3.11 (navamsha), 4.22-23 (least strength), 9.20
+// (retrograde, vargottama), 20.30 (combust), 23.3-21 and 24.37 (ashtakavarga), ch. 6 (yogas).
+// The book gives no degrees for combustion; they are from Surya Siddhanta 9.6-9, 10.1.
+// It sends the reader elsewhere for the sum of the six strengths; the sum is the one
+// this app makes for BJ-NCS pp. 227-242, held against the least values of 4.22-23.
 // The other side of each comparison. Source: BJ-NCS pp. 254-257, 305-317, 324
 //
-// This app's own, and said so on screen: one point per rule on both sides, and
-// calling two statements the same, partly the same or different by whether each
-// is favourable, cautionary or both. Left out on the Vedic side: combustion,
-// shadbala, ashtakavarga, navamsa, Mandi, and verses 15.4 and 15.6-8.
+// This app's own, and said so on screen: one point per rule on both sides, calling two
+// statements the same, partly the same or different by whether each is favourable,
+// cautionary or both, and taking the last tenth before a boundary as the sandhi.
+// Left out on purpose: the 22nd drekkana and Mandi (15.7-8), which the book uses to
+// judge death, and the rest of 15.8.
 import {
   BENEFIC, DASHA_BY_RASHI, FRIENDS, GRAHA_IN_BHAVA, GRAHA_KEYS, GRAHA_NAME, LAGNA_SIGN, RASHI_LORD, RASHI_NAME,
   type Bi, type PlacementReading, type ReadingGraha,
@@ -17,15 +22,23 @@ import {
   PD_BHAVA_VERSES, PD_FRIENDS, PD_GRAHA_IN_BHAVA, PD_KARAKA, PD_LAGNA_SIGN, PD_PERIOD, PD_RAHU_GOOD_PERIOD, PD_RAHU_GOOD_SIGNS,
   PD_SATURN_RISING_WELL, PD_WANING_MOON_RISING,
 } from '../data/vedicReadings';
-import { DIGNITY_TEXT, dignityOf, fullSight, signOf, type ChartReading, type Dignity, type ReadingInput, type Verdict } from './readingEngine';
+import { BHAVA } from '../data/jyotishReadings';
+import { ashtakavarga, type Ashtakavarga } from './ashtakavarga';
+import { buildChalit } from './chalit';
+import { SEVEN, type SevenGraha } from './strength';
+import { isVargottama, vargaSign } from './vargas';
+import { beneficsOf, DIGNITY_TEXT, dignityOf, fullSight, signOf, type ChartReading, type Dignity, type ReadingInput, type Verdict } from './readingEngine';
 
 export type Match = 'same' | 'partly' | 'different' | 'none';
 export interface VedicReason { good: boolean; text: Bi; verse: string }
 export interface VedicHouse { house: number; verdict: Verdict; score: number; reasons: VedicReason[] }
-export interface GrahaRow { graha: ReadingGraha; house: number; rashi: Bi; jain: PlacementReading; vedic: PlacementReading; verses: string; match: Match }
+export interface GrahaRow {
+  /** Ashtakavarga points of the graha in its own rashi, 0-8. */
+  points: number | null;
+  graha: ReadingGraha; house: number; rashi: Bi; jain: PlacementReading; vedic: PlacementReading; verses: string; match: Match }
 export interface AreaRow { house: number; name: Bi; jain: Verdict; vedic: VedicHouse; match: Match }
 export interface YogaRow { name: Bi; rule: Bi; jain: boolean | null; vedic: boolean; result: Bi; page: number | null; verse: string; match: Match }
-export interface PeriodRow { graha: ReadingGraha; jain: PlacementReading; vedic: PlacementReading; verses: string; match: Match }
+export interface PeriodRow { graha: ReadingGraha; jain: PlacementReading; vedic: PlacementReading; verses: string; match: Match; helps: Bi[]; harms: Bi[] }
 export interface ShiftRow { graha: ReadingGraha; whole: number; chalit: number }
 export interface Comparison {
   grahas: GrahaRow[];
@@ -37,7 +50,13 @@ export interface Comparison {
   /** Grahas that change house by the boundary chart. */
   shifts: ShiftRow[];
   sameFriendship: boolean;
-  waningMoon: boolean;
+  /** The two books disagree on whether the Moon at birth is benefic. */
+  moonDiffers: boolean;
+  ashtaka: Ashtakavarga;
+  /** Six strengths against the least the book asks for, in rupas. */
+  strength: { graha: SevenGraha; total: number; least: number }[];
+  combust: ReadingGraha[];
+  vargottama: ReadingGraha[];
   tally: Record<'grahas' | 'areas', Record<Exclude<Match, 'none'>, number>>;
 }
 
@@ -75,17 +94,30 @@ export function vedicStanding(g: ReadingGraha, longitude: Record<ReadingGraha, n
   return total > 0 ? 'friend' : total < 0 ? 'enemy' : 'neutral';
 }
 
-export function vedicHouse(h: number, at: Record<ReadingGraha, number>, input: ReadingInput): VedicHouse {
+/** Least sum of the six strengths, in rupas. Source: PD-VSS 4.22-23 */
+export const PD_LEAST: Record<SevenGraha, number> = { Surya: 6.5, Chandra: 6, Mangal: 5, Budha: 7, Guru: 6.5, Shukra: 5.5, Shani: 5 };
+const isSeven = (g: ReadingGraha): g is SevenGraha => g !== 'Rahu' && g !== 'Ketu';
+
+/** Strong and weak as the book uses the words. A combust graha is as one in debility
+ *  (20.30); a retrograde one as exalted and a vargottama one as in its own sign (9.20). */
+export function vedicPower(input: ReadingInput) {
+  const standing = (g: ReadingGraha) => vedicStanding(g, input.longitude);
+  const retro = (g: ReadingGraha) => input.retrograde[g] && isSeven(g);
+  const varg = (g: ReadingGraha) => isVargottama(input.longitude[g]);
+  // Rahu and Ketu are strong in the signs of 4.5.
+  const node = (g: ReadingGraha) => (g === 'Rahu' ? [0, 1, 3, 7, 10] : [1, 5, 11]).includes(signOf(input.longitude[g]));
+  const strong = (g: ReadingGraha) => !input.combust[g] && (isSeven(g) ? retro(g) || varg(g) || ['exalted', 'moola', 'own', 'friend'].includes(standing(g)) : node(g));
+  const weak = (g: ReadingGraha) => input.combust[g] || (isSeven(g) ? !retro(g) && !varg(g) && ['debilitated', 'enemy'].includes(standing(g)) : !node(g));
+  return { standing, retro, varg, strong, weak };
+}
+
+export function vedicHouse(h: number, at: Record<ReadingGraha, number>, input: ReadingInput, ashtaka = ashtakavargaOf(input)): VedicHouse {
   const lagnaSign = signOf(input.lagna);
   const lordOf = (x: number) => RASHI_LORD[(lagnaSign + x - 1) % 12];
   const lord = lordOf(h);
   const lagnaLord = lordOf(1);
   const benefic = vedicBenefics(input.longitude);
-  const standing = (g: ReadingGraha) => vedicStanding(g, input.longitude);
-  // Source: PD-VSS 9.20, a retrograde graha gives the results of exaltation.
-  const retro = (g: ReadingGraha) => input.retrograde[g] && g !== 'Rahu' && g !== 'Ketu';
-  const strong = (g: ReadingGraha) => retro(g) || ['exalted', 'moola', 'own', 'friend'].includes(standing(g));
-  const weak = (g: ReadingGraha) => !retro(g) && ['debilitated', 'enemy'].includes(standing(g));
+  const { standing, retro, varg, strong, weak } = vedicPower(input);
   const reasons: VedicReason[] = [];
   const add = (good: boolean, hi: string, en: string, verse: string) => reasons.push({ good, text: bi(hi, en), verse });
 
@@ -106,10 +138,38 @@ export function vedicHouse(h: number, at: Record<ReadingGraha, number>, input: R
 
   const ln = GRAHA_NAME[lord];
   const ls = DIGNITY_TEXT[standing(lord)];
-  if (retro(lord)) add(true, `स्वामी ${ln.hi} वक्री है, जो उच्च के समान गिना जाता है`, `Its lord ${ln.en} is retrograde, which counts like exaltation`, '9.20');
+  if (input.combust[lord]) add(false, `स्वामी ${ln.hi} अस्त है, जो नीच के समान गिना जाता है`, `Its lord ${ln.en} is combust, which counts like debility`, '20.30');
+  else if (retro(lord)) add(true, `स्वामी ${ln.hi} वक्री है, जो उच्च के समान गिना जाता है`, `Its lord ${ln.en} is retrograde, which counts like exaltation`, '9.20');
+  else if (varg(lord)) add(true, `स्वामी ${ln.hi} वर्गोत्तम है, जो अपनी राशि के समान गिना जाता है`, `Its lord ${ln.en} is vargottama, which counts like its own sign`, '9.20');
   else if (strong(lord)) add(true, `स्वामी ${ln.hi} ${ls.hi} में है`, `Its lord ${ln.en} is in ${ls.en}`, '15.25');
   else if (weak(lord)) add(false, `स्वामी ${ln.hi} ${ls.hi} में है`, `Its lord ${ln.en} is in ${ls.en}`, '15.3');
   if ([6, 8, 12].includes(at[lord]) && at[lord] !== h) add(false, `स्वामी ${ln.hi} भाव ${at[lord]} में है`, `Its lord ${ln.en} is in house ${at[lord]}`, '15.5');
+
+  if (isSeven(lord)) {
+    const total = input.strength[lord].total, least = PD_LEAST[lord];
+    add(total >= least, `स्वामी ${ln.hi} का छह बलों का जोड़ ${total.toFixed(1)} है; कम से कम ${least} चाहिए`, `Its lord ${ln.en} has ${total.toFixed(1)} in the six strengths; at least ${least} is asked for`, '4.22-23');
+    // Within the last tenth before a boundary the lord is taken as in the sandhi.
+    const c = buildChalit(input.lagna, input.tenth);
+    const i = at[lord] - 1, lon = input.longitude[lord], mid = c.middle[i];
+    const ahead = norm(lon - mid) < 180;
+    const reach = ahead ? norm(c.boundary[i] - mid) : norm(mid - c.boundary[(i + 11) % 12]);
+    if ((ahead ? norm(lon - mid) : norm(mid - lon)) > 0.9 * reach) add(false, `स्वामी ${ln.hi} भाव की सन्धि पर है, जहाँ फल नहीं मिलता`, `Its lord ${ln.en} stands at the edge of a house, where it gives no result`, '15.13-14');
+  }
+
+  const bad = (x: number) => GRAHA_KEYS.some((g) => g !== lord && !benefic.has(g) && at[g] === ((x + 11) % 12) + 1);
+  if (bad(h - 1) && bad(h + 1)) add(false, 'यह भाव दोनों ओर से पाप ग्रहों के बीच घिरा है', 'This house is hemmed in by malefics on both sides', '15.6');
+  if (at[lord] !== h && bad(at[lord] - 1) && bad(at[lord] + 1)) add(false, `स्वामी ${ln.hi} दोनों ओर से पाप ग्रहों के बीच घिरा है`, `Its lord ${ln.en} is hemmed in by malefics on both sides`, '15.6');
+  const spoil = GRAHA_KEYS.filter((g) => g !== lord && !benefic.has(g) && [6, 8, 12].includes(((at[g] - h + 12) % 12) + 1));
+  if (spoil.length) add(false, `इस भाव से 6, 8 या 12 में पाप ग्रह हैं: ${spoil.map((g) => GRAHA_NAME[g].hi).join(', ')}`, `Malefics stand 6, 8 or 12 from this house: ${spoil.map((g) => GRAHA_NAME[g].en).join(', ')}`, '15.4');
+
+  const points = ashtaka.sum[(lagnaSign + h - 1) % 12];
+  if (points > 30) add(true, `अष्टकवर्ग में इस राशि के ${points} अंक हैं; 30 से अधिक शुभ है`, `The rashi has ${points} points in the ashtakavarga; more than 30 is good`, '24.37');
+  if (points < 25) add(false, `अष्टकवर्ग में इस राशि के ${points} अंक हैं; 25 से कम कष्ट का सूचक है`, `The rashi has ${points} points in the ashtakavarga; fewer than 25 shows trouble`, '24.37');
+
+  if (h === 1) {
+    const nl = RASHI_LORD[vargaSign('navamsha', input.lagna)];
+    if (strong(nl)) add(true, `उदित नवांश का स्वामी ${GRAHA_NAME[nl].hi} बलवान है, जो सुख का सूचक है`, `${GRAHA_NAME[nl].en}, lord of the rising navamsha, is strong, a mark of happiness`, '3.11');
+  }
 
   // Houses 5, 9, 2, 4, 7 and 10 counted from this one.
   const around = GRAHA_KEYS.filter((g) => [2, 4, 5, 7, 9, 10].includes(((at[g] - h + 12) % 12) + 1));
@@ -124,6 +184,24 @@ export function vedicHouse(h: number, at: Record<ReadingGraha, number>, input: R
 
   const score = reasons.reduce((t, r) => t + (r.good ? 1 : -1), 0);
   return { house: h, score, reasons, verdict: score >= 2 ? 'strong' : score <= -2 ? 'weak' : 'mixed' };
+}
+
+export const ashtakavargaOf = (input: ReadingInput) =>
+  ashtakavarga(Object.fromEntries(GRAHA_KEYS.map((g) => [g, signOf(input.longitude[g])])) as Record<ReadingGraha, number>, signOf(input.lagna));
+
+/** The areas a graha helps or harms in its own period, by where it stands from each.
+ *  Source: PD-VSS 15.7 */
+function periodAreas(g: ReadingGraha, at: Record<ReadingGraha, number>, input: ReadingInput): { helps: Bi[]; harms: Bi[] } {
+  const { strong, weak } = vedicPower(input);
+  const benefic = vedicBenefics(input.longitude).has(g);
+  const helps: Bi[] = [], harms: Bi[] = [];
+  for (let h = 1; h <= 12; h++) {
+    const from = ((at[g] - h + 12) % 12) + 1;
+    const eighth = RASHI_LORD[(signOf(input.lagna) + h + 6) % 12];
+    if (strong(g) && (benefic ? [1, 4, 5, 7, 9, 10] : [3, 6, 11]).includes(from)) helps.push(BHAVA[h - 1].name);
+    else if (weak(g) && (eighth === g || [6, 7, 8].includes(from))) harms.push(BHAVA[h - 1].name);
+  }
+  return { helps, harms };
 }
 
 function yogas(at: Record<ReadingGraha, number>, input: ReadingInput): YogaRow[] {
@@ -192,20 +270,21 @@ export function compareChart(input: ReadingInput, reading: ChartReading): Compar
   const hit = cache.get(reading);
   if (hit) return hit;
   const { at } = reading;
+  const ashtaka = ashtakavargaOf(input);
   const waningMoon = norm(input.longitude.Chandra - input.longitude.Surya) >= 180;
 
   const grahas = GRAHA_KEYS.map((g): GrahaRow => {
     // Saturn rising in Libra or Capricorn reads differently. Source: BJ-NCS p. 264
-    const jain = g === 'Shani' && at[g] === 1 && [6, 9].includes(signOf(input.lagna))
+    const jain = g === 'Shani' && at[g] === 1 && [6, 9].includes(signOf(input.longitude.Shani))
       ? { plus: bi('आप सम्पन्न और सुखी हैं', 'You are prosperous and content'), minus: null } : GRAHA_IN_BHAVA[g][at[g] - 1];
     let vedic = PD_GRAHA_IN_BHAVA[g][at[g] - 1];
     if (at[g] === 1 && g === 'Chandra' && waningMoon) vedic = PD_WANING_MOON_RISING;
     if (at[g] === 1 && g === 'Shani' && ['exalted', 'moola', 'own'].includes(dignityOf(g, input.longitude[g]))) vedic = PD_SATURN_RISING_WELL;
-    return { graha: g, house: at[g], rashi: RASHI_NAME[signOf(input.longitude[g])], jain, vedic, verses: PD_BHAVA_VERSES[g], match: matchTone(tone(jain), tone(vedic)) };
+    return { graha: g, points: isSeven(g) ? ashtaka.points[g][signOf(input.longitude[g])] : null, house: at[g], rashi: RASHI_NAME[signOf(input.longitude[g])], jain, vedic, verses: PD_BHAVA_VERSES[g], match: matchTone(tone(jain), tone(vedic)) };
   });
 
   const areas = reading.houses.map((x): AreaRow => {
-    const vedic = vedicHouse(x.house, at, input);
+    const vedic = vedicHouse(x.house, at, input, ashtaka);
     return { house: x.house, name: x.name, jain: x.verdict, vedic, match: matchTone(VALUE[x.verdict], VALUE[vedic.verdict]) };
   });
 
@@ -213,10 +292,10 @@ export function compareChart(input: ReadingInput, reading: ChartReading): Compar
     const s = signOf(input.longitude[g]);
     const jain = DASHA_BY_RASHI[g][s];
     const vedic = g === 'Rahu' && PD_RAHU_GOOD_SIGNS.includes(s) ? PD_RAHU_GOOD_PERIOD : PD_PERIOD[g];
-    return { graha: g, jain, vedic, verses: vedic.verses, match: matchTone(tone(jain), tone(vedic)) };
+    return { graha: g, jain, vedic, verses: vedic.verses, match: matchTone(tone(jain), tone(vedic)), ...periodAreas(g, at, input) };
   };
 
-  const shifts = GRAHA_KEYS.map((g): ShiftRow => ({ graha: g, whole: at[g], chalit: input.chalit?.[g] ?? at[g] })).filter((r) => r.whole !== r.chalit);
+  const shifts = GRAHA_KEYS.map((g): ShiftRow => ({ graha: g, whole: ((signOf(input.longitude[g]) - signOf(input.lagna) + 12) % 12) + 1, chalit: at[g] })).filter((r) => r.whole !== r.chalit);
   const set = (x: ReadingGraha[] = []) => [...x].sort().join();
   const sameFriendship = GRAHA_KEYS.every((g) => set(FRIENDS[g]?.friend) === set(PD_FRIENDS[g]?.friend) && set(FRIENDS[g]?.enemy) === set(PD_FRIENDS[g]?.enemy));
   const count = (list: { match: Match }[]) => ({
@@ -226,7 +305,10 @@ export function compareChart(input: ReadingInput, reading: ChartReading): Compar
   const result: Comparison = {
     grahas, areas, yogas: yogas(at, input), maha: period(reading.maha.graha), antar: period(reading.antar.graha),
     lagna: { rashi: RASHI_NAME[lagnaSign], jain: LAGNA_SIGN[lagnaSign].nature, vedic: PD_LAGNA_SIGN[lagnaSign] },
-    shifts, sameFriendship, waningMoon, tally: { grahas: count(grahas), areas: count(areas) },
+    shifts, sameFriendship, moonDiffers: vedicBenefics(input.longitude).has('Chandra') !== beneficsOf(input.longitude).has('Chandra'), ashtaka,
+    strength: SEVEN.map((g) => ({ graha: g, total: input.strength[g].total, least: PD_LEAST[g] })),
+    combust: GRAHA_KEYS.filter((g) => input.combust[g]), vargottama: GRAHA_KEYS.filter((g) => isVargottama(input.longitude[g])),
+    tally: { grahas: count(grahas), areas: count(areas) },
   };
   cache.set(reading, result);
   return result;

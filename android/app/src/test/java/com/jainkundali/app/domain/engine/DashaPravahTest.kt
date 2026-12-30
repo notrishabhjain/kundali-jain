@@ -4,68 +4,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/**
- * Doctrinal tests for the three-layer Jain dashā engine (MP-§D2):
- *  - Layer 2 (Tithi Pravāh): karma-peak / nirjarā / sāmānya status from today vs birth tithi.
- *  - Period lengths: proportional to sthiti, 120 years in all; Gunasthāna 4 ceiling.
- */
+/** Period lengths: proportional to sthiti, 120 years in all. */
 class DashaPravahTest {
-
-    @Test
-    fun layer2_peakDaysAreBirthTithiAndFifthAndTenthFromIt() {
-        // Source: MP-§D2 L2 — birth tithi, +5, +10 are karma-udaya peak days.
-        val birth = 7
-        listOf(7, 12, 17).forEach { today ->
-            val out = DashaEngine.tithiPravah(birth, today)
-            assertEquals(
-                "tithi $today must be KARMA_PEAK relative to birth $birth",
-                DashaEngine.TithiPravahStatus.KARMA_PEAK, out.status
-            )
-        }
-    }
-
-    @Test
-    fun layer2_nirjaraDaysAreSixthEleventhAndSixteenthFromBirthTithi() {
-        // Source: MP-§D2 L2 — +6, +11, +16 from birth tithi are nirjarā-opportunity days.
-        val birth = 3
-        listOf(9, 14, 19).forEach { today ->
-            val out = DashaEngine.tithiPravah(birth, today)
-            assertEquals(
-                "tithi $today must be NIRJARA relative to birth $birth",
-                DashaEngine.TithiPravahStatus.NIRJARA, out.status
-            )
-        }
-    }
-
-    @Test
-    fun layer2_wrapsAroundTheLunarMonth() {
-        // birth = 28, today = 3 → offset (3 - 28 + 30) mod 30 = 5 → KARMA_PEAK.
-        val out = DashaEngine.tithiPravah(birthTithi = 28, todayTithi = 3)
-        assertEquals(5, out.offsetFromBirthTithi)
-        assertEquals(DashaEngine.TithiPravahStatus.KARMA_PEAK, out.status)
-    }
-
-    @Test
-    fun layer2_returnsSamanyaWhenEitherTithiUnknown() {
-        assertEquals(
-            DashaEngine.TithiPravahStatus.SAMANYA,
-            DashaEngine.tithiPravah(birthTithi = 0, todayTithi = 5).status
-        )
-        assertEquals(
-            DashaEngine.TithiPravahStatus.SAMANYA,
-            DashaEngine.tithiPravah(birthTithi = 5, todayTithi = 0).status
-        )
-    }
-
-    @Test
-    fun layer3_gunasthanaCapStillHolds() {
-        // Gunasthāna input beyond the Pancham Kāla ceiling (4) must be coerced.
-        val capped = KarmaEngine.calculateKarmaProfile("Mohaniya", "Naam", gunasthana = 99)
-        val atFour = KarmaEngine.calculateKarmaProfile("Mohaniya", "Naam", gunasthana = 4)
-        capped.zip(atFour).forEach { (a, b) ->
-            assertEquals("gunasthana caps at 4 for ${a.karmaEn}", b.intensity, a.intensity)
-        }
-    }
 
     @Test
     fun yearsFollowSthitiAndFillOneHundredAndTwenty() {

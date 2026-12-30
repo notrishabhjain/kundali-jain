@@ -4,6 +4,9 @@ import { Scale, Info, Zap, ShieldAlert, AlertTriangle } from 'lucide-react';
 import { UserProfile } from '../lib/engineFacade';
 import { calculateKarmaProfile, KarmaState } from '../lib/karmaEngine';
 import FieldInfo from './FieldInfo';
+import { Panel, Say } from './PracticeUi';
+import { b } from '../data/bi';
+import { KASHAYA_DEGREES, PASSIONS } from '../data/kashayas';
 import { karmaPage } from '../data/sources';
 
 interface KarmaProfileProps {
@@ -65,7 +68,6 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
   const karmaStates = calculateKarmaProfile(
     profile.dominantKarmaEn,
     profile.currentDasha?.lord || 'Mohaniya',
-    profile.gunasthana || 1
   );
   const findKs = (en: string) => karmaStates.find(k => k.karmaEn === en);
 
@@ -203,6 +205,35 @@ export default function KarmaProfile({ profile }: KarmaProfileProps) {
           मोक्ष नहीं, अपितु सम्यक्त्व और शुभ गति का बन्ध।
         </p>
       </div>
+
+      <Panel title={b('कषाय कितना गहरा है', 'How deep a passion runs')} field="kashaya"
+        note={b('क्रोध, मान, माया और लोभ, हर एक चार गहराई का होता है। देखें कि आपकी बात मन में कितने दिन रहती है।', 'Anger, pride, deceit and greed each have four depths. See how long a matter stays in your mind.')}>
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs sm:text-sm text-gray-900">
+            <thead>
+              <tr className="text-left text-orange-900 border-b border-orange-200">
+                {[b('गहराई', 'Depth'), b('संस्कार रहता है', 'Impression lasts'), b('क्या रोकता है', 'What it blocks'), b('पहचान', 'How to tell')].map((h) => (
+                  <th key={h.hi} scope="col" className="py-2 pr-3"><Say t={h} /></th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {KASHAYA_DEGREES.map((d) => (
+                <tr key={d.key} className="border-b border-gray-200 last:border-0 align-top">
+                  <th scope="row" className="py-2 pr-3 text-left [overflow-wrap:anywhere] min-w-[4.5rem]"><Say t={d.name} /></th>
+                  <td className="py-2 pr-3"><Say t={d.lasts} /></td>
+                  <td className="py-2 pr-3"><Say t={d.destroys} /></td>
+                  <td className="py-2"><Say t={d.sign} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <ul className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-sm text-gray-900">
+          {PASSIONS.map((p) => <li key={p.name.hi} className="rounded-lg border border-gray-200 px-3 py-2"><strong><Say t={p.name} /></strong><br /><Say t={p.opposite} /></li>)}
+        </ul>
+        <p className="text-sm text-gray-900"><Say t={b('हर शाम 5 मिनट देखें कि आज कौन-सा कषाय आया, और उसके नीचे लिखे गुण का एक काम करें।', 'For 5 minutes each evening see which passion arose today, and do one act of the virtue written under it.')} /></p>
+      </Panel>
     </div>
   );
 }

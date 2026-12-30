@@ -16,15 +16,16 @@ const rows = (text: string): PlacementReading[] => text.trim().split('\n').map((
   return { plus: ph ? b(ph, pe) : null, minus: mh ? b(mh, me) : null };
 });
 
-/** "strength hi | en | caution hi | en", houses 1-12. The Sun in houses 1-6 is
- *  blank because that leaf is missing from the scan. */
+/** "strength hi | en | caution hi | en", houses 1-12. The leaf with the
+ *  Sun in houses 1-6 is missing from the scan; those rows come from a second copy
+ *  of the same translation, checked against the Sanskrit of 8.1-3. */
 export const PD_GRAHA_IN_BHAVA: Record<ReadingGraha, PlacementReading[]> = {
-  Surya: rows(`|||
-|||
-|||
-|||
-|||
-|||
+  Surya: rows(`वीर, स्वाभिमानी और ऊँचे कद वाले|brave, proud and tall|क्रोधी, अधीर और काम शुरू करने में धीमे|angry, impatient and slow to begin work
+||विद्या, विनय और धन की कमी, अटकती वाणी|little learning, modesty or wealth, and halting speech
+बलवान, वीर, धनवान और उदार|strong, brave, wealthy and liberal|अपने लोगों से विरोध|at odds with their own people
+शासन की सेवा|service of the state|सुख, मित्र और घर की कमी; पिता का धन खर्च|little comfort, few friends, no house; spends the father’s wealth
+बुद्धिमान, वनों में घूमने वाले|intelligent, travelling in forests|सुख और धन की कमी|little comfort or wealth
+राजा जैसा यश, गुण, धन और विजय|fame like a king, good qualities, wealth and victory||
 ||भटकना और अपमान|wandering and humiliation
 ||धन और मित्रों की हानि|loss of wealth and friends
 सन्तान का सुख और बड़ों के प्रति आदर|happiness from children and respect for elders||

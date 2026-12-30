@@ -12,7 +12,7 @@
 // WHAT IS THIS APP'S OWN ARRANGEMENT (sankalita, labelled so on screen)
 //  - Dividing one life among the karmas at all, half a year per koḍākoḍī, equal
 //    treatment of sub-periods, and nakshatra-index mod 8 choosing the start.
-//    [REQUIRES_RESEARCH] no Digambar text found yet states these.
+//    No Digambar text states these; data/karmaUdaya.ts lists where they were looked for.
 //  - All eight karmas are in udaya together, so a period names what to work on.
 //    It never means that only this karma is bearing fruit. Source: GKK (udaya)
 //

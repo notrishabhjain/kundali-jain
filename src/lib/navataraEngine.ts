@@ -1,14 +1,9 @@
-// Navatara (नवतारा) — 9-star karmic cycle counted from the birth nakshatra.
+// Navatara: nine classes of star, counted from the birth star.
 //
-// Source: GAP_CLOSING_RESEARCH GN.3 — VERIFIED. Counting is inclusive of the
-// birth star: position n = ((current − birth) mod 27) + 1; the tara category is
-// ((n − 1) mod 9) + 1.
-//
-// Canonical application (extraction library M2.3/M4.4 + GN.3):
-//  - Vipat (3rd), Pratyari/Vadha-class (5th, 7th) positions → avoid new
-//    undertakings; extra mantra recitation recommended.
-//  - Param Mitra (9th) → most auspicious; begin new vratas / initiations.
-//  - Janma (1st) → physical vulnerability; avoid surgery/long travel.
+// Source: BJ-NCS pp. 62-63 (names, all 27 places), p. 460 (inclusive count,
+// remainder of nine) and p. 479 (which are good: 2, 4, 6, 8, 9; which are not:
+// 1, 3, 5, 7). KPC p. 165 lists the birth star among what an auspicious work
+// avoids. No text says more about each day than good or bad, so neither does this.
 
 export type NavataraKey =
   | 'janma' | 'sampat' | 'vipat' | 'kshema' | 'pratyari'
@@ -23,26 +18,23 @@ export interface NavataraAssessment {
   guidance: string; // Devanagari, addresses 'आप'
 }
 
+const GOOD = 'आज का नक्षत्र आपके जन्म-नक्षत्र से शुभ गिनती पर है। नया कार्य, व्रत या अध्ययन आरम्भ कर सकते हैं।';
+const BAD = 'आज का नक्षत्र आपके जन्म-नक्षत्र से अशुभ गिनती पर है। नया सांसारिक कार्य हो सके तो टाल दें। जाप, पूजा और स्वाध्याय के लिए हर दिन शुभ है।';
+const JANMA = 'आज आपका जन्म-नक्षत्र है। इसे नए सांसारिक कार्य में छोड़ा जाता है। अपने जन्म-नक्षत्र के तीर्थंकर की पूजा और १०८ बार णमोकार करें।';
+
 const ORDER: { key: NavataraKey; hindi: string; natureHindi: string; guidance: string }[] = [
-  { key: 'janma',      hindi: 'जन्म तारा',       natureHindi: 'सावधानी',
-    guidance: 'आज मन को शान्त रखें और २७ बार णमोकार करें। चिकित्सा या शल्य-क्रिया की तिथि डॉक्टर तय करें, मुहूर्त नहीं।' },
-  { key: 'sampat',     hindi: 'सम्पत्ति तारा',   natureHindi: 'शुभ',
-    guidance: 'आज धन-संचय और सांसारिक प्रयत्नों के लिए अनुकूल समय है।' },
-  { key: 'vipat',      hindi: 'विपत्कर तारा',    natureHindi: 'अशुभ',
-    guidance: 'आज आप नया कार्य आरंभ न करें; नमोकार जाप की संख्या बढ़ाएँ।' },
-  { key: 'kshema',     hindi: 'क्षेम तारा',      natureHindi: 'शुभ',
-    guidance: 'आज सुरक्षा और स्थैत्य का समय है — चल रहे कार्यों को सुदृढ़ करें।' },
-  { key: 'pratyari',   hindi: 'प्रत्यारि तारा',  natureHindi: 'अशुभ',
-    guidance: 'आज बाधा-उपसर्ग संभव हैं — नवारंभ टालें, प्रतिक्रमण करें।' },
-  { key: 'sadhana',    hindi: 'साधन तारा',       natureHindi: 'शुभ',
-    guidance: 'आज आपके साधना-प्रयत्न फलदायी होंगे — इच्छित कार्य प्रारंभ करें।' },
-  { key: 'vadha',      hindi: 'वध तारा',         natureHindi: 'अति अशुभ',
-    guidance: 'आज किसी भी नवारंभ से बचें — यह सबसे सावधानी का दिन है; केवल निर्जरा-साधना करें।' },
-  { key: 'mitra',      hindi: 'मित्र तारा',      natureHindi: 'शुभ',
-    guidance: 'आज सहयोग और उपकार के अवसर बनेंगे।' },
-  { key: 'paramMitra', hindi: 'परम मित्र तारा',  natureHindi: 'अति शुभ',
-    guidance: 'आज नया व्रत, संकल्प या दीक्षा-सदृश उपारंभ के लिए सर्वोत्तम दिन है।' }
+  { key: 'janma', hindi: 'जन्म तारा', natureHindi: 'सावधानी', guidance: BAD },
+  { key: 'sampat', hindi: 'सम्पत्कर तारा', natureHindi: 'शुभ', guidance: GOOD },
+  { key: 'vipat', hindi: 'विपत्कर तारा', natureHindi: 'अशुभ', guidance: BAD },
+  { key: 'kshema', hindi: 'क्षेमकर तारा', natureHindi: 'शुभ', guidance: GOOD },
+  { key: 'pratyari', hindi: 'प्रत्वर तारा', natureHindi: 'अशुभ', guidance: BAD },
+  { key: 'sadhana', hindi: 'साधक तारा', natureHindi: 'शुभ', guidance: GOOD },
+  { key: 'vadha', hindi: 'निधन तारा', natureHindi: 'अशुभ', guidance: BAD },
+  { key: 'mitra', hindi: 'मित्र तारा', natureHindi: 'शुभ', guidance: GOOD },
+  { key: 'paramMitra', hindi: 'परममित्र तारा', natureHindi: 'शुभ', guidance: GOOD },
 ];
+/** The tenth and nineteenth stars have names of their own. */
+const FIRST = ['जन्म तारा', 'कर्म तारा', 'आधान तारा'];
 
 export function getNavatara(birthNakshatraIndex: number, currentNakshatraIndex: number): NavataraAssessment {
   const b = ((birthNakshatraIndex % 27) + 27) % 27;
@@ -53,8 +45,8 @@ export function getNavatara(birthNakshatraIndex: number, currentNakshatraIndex: 
   return {
     position,
     key: base.key,
-    hindi: base.hindi,
+    hindi: idx === 0 ? FIRST[(position - 1) / 9] : base.hindi,
     natureHindi: base.natureHindi,
-    guidance: base.guidance
+    guidance: position === 1 ? JANMA : base.guidance,
   };
 }

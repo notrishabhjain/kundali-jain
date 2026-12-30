@@ -22,4 +22,12 @@ if (missing.length) {
   missing.forEach((m) => console.error(`- UI:${m.ui} <-> PDF:${m.pdf}`));
   process.exit(1);
 }
+// The printed page numbers run 2, 3, 4 … to the last, contents included.
+const contents = Object.fromEntries([...printable.matchAll(/\{ title: '([^']+)', page: (\d+) \}/g)].map((m) => [m[1], Number(m[2])]));
+const total = Number(printable.match(/const TOTAL = (\d+)/)![1]);
+const printed = [...printable.matchAll(/pageNumber=\{(?:(\d+)|pageOf\('([^']+)'\))\}/g)].map((m) => (m[1] ? Number(m[1]) : contents[m[2]]));
+if (printed.length !== total || printed.some((n, i) => n !== i + 1)) {
+  console.error(`PDF parity guard failed. Page numbers printed: ${printed.join(', ')}; total ${total}`);
+  process.exit(1);
+}
 console.log('PDF parity guard passed. UI tabs and printable sections are mapped.');

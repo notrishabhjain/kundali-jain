@@ -12,22 +12,23 @@ val SCREEN_SOURCES: Map<String, List<ScreenSource>> = mapOf(
         ScreenSource(
             label = Both("णमोकार जाप", "Namokar jaap"),
             basis = Both("आगम से", "From the agama"),
-            how = Both("णमोकार मंत्र जैन धर्म का मूल मंत्र है। माला में १०८ मोती होते हैं।", "The Namokar is the root mantra of Jainism. A mala has 108 beads."),
-            own = Both("दिनों की संख्या और अवधि का सुझाव इस ऐप का है।", "The suggested number of days and length are this app’s own."),
+            how = Both("तीन श्वास में एक णमोकार और नौ बार में 27 श्वास, यह विधि अनगार धर्मामृत 9/22-24 में है।", "Three breaths to one Namokar, nine times in 27 breaths: Anagara Dharmamrita 9/22-24."),
+            own = null,
             links = listOf(
                 SourceRef(Both("जैनकोष, “मंत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on mantra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0"),
+                SourceRef(Both("जैनकोष, “व्युत्सर्ग” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on kayotsarga and its breaths, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A5%81%E0%A4%A4%E0%A5%8D%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97"),
                 SourceRef(Both("जैनकोष, “णमोकार मंत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on the Namokar mantra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%A3%E0%A4%AE%E0%A5%8B%E0%A4%95%E0%A4%BE%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0")
             )
         ),
         ScreenSource(
-            label = Both("कर्म और दशा के मंत्र", "Mantras for a karma or period"),
-            basis = Both("ग्रंथ-मिलान शेष", "Text not yet checked"),
-            how = Both("किस कर्म के लिए कौन-सा जाप और कितनी बार, यह संकलित सूची से है।", "Which jaap to use for which karma, and how often, comes from a compiled list."),
-            own = Both("यह जोड़ी किसी देखे हुए मूल ग्रंथ में नहीं मिली। णमोकार का जाप सदा पर्याप्त है।", "This pairing was not found in any original text seen so far. The Namokar jaap is always enough."),
+            label = Both("कर्म का मंत्र", "Mantra for a karma"),
+            basis = Both("ज्योतिष-ग्रंथ से", "From a jyotish book"),
+            how = Both("मंत्र कर्मदहन व्रत के 156 मंत्रों और आठ कर्म-निवारण व्रतों में छपे हैं। हर मंत्र उस कर्म से रहित सिद्ध भगवान को नमस्कार है।", "The mantras are printed in the 156 of the Karma-dahan vrat and in the eight Karma-nivaran vrats. Each bows to the Siddha who is free of that karma."),
+            own = Both("कुण्डली से चुने कर्म के लिए इनमें से एक दिखाना इस ऐप का है। अभिषेक यहाँ केवल प्रासुक जल से है, और एकादशी की जगह अष्टमी-चतुर्दशी है।", "Showing one of them for the karma your chart points to is this app’s choice. Abhisheka is given here with pure water only, and ashtami and chaturdashi stand in place of ekadashi."),
             links = listOf(
-                SourceRef(Both("जैनकोष, “मंत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on mantra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0"),
-                SourceRef(Both("इस ऐप का शोध-नोट, मूल ग्रंथ से मिलान शेष है", "This app’s research note, not yet matched with an original text"), "https://github.com/notrishabhjain/kundali-jain/blob/main/references/extracted/Research_Report__computational_specification.md"),
-                SourceRef(Both("इस ऐप की गणना (कोड), कर्म और साधना की जोड़ी", "This app’s calculation (code), pairing of karma and practice"), "https://github.com/notrishabhjain/kundali-jain/blob/main/src/data/sadhana.ts")
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, कर्मदहन व्रत विधि: 156 मंत्र, तिथि सहित", "Encyclopedia of Jainism, Jambudweep Hastinapur, Karma-dahan vrat: 156 mantras with their tithis"), "https://encyclopediaofjainism.com/%e0%a5%a8%e0%a5%af-%e0%a4%95%e0%a4%b0%e0%a5%8d%e0%a4%ae%e0%a4%a6%e0%a4%b9%e0%a4%a8-%e0%a4%b5%e0%a5%8d%e0%a4%b0%e0%a4%a4-%e0%a4%b5%e0%a4%bf%e0%a4%a7%e0%a4%bf/"),
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, कर्म-निवारण व्रत: कथा, विधि और मंत्र", "Encyclopedia of Jainism, Jambudweep Hastinapur, Karma-nivaran vrat: story, method and mantra"), "https://encyclopediaofjainism.com/%e0%a5%a7%e0%a5%ad%e0%a5%ac-%e0%a4%9c%e0%a5%8d%e0%a4%9e%e0%a4%be%e0%a4%a8%e0%a4%be%e0%a4%b5%e0%a4%b0%e0%a4%a3%e0%a5%80%e0%a4%af%e0%a4%95%e0%a4%b0%e0%a5%8d%e0%a4%ae%e0%a4%a8%e0%a4%bf%e0%a4%b5/"),
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, कर्म-निवारण व्रत: कथा, विधि और मंत्र", "Encyclopedia of Jainism, Jambudweep Hastinapur, Karma-nivaran vrat: story, method and mantra"), "https://encyclopediaofjainism.com/%e0%a5%a7%e0%a5%ad%e0%a5%af-%e0%a4%ae%e0%a5%8b%e0%a4%b9%e0%a4%a8%e0%a5%80%e0%a4%af%e0%a4%95%e0%a4%b0%e0%a5%8d%e0%a4%ae-%e0%a4%a8%e0%a4%bf%e0%a4%b5%e0%a4%be%e0%a4%b0%e0%a4%a3-%e0%a4%b5/")
             )
         )
     ),
@@ -35,41 +36,45 @@ val SCREEN_SOURCES: Map<String, List<ScreenSource>> = mapOf(
         ScreenSource(
             label = Both("णमोकार जाप", "Namokar jaap"),
             basis = Both("आगम से", "From the agama"),
-            how = Both("णमोकार मंत्र जैन धर्म का मूल मंत्र है। माला में १०८ मोती होते हैं।", "The Namokar is the root mantra of Jainism. A mala has 108 beads."),
-            own = Both("दिनों की संख्या और अवधि का सुझाव इस ऐप का है।", "The suggested number of days and length are this app’s own."),
+            how = Both("तीन श्वास में एक णमोकार और नौ बार में 27 श्वास, यह विधि अनगार धर्मामृत 9/22-24 में है।", "Three breaths to one Namokar, nine times in 27 breaths: Anagara Dharmamrita 9/22-24."),
+            own = null,
             links = listOf(
                 SourceRef(Both("जैनकोष, “मंत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on mantra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0"),
+                SourceRef(Both("जैनकोष, “व्युत्सर्ग” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on kayotsarga and its breaths, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A5%81%E0%A4%A4%E0%A5%8D%E0%A4%B8%E0%A4%B0%E0%A5%8D%E0%A4%97"),
                 SourceRef(Both("जैनकोष, “णमोकार मंत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on the Namokar mantra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%A3%E0%A4%AE%E0%A5%8B%E0%A4%95%E0%A4%BE%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0")
             )
         ),
         ScreenSource(
-            label = Both("कर्म और दशा के मंत्र", "Mantras for a karma or period"),
-            basis = Both("ग्रंथ-मिलान शेष", "Text not yet checked"),
-            how = Both("किस कर्म के लिए कौन-सा जाप और कितनी बार, यह संकलित सूची से है।", "Which jaap to use for which karma, and how often, comes from a compiled list."),
-            own = Both("यह जोड़ी किसी देखे हुए मूल ग्रंथ में नहीं मिली। णमोकार का जाप सदा पर्याप्त है।", "This pairing was not found in any original text seen so far. The Namokar jaap is always enough."),
+            label = Both("कर्म का मंत्र", "Mantra for a karma"),
+            basis = Both("ज्योतिष-ग्रंथ से", "From a jyotish book"),
+            how = Both("मंत्र कर्मदहन व्रत के 156 मंत्रों और आठ कर्म-निवारण व्रतों में छपे हैं। हर मंत्र उस कर्म से रहित सिद्ध भगवान को नमस्कार है।", "The mantras are printed in the 156 of the Karma-dahan vrat and in the eight Karma-nivaran vrats. Each bows to the Siddha who is free of that karma."),
+            own = Both("कुण्डली से चुने कर्म के लिए इनमें से एक दिखाना इस ऐप का है। अभिषेक यहाँ केवल प्रासुक जल से है, और एकादशी की जगह अष्टमी-चतुर्दशी है।", "Showing one of them for the karma your chart points to is this app’s choice. Abhisheka is given here with pure water only, and ashtami and chaturdashi stand in place of ekadashi."),
             links = listOf(
-                SourceRef(Both("जैनकोष, “मंत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on mantra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0"),
-                SourceRef(Both("इस ऐप का शोध-नोट, मूल ग्रंथ से मिलान शेष है", "This app’s research note, not yet matched with an original text"), "https://github.com/notrishabhjain/kundali-jain/blob/main/references/extracted/Research_Report__computational_specification.md"),
-                SourceRef(Both("इस ऐप की गणना (कोड), कर्म और साधना की जोड़ी", "This app’s calculation (code), pairing of karma and practice"), "https://github.com/notrishabhjain/kundali-jain/blob/main/src/data/sadhana.ts")
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, कर्मदहन व्रत विधि: 156 मंत्र, तिथि सहित", "Encyclopedia of Jainism, Jambudweep Hastinapur, Karma-dahan vrat: 156 mantras with their tithis"), "https://encyclopediaofjainism.com/%e0%a5%a8%e0%a5%af-%e0%a4%95%e0%a4%b0%e0%a5%8d%e0%a4%ae%e0%a4%a6%e0%a4%b9%e0%a4%a8-%e0%a4%b5%e0%a5%8d%e0%a4%b0%e0%a4%a4-%e0%a4%b5%e0%a4%bf%e0%a4%a7%e0%a4%bf/"),
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, कर्म-निवारण व्रत: कथा, विधि और मंत्र", "Encyclopedia of Jainism, Jambudweep Hastinapur, Karma-nivaran vrat: story, method and mantra"), "https://encyclopediaofjainism.com/%e0%a5%a7%e0%a5%ad%e0%a5%ac-%e0%a4%9c%e0%a5%8d%e0%a4%9e%e0%a4%be%e0%a4%a8%e0%a4%be%e0%a4%b5%e0%a4%b0%e0%a4%a3%e0%a5%80%e0%a4%af%e0%a4%95%e0%a4%b0%e0%a5%8d%e0%a4%ae%e0%a4%a8%e0%a4%bf%e0%a4%b5/"),
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, कर्म-निवारण व्रत: कथा, विधि और मंत्र", "Encyclopedia of Jainism, Jambudweep Hastinapur, Karma-nivaran vrat: story, method and mantra"), "https://encyclopediaofjainism.com/%e0%a5%a7%e0%a5%ad%e0%a5%af-%e0%a4%ae%e0%a5%8b%e0%a4%b9%e0%a4%a8%e0%a5%80%e0%a4%af%e0%a4%95%e0%a4%b0%e0%a5%8d%e0%a4%ae-%e0%a4%a8%e0%a4%bf%e0%a4%b5%e0%a4%be%e0%a4%b0%e0%a4%a3-%e0%a4%b5/")
             )
         ),
         ScreenSource(
             label = Both("पूजा", "Puja"),
-            basis = Both("आगम से", "From the agama"),
-            how = Both("अष्ट-द्रव्य पूजा और अभिषेक का वर्णन जैनकोष के पूजा पृष्ठ पर है। यहाँ तेरापन्थ के अनुसार केवल प्रासुक जल का अभिषेक लिखा है।", "JainKosh describes worship with eight offerings and abhisheka. Following the Terapanth, only abhisheka with pure water is given here."),
-            own = Both("किस कर्म के लिए कौन-सी पूजा, यह जोड़ी इस ऐप की है।", "Which puja to do for which karma is this app’s pairing."),
+            basis = Both("ज्योतिष-ग्रंथ से", "From a jyotish book"),
+            how = Both("पूजा का क्रम और अर्घ्य छपी श्री आदिनाथ जिनपूजा से हैं। तेरापन्थ के अनुसार अभिषेक केवल प्रासुक जल से है।", "The order and the arghyas come from the printed Shri Adinath puja. Following the Terapanth, abhisheka is with pure water only."),
+            own = null,
             links = listOf(
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, श्री आदिनाथ जिनपूजा: आठ द्रव्य और पाँच कल्याणक के अर्घ्य", "Encyclopedia of Jainism, Jambudweep Hastinapur, Shri Adinath puja: the eight offerings and the five kalyanak arghyas"), "https://encyclopediaofjainism.com/%e0%a4%b6%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%86%e0%a4%a6%e0%a4%bf%e0%a4%a8%e0%a4%be%e0%a4%a5-%e0%a4%9c%e0%a4%bf%e0%a4%a8%e0%a4%aa%e0%a5%82%e0%a4%9c%e0%a4%be-2/"),
                 SourceRef(Both("जैनकोष, “पूजा” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on worship, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AA%E0%A5%82%E0%A4%9C%E0%A4%BE"),
                 SourceRef(Both("जैनकोष, “अभिषेक” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on abhisheka, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%85%E0%A4%AD%E0%A4%BF%E0%A4%B7%E0%A5%87%E0%A4%95")
             )
         ),
         ScreenSource(
             label = Both("भक्तामर पद्य", "Bhaktamar verses"),
-            basis = Both("आगम से", "From the agama"),
-            how = Both("पद्यों का पाठ दिगम्बर ४८-पद्य पाठ से मिलाया गया है।", "The verses are matched with the Digambar text of 48 verses."),
-            own = Both("कर्म या नक्षत्र से पद्य चुनना परम्परा और इस ऐप का है, आगम का नहीं।", "Choosing a verse from a karma or star is tradition and this app’s own, not agama."),
+            basis = Both("ज्योतिष-ग्रंथ से", "From a jyotish book"),
+            how = Both("पद्य दिगम्बर 48-पद्य पाठ से, ऋद्धि और मंत्र छपी विधि से शब्दशः मिलाए गए हैं। भक्तामर व्रत में हर मंत्र 108 बार जपा जाता है।", "The verses match the Digambar text of 48, and the riddhis and mantras match the printed method word for word. The Bhaktamar vrat gives 108 repetitions of each mantra."),
+            own = Both("आपके नक्षत्र और कर्म से पद्य चुनना इस ऐप का है। श्लोक 38 से 47 के छपे मंत्र भय या रोग हरने की और श्लोक 24 का मंत्र अन्य देवों की बात करता है; इनकी जगह सामान्य मंत्र रखा गया है।", "Choosing a verse from your star and karma is this app’s own. The printed mantras of verses 38 to 47 speak of removing danger or illness, and that of verse 24 names other deities, so a general mantra is given for these."),
             links = listOf(
                 SourceRef(Both("भक्तामर स्तोत्र, आचार्य मानतुंग, दिगम्बर पाठ, ४८ पद्य", "Bhaktamar Stotra, Acharya Manatunga, Digambar text, 48 verses"), "https://github.com/notrishabhjain/kundali-jain/blob/main/references/extracted/BKT-DJW__bhaktamar_48_digambar.md"),
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, भक्तामर व्रत विधि: 48 मंत्र और 108 जाप", "Encyclopedia of Jainism, Jambudweep Hastinapur, Bhaktamar vrat: 48 mantras and 108 repetitions"), "https://encyclopediaofjainism.com/%e0%a5%ab%e0%a5%a7-%e0%a4%ad%e0%a4%95%e0%a5%8d%e0%a4%a4%e0%a4%be%e0%a4%ae%e0%a4%b0-%e0%a4%b5%e0%a5%8d%e0%a4%b0%e0%a4%a4-%e0%a4%b5%e0%a4%bf%e0%a4%a7%e0%a4%bf/"),
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, भक्तामर की ऋद्धियाँ: 48 ऋद्धि-मंत्र", "Encyclopedia of Jainism, Jambudweep Hastinapur, Riddhis of the Bhaktamar: 48 riddhi mantras"), "https://encyclopediaofjainism.com/176480-2/"),
                 SourceRef(Both("जैनकोष, “भक्तामर स्तोत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on the Bhaktamar Stotra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AD%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%AE%E0%A4%B0_%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%8B%E0%A4%A4%E0%A5%8D%E0%A4%B0")
             )
         )
@@ -78,8 +83,8 @@ val SCREEN_SOURCES: Map<String, List<ScreenSource>> = mapOf(
         ScreenSource(
             label = Both("ध्यान", "Meditation"),
             basis = Both("आगम से", "From the agama"),
-            how = Both("पंच परमेष्ठी के आलम्बन का ध्यान पदस्थ ध्यान है।", "Meditation resting on the five supreme beings is padastha dhyana."),
-            own = Both("समय, चरण और दिनों की संख्या इस ऐप के सुझाव हैं।", "The timings, steps and number of days are this app’s suggestions."),
+            how = Both("पंच परमेष्ठी के अक्षरों का ध्यान पदस्थ ध्यान है। 35, 16, 6, 5, 4, 2 और 1 अक्षर के मंत्र द्रव्यसंग्रह 49 में हैं।", "Meditation on the syllables of the five supreme beings is padastha dhyana. Mantras of 35, 16, 6, 5, 4, 2 and 1 syllables are in Dravyasangraha 49."),
+            own = null,
             links = listOf(
                 SourceRef(Both("जैनकोष, “ध्यान” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on meditation, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8"),
                 SourceRef(Both("जैनकोष, “पदस्थध्यान” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on padastha meditation, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AA%E0%A4%A6%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8"),
@@ -91,23 +96,23 @@ val SCREEN_SOURCES: Map<String, List<ScreenSource>> = mapOf(
         ScreenSource(
             label = Both("साधना-क्रम", "Course of practice"),
             basis = Both("ऐप की रचना", "This app’s own"),
-            how = Both("जाप, ध्यान और नियम शास्त्रीय साधनाएँ हैं।", "Jaap, meditation and vows are practices from the texts."),
-            own = Both("१०८ या ४० दिन का क्रम और उसके चरण इस ऐप की रचना हैं।", "The course of 108 or 40 days and its stages are this app’s own."),
+            how = Both("जाप, सामायिक, स्वाध्याय और अष्टमी-चतुर्दशी का नियम श्रावकाचार से हैं।", "Jaap, samayik, study and the ashtami and chaturdashi vow come from the conduct texts."),
+            own = Both("दिनों की संख्या और क्रम इस ऐप की योजना है। किसी ग्रंथ में 40 या 108 दिन की अवधि नहीं मिली।", "The number of days and the order are this app’s plan. No text was found that sets 40 or 108 days."),
             links = listOf(
-                SourceRef(Both("जैनकोष, “मंत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on mantra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0"),
-                SourceRef(Both("जैनकोष, “ध्यान” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on meditation, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8"),
-                SourceRef(Both("जैनकोष, “पिंडस्थध्यान” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on pindastha meditation, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AA%E0%A4%BF%E0%A4%82%E0%A4%A1%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8")
+                SourceRef(Both("जैनकोष, “सामायिक” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on samayik, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%B8%E0%A4%BE%E0%A4%AE%E0%A4%BE%E0%A4%AF%E0%A4%BF%E0%A4%95"),
+                SourceRef(Both("जैनकोष, “प्रोषधोपवास” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on fasting on parva days, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%B7%E0%A4%A7%E0%A5%8B%E0%A4%AA%E0%A4%B5%E0%A4%BE%E0%A4%B8"),
+                SourceRef(Both("जैनकोष, “मंत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on mantra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0")
             )
         ),
         ScreenSource(
-            label = Both("कर्म और दशा के मंत्र", "Mantras for a karma or period"),
-            basis = Both("ग्रंथ-मिलान शेष", "Text not yet checked"),
-            how = Both("किस कर्म के लिए कौन-सा जाप और कितनी बार, यह संकलित सूची से है।", "Which jaap to use for which karma, and how often, comes from a compiled list."),
-            own = Both("यह जोड़ी किसी देखे हुए मूल ग्रंथ में नहीं मिली। णमोकार का जाप सदा पर्याप्त है।", "This pairing was not found in any original text seen so far. The Namokar jaap is always enough."),
+            label = Both("कर्म का मंत्र", "Mantra for a karma"),
+            basis = Both("ज्योतिष-ग्रंथ से", "From a jyotish book"),
+            how = Both("मंत्र कर्मदहन व्रत के 156 मंत्रों और आठ कर्म-निवारण व्रतों में छपे हैं। हर मंत्र उस कर्म से रहित सिद्ध भगवान को नमस्कार है।", "The mantras are printed in the 156 of the Karma-dahan vrat and in the eight Karma-nivaran vrats. Each bows to the Siddha who is free of that karma."),
+            own = Both("कुण्डली से चुने कर्म के लिए इनमें से एक दिखाना इस ऐप का है। अभिषेक यहाँ केवल प्रासुक जल से है, और एकादशी की जगह अष्टमी-चतुर्दशी है।", "Showing one of them for the karma your chart points to is this app’s choice. Abhisheka is given here with pure water only, and ashtami and chaturdashi stand in place of ekadashi."),
             links = listOf(
-                SourceRef(Both("जैनकोष, “मंत्र” पृष्ठ, मूल ग्रंथों के उद्धरण सहित", "JainKosh, page on mantra, quoting the original texts"), "https://www.jainkosh.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A4%E0%A5%8D%E0%A4%B0"),
-                SourceRef(Both("इस ऐप का शोध-नोट, मूल ग्रंथ से मिलान शेष है", "This app’s research note, not yet matched with an original text"), "https://github.com/notrishabhjain/kundali-jain/blob/main/references/extracted/Research_Report__computational_specification.md"),
-                SourceRef(Both("इस ऐप की गणना (कोड), कर्म और साधना की जोड़ी", "This app’s calculation (code), pairing of karma and practice"), "https://github.com/notrishabhjain/kundali-jain/blob/main/src/data/sadhana.ts")
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, कर्मदहन व्रत विधि: 156 मंत्र, तिथि सहित", "Encyclopedia of Jainism, Jambudweep Hastinapur, Karma-dahan vrat: 156 mantras with their tithis"), "https://encyclopediaofjainism.com/%e0%a5%a8%e0%a5%af-%e0%a4%95%e0%a4%b0%e0%a5%8d%e0%a4%ae%e0%a4%a6%e0%a4%b9%e0%a4%a8-%e0%a4%b5%e0%a5%8d%e0%a4%b0%e0%a4%a4-%e0%a4%b5%e0%a4%bf%e0%a4%a7%e0%a4%bf/"),
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, कर्म-निवारण व्रत: कथा, विधि और मंत्र", "Encyclopedia of Jainism, Jambudweep Hastinapur, Karma-nivaran vrat: story, method and mantra"), "https://encyclopediaofjainism.com/%e0%a5%a7%e0%a5%ad%e0%a5%ac-%e0%a4%9c%e0%a5%8d%e0%a4%9e%e0%a4%be%e0%a4%a8%e0%a4%be%e0%a4%b5%e0%a4%b0%e0%a4%a3%e0%a5%80%e0%a4%af%e0%a4%95%e0%a4%b0%e0%a5%8d%e0%a4%ae%e0%a4%a8%e0%a4%bf%e0%a4%b5/"),
+                SourceRef(Both("जैन विश्वकोश, जम्बूद्वीप हस्तिनापुर, कर्म-निवारण व्रत: कथा, विधि और मंत्र", "Encyclopedia of Jainism, Jambudweep Hastinapur, Karma-nivaran vrat: story, method and mantra"), "https://encyclopediaofjainism.com/%e0%a5%a7%e0%a5%ad%e0%a5%af-%e0%a4%ae%e0%a5%8b%e0%a4%b9%e0%a4%a8%e0%a5%80%e0%a4%af%e0%a4%95%e0%a4%b0%e0%a5%8d%e0%a4%ae-%e0%a4%a8%e0%a4%bf%e0%a4%b5%e0%a4%be%e0%a4%b0%e0%a4%a3-%e0%a4%b5/")
             )
         )
     ),
@@ -116,12 +121,11 @@ val SCREEN_SOURCES: Map<String, List<ScreenSource>> = mapOf(
             label = Both("कर्म मिलान", "Karma Milan"),
             basis = Both("ऐप की रचना", "This app’s own"),
             how = Both("दोनों कुण्डलियों की राशि, नक्षत्र, मुख्य कर्म, कर्म-दशा और तीर्थंकर आमने-सामने रखे गए हैं।", "The rashi, star, main karma, karma period and Tirthankara of both charts are placed side by side."),
-            own = Both("यह मिलान इस ऐप का अपना है। किसी ग्रंथ का गुण-मिलान यहाँ नहीं है और कोई अंक नहीं दिया जाता।", "This comparison is the app’s own. It is not the point-matching of any text, and no score is given."),
+            own = Both("यह मिलान इस ऐप का अपना है। भारतीय ज्योतिष पृ. 456-466 में गुण-मिलान है, पर वह विवाह के लिए है और यहाँ नहीं किया जाता। कोई अंक नहीं दिया जाता।", "This comparison is the app’s own. Bharatiya Jyotish pp. 456-466 has the matching of gunas, but that is for marriage and is not done here. No score is given."),
             links = listOf(
                 SourceRef(Both("इस ऐप की गणना (कोड), सूर्य-चन्द्र: Meeus, Astronomical Algorithms; लाहिड़ी अयनांश", "This app’s calculation (code), Sun and Moon: Meeus, Astronomical Algorithms; Lahiri ayanamsa"), "https://github.com/notrishabhjain/kundali-jain/blob/main/src/lib/astronomy.ts"),
                 SourceRef(Both("तिलोयपण्णत्ती, ४/५२६-५४९, २४ तीर्थंकरों के जन्म-नक्षत्र", "Tiloyapannatti, 4/526-549, birth stars of the 24 Tirthankaras"), "https://github.com/notrishabhjain/kundali-jain/blob/main/references/extracted/TLP-1__tirthankara_kalyanaka_nakshatras.md"),
-                SourceRef(Both("इस ऐप की गणना (कोड), कर्म-तालिका और दशा-वर्ष", "This app’s calculation (code), table of karmas and dasha years"), "https://github.com/notrishabhjain/kundali-jain/blob/main/src/data/karmaUdaya.ts"),
-                SourceRef(Both("इस ऐप का शोध-नोट, मूल ग्रंथ से मिलान शेष है", "This app’s research note, not yet matched with an original text"), "https://github.com/notrishabhjain/kundali-jain/blob/main/references/extracted/Research_Report__computational_specification.md")
+                SourceRef(Both("इस ऐप की गणना (कोड), कर्म-तालिका और दशा-वर्ष", "This app’s calculation (code), table of karmas and dasha years"), "https://github.com/notrishabhjain/kundali-jain/blob/main/src/data/karmaUdaya.ts")
             )
         )
     )

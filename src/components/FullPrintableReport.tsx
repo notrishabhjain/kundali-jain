@@ -27,7 +27,38 @@ interface Props {
 }
 
 /** Numbered pages; the cover and the overview carry no number. */
-const TOTAL = 28;
+/** The contents page. Each listed page takes its number from here, so the two cannot differ. */
+const CONTENTS = [
+  { title: 'वर्तमान विश्लेषण', page: 2 },
+  { title: 'अष्ट-कर्म मंडल', page: 3 },
+  { title: 'जन्म-नक्षत्र विश्लेषण', page: 5 },
+  { title: 'जीवन के क्षेत्र', page: 6 },
+  { title: 'लग्न कुण्डली और ग्रह', page: 7 },
+  { title: 'ग्रहों के छह बल और दश वर्ग', page: 8 },
+  { title: 'वैदिक पद्धति से तुलना', page: 9 },
+  { title: 'कर्म मण्डला', page: 10 },
+  { title: 'दैनिक चर्या एवं जाप', page: 11 },
+  { title: 'उन्नत जाप साधना भाग १', page: 12 },
+  { title: 'उन्नत जाप साधना भाग २', page: 13 },
+  { title: 'यंत्र साधना भाग १', page: 14 },
+  { title: 'यंत्र साधना भाग २', page: 15 },
+  { title: 'मुख्य कर्म की पूजा', page: 16 },
+  { title: 'पंच कल्याणक', page: 17 },
+  { title: 'नवग्रह विधान', page: 18 },
+  { title: 'तंत्र साधना', page: 19 },
+  { title: 'धर्ममार्ग भाग १', page: 20 },
+  { title: 'धर्ममार्ग भाग २', page: 21 },
+  { title: 'पाक्षिक व्रत', page: 22 },
+  { title: 'तीर्थ यात्रा भाग १', page: 23 },
+  { title: 'तीर्थ यात्रा भाग २', page: 24 },
+  { title: 'मुहूर्त', page: 25 },
+  { title: 'साधना ट्रैकर भाग १', page: 26 },
+  { title: 'साधना ट्रैकर भाग २', page: 27 },
+  { title: 'स्रोत सूची', page: 28 },
+  { title: 'निष्कर्ष', page: 29 },
+];
+const pageOf = (title: string) => CONTENTS.find((c) => c.title === title)!.page;
+const TOTAL = 29;
 
 const ReportPage = ({ children, pageNumber, totalPages }: { children: ReactNode, pageNumber?: number, totalPages?: number }) => (
   <div className="pdf-page bg-white relative flex flex-col mx-auto" style={{
@@ -105,42 +136,17 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
       {/* Index Page */}
       <ReportPage pageNumber={1} totalPages={TOTAL}>
         <div className="py-12 px-8 flex-1 flex flex-col">
-          <div className="text-center mb-16">
+          <div className="text-center mb-12">
             <h2 data-part-of="cover" className="text-5xl font-bold text-amber-900 inline-block border-b-4 border-amber-300 pb-4 px-12 relative">
                <span className="absolute -left-8 top-1/2 -translate-y-1/2 text-2xl text-amber-600">❖</span>
                अनुक्रमणिका
                <span className="absolute -right-8 top-1/2 -translate-y-1/2 text-2xl text-amber-600">❖</span>
             </h2>
           </div>
-          <div className="w-full max-w-3xl mx-auto space-y-6">
-            {[
-              { num: '१', title: 'वर्तमान विश्लेषण', page: '2' },
-              { num: '२', title: 'अष्ट-कर्म मंडल', page: '3' },
-              { num: '३', title: 'जन्म-नक्षत्र विश्लेषण', page: '5' },
-              { num: '४', title: 'जीवन के क्षेत्र और ग्रह-स्थिति', page: '6' },
-              { num: '५', title: 'वैदिक पद्धति से तुलना', page: '8' },
-              { num: '६', title: 'कर्म मण्डला', page: '9' },
-              { num: '७', title: 'दैनिक चर्या एवं जाप', page: '10' },
-              { num: '८', title: 'उन्नत जाप साधना भाग १', page: '11' },
-              { num: '९', title: 'उन्नत जाप साधना भाग २', page: '12' },
-              { num: '१०', title: 'यंत्र साधना भाग १', page: '13' },
-              { num: '११', title: 'यंत्र साधना भाग २', page: '14' },
-              { num: '१२', title: 'पंच कल्याणक भाग १', page: '15' },
-              { num: '१३', title: 'विशेष पूजा भाग २', page: '16' },
-              { num: '१४', title: 'तंत्र साधना', page: '18' },
-              { num: '१५', title: 'धर्ममार्ग भाग १', page: '19' },
-              { num: '१६', title: 'धर्ममार्ग भाग २', page: '20' },
-              { num: '१७', title: 'पाक्षिक व्रत', page: '21' },
-              { num: '१८', title: 'तीर्थ यात्रा भाग १', page: '22' },
-              { num: '१९', title: 'तीर्थ यात्रा भाग २', page: '23' },
-              { num: '२०', title: 'मुहूर्त', page: '24' },
-              { num: '२१', title: 'साधना ट्रैकर भाग १', page: '25' },
-              { num: '२२', title: 'साधना ट्रैकर भाग २', page: '26' },
-              { num: '२३', title: 'स्रोत सूची', page: '27' },
-              { num: '२४', title: 'निष्कर्ष', page: '28' }
-            ].map((item, idx) => (
-              <div key={idx} className="flex items-center gap-4 group">
-                <span className="text-xl font-bold text-amber-700 min-w-8">{item.num}.</span>
+          <div className="w-full max-w-3xl mx-auto space-y-4">
+            {CONTENTS.map((item, idx) => (
+              <div key={item.title} className="flex items-center gap-4 group">
+                <span className="text-xl font-bold text-amber-700 min-w-8">{idx + 1}.</span>
                 <span className="text-xl font-bold text-amber-900">{item.title}</span>
                 <div className="flex-1 border-b-2 border-dotted border-amber-200 mt-2 mx-2"></div>
                 <span className="text-xl font-bold text-amber-600">{item.page}</span>
@@ -154,11 +160,11 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
         <div className="w-full"><Overview profile={profile} forExport /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={2} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('वर्तमान विश्लेषण')} totalPages={TOTAL}>
         <div className="w-full"><VartamanTab profile={profile} part={1} forExport={true} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={3} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('अष्ट-कर्म मंडल')} totalPages={TOTAL}>
         <div className="w-full"><VartamanTab profile={profile} part={2} forExport={true} /></div>
       </ReportPage>
 
@@ -166,29 +172,33 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
         <div className="w-full"><VartamanTab profile={profile} part={3} forExport={true} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={5} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('जन्म-नक्षत्र विश्लेषण')} totalPages={TOTAL}>
         <div className="w-full"><BirthChart profile={profile} part={1} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={6} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('जीवन के क्षेत्र')} totalPages={TOTAL}>
         <div className="w-full"><LifeReadings profile={profile} forExport /></div>
       </ReportPage>
 
       {/* Grahas, lagna and bhavas get a page of their own — the table and the
           twelve-bhava grid do not fit legibly alongside the nakshatra analysis. */}
-      <ReportPage pageNumber={7} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('लग्न कुण्डली और ग्रह')} totalPages={TOTAL}>
         <div className="w-full"><BirthChart profile={profile} part={3} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={8} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('ग्रहों के छह बल और दश वर्ग')} totalPages={TOTAL}>
+        <div className="w-full"><BirthChart profile={profile} part={4} /></div>
+      </ReportPage>
+
+      <ReportPage pageNumber={pageOf('वैदिक पद्धति से तुलना')} totalPages={TOTAL}>
         <div className="w-full"><VedicComparison profile={profile} forExport /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={9} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('कर्म मण्डला')} totalPages={TOTAL}>
         <div className="w-full"><KarmaProfile profile={profile} /></div>
       </ReportPage>
       
-      <ReportPage pageNumber={10} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('दैनिक चर्या एवं जाप')} totalPages={TOTAL}>
         {(() => {
           const sadhana = getKarmaSadhana(profile.dominantKarmaEn);
           return (
@@ -221,87 +231,87 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
         })()}
       </ReportPage>
 
-      <ReportPage pageNumber={11} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('उन्नत जाप साधना भाग १')} totalPages={TOTAL}>
         <div className="w-full space-y-8 pt-2">
             <div><JaapSadhana profile={profile} part={1} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={12} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('उन्नत जाप साधना भाग २')} totalPages={TOTAL}>
         <div className="w-full space-y-8 pt-2">
             <div><JaapSadhana profile={profile} part={2} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={13} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('यंत्र साधना भाग १')} totalPages={TOTAL}>
         <div className="w-full space-y-8 pt-2">
           <h3 className="text-3xl font-bold text-orange-900 border-b-2 border-orange-200 pb-2 mb-4">उन्नत साधना एवं यंत्र स्थापना<FieldInfo field="yantra" className="ml-1.5" /></h3>
           <div><YantraSadhana profile={profile} part={1} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={14} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('यंत्र साधना भाग २')} totalPages={TOTAL}>
         <div className="w-full space-y-8 pt-2">
           <div><YantraSadhana profile={profile} part={2} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={15} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('मुख्य कर्म की पूजा')} totalPages={TOTAL}>
         <div className="w-full space-y-8 pt-2">
           <div><ViseshPujas profile={profile} part={1} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={16} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('पंच कल्याणक')} totalPages={TOTAL}>
         <div className="w-full space-y-8 pt-2">
           <div><ViseshPujas profile={profile} part={2} /></div>
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={17} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('नवग्रह विधान')} totalPages={TOTAL}>
         <div className="w-full"><ViseshPujas profile={profile} part={3} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={18} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('तंत्र साधना')} totalPages={TOTAL}>
         <div className="w-full space-y-8 pt-2">
           <h3 className="text-3xl font-bold text-orange-900 border-b-2 border-orange-200 pb-2 mb-4">तंत्र साधना<FieldInfo field="anushthaan" className="ml-1.5" /></h3>
           <div><TantraSadhana profile={profile} /></div>
         </div>
       </ReportPage>
       
-      <ReportPage pageNumber={19} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('धर्ममार्ग भाग १')} totalPages={TOTAL}>
         <div className="w-full"><DharmaMarg profile={profile} forExport={true} part={1} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={20} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('धर्ममार्ग भाग २')} totalPages={TOTAL}>
         <div className="w-full"><DharmaMarg profile={profile} forExport={true} part={2} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={21} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('पाक्षिक व्रत')} totalPages={TOTAL}>
         <div className="w-full"><VratCalendar profile={profile} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={22} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('तीर्थ यात्रा भाग १')} totalPages={TOTAL}>
         <div className="w-full"><TirthaYatra profile={profile} forExport={true} part={1} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={23} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('तीर्थ यात्रा भाग २')} totalPages={TOTAL}>
         <div className="w-full"><TirthaYatra profile={profile} forExport={true} part={2} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={24} totalPages={TOTAL}>
-        <div className="w-full"><MuhurtaCalculator profile={profile} /></div>
+      <ReportPage pageNumber={pageOf('मुहूर्त')} totalPages={TOTAL}>
+        <div className="w-full"><MuhurtaCalculator profile={profile} printable /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={25} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('साधना ट्रैकर भाग १')} totalPages={TOTAL}>
         <div className="w-full"><SadhanaDashboard profile={profile} forExport={true} part={1} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={26} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('साधना ट्रैकर भाग २')} totalPages={TOTAL}>
         <div className="w-full"><SadhanaDashboard profile={profile} forExport={true} part={2} /></div>
       </ReportPage>
 
-      <ReportPage pageNumber={27} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('स्रोत सूची')} totalPages={TOTAL}>
         <div className="w-full">
           <h2 className="text-2xl font-bold text-gray-900" data-part-of="sources">स्रोत</h2>
           <p className="mt-2 mb-6">रिपोर्ट में शीर्षक के पास लिखी संख्या, जैसे [5], इस सूची का क्रम है। नीली पंक्ति दबाने पर वह पृष्ठ खुलता है।</p>
@@ -309,7 +319,7 @@ const FullPrintableReport = ({ profile, forExport }: Props) => {
         </div>
       </ReportPage>
 
-      <ReportPage pageNumber={28} totalPages={TOTAL}>
+      <ReportPage pageNumber={pageOf('निष्कर्ष')} totalPages={TOTAL}>
         <div className="flex-1 w-full flex flex-col items-center justify-center text-center space-y-8 px-12">
           <h2 className="text-5xl font-bold text-amber-900" data-part-of="cover">निष्कर्ष</h2>
           <p className="text-2xl text-amber-800 leading-relaxed">

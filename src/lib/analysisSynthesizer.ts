@@ -10,6 +10,7 @@
 //  - Three-layer dashā synthesis (mahā → antar → pratyantar): MP-§D2.
 //  - Tirthankara affinity weaving: MP-§C1 + MP-§C2.
 //
+import { TIRTHANKARAS } from '../data/tirthankaras';
 import { getObservedTithis, tithiName, toDateStr, type ObservedTithi } from './jainCalendar';
 import { computeGrahaChart, type GrahaChart } from './planets';
 import {
@@ -152,24 +153,13 @@ const NATURE_HINDI: Record<string, string> = {
 
 // ─── Tirthankara affinity ─────────────────────────────────────────────────────
 
-const TIRTHANKAR_HI_TO_EN: Record<string, string> = {
-  'ऋषभदेव': 'Rishabhdev', 'आदिनाथ': 'Adinatha', 'अजितनाथ': 'Ajitnatha', 'संभवनाथ': 'Sambhavanatha',
-  'अभिनन्दननाथ': 'Abhinandananatha', 'सुमतिनाथ': 'Sumatinatha', 'पद्मप्रभु': 'Padmaprabhu',
-  'सुपार्श्वनाथ': 'Suparshvanatha', 'चन्द्रप्रभु': 'Chandraprabhu', 'सुविधिनाथ': 'Suvidhinate',
-  'शीतलनाथ': 'Shitalnatha', 'श्रेयांसनाथ': 'Shreyamsanatha', 'वासुपूज्यनाथ': 'Vasupujyanatha',
-  'विमलनाथ': 'Vimalnatha', 'अनंतनाथ': 'Anantnatha', 'धर्मनाथ': 'Dharmanatha',
-  'शान्तिनाथ': 'Shantinatha', 'कुन्थुनाथ': 'Kunthunatha', 'अरनाथ': 'Aranatha',
-  'मल्लिनाथ': 'Mallinatha', 'मुनिसुव्रतनाथ': 'Munisuvratanatha', 'नमिनाथ': 'Naminatha',
-  'नेमिनाथ': 'Neminatha', 'पार्श्वनाथ': 'Parshvanatha', 'महावीर स्वामी': 'Mahavira'
-};
-
 function getTirthankarAffinity(nakshatra: typeof NAKSHATRAS[0]): { en: string; hi: string } {
   if (nakshatra.tirthankaras_born.length > 0) {
     const first = nakshatra.tirthankaras_born[0];
     // Extract Hindi name from "नमिनाथ (21)" style
     const match = first.match(/^([^\(]+)/);
     const hi = match ? match[1].trim() : first;
-    const en = TIRTHANKAR_HI_TO_EN[hi] || hi;
+    const en = TIRTHANKARAS.find((t) => t.hindi_name === hi)?.name ?? hi;
     return { en, hi };
   }
   // Default by karma type
@@ -432,10 +422,9 @@ export class AnalysisSynthesizer {
   /** Today in a few plain lines: the day, the period, and what to work on. */
   static generateTodaysMessage(profile: UserProfile, day: DayContext): string {
     const karma = getKarmaUdaya(profile.currentDasha.lord);
-    const nak = getNakshatraByName(profile.birthNakshatra);
     return [
       `जय जिनेन्द्र। आज ${day.tithi}, ${day.vara} है।`,
-      `आप ${profile.birthNakshatraHindi} नक्षत्र में जन्मे हैं; ${nak?.spiritual_traits ?? 'साधना'} आपके स्वाभाविक गुण हैं।`,
+      `आपका जन्म-नक्षत्र ${profile.birthNakshatraHindi} है।`,
       `इस समय आपकी साधना का विषय ${profile.currentDasha.lord_hindi} कर्म है।`,
       karma ? `आज इन पर ध्यान दें: ${karma.dailyHindi}` : '',
     ].filter(Boolean).join('\n');

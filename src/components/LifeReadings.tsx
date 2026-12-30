@@ -1,6 +1,6 @@
 // The twelve areas of life and the periods, each statement with its reasons.
 import { useState } from 'react';
-import { ChevronDown, Minus, Plus } from 'lucide-react';
+import { ChevronDown, Dot, Minus, Plus } from 'lucide-react';
 import { fmtDate, fmtMonth, tb } from '../i18n';
 import type { UserProfile } from '../lib/engineFacade';
 import { getReading } from '../lib/reading';
@@ -21,6 +21,8 @@ function areaPages(h: HouseReading): SourceLink[] {
   return h.occupants.map((g) => bj(grahaInBhavaPage(g, h.house), { hi: `${GRAHA_NAME[g].hi} भाव ${h.house} में`, en: `${GRAHA_NAME[g].en} in house ${h.house}` }));
 }
 
+const sum = (list: HouseReading['reasons']) => list.reduce((t, x) => t + x.weight, 0);
+
 function Area({ h, open: start }: { h: HouseReading; open: boolean }) {
   const [open, setOpen] = useState(start);
   const good = h.reasons.filter((x) => x.good);
@@ -40,7 +42,26 @@ function Area({ h, open: start }: { h: HouseReading; open: boolean }) {
         {h.strengths.map((s, i) => <p key={`s${i}`} className="flex gap-2"><Plus className="w-5 h-5 mt-1 shrink-0 text-emerald-700" aria-hidden /><span>{tb(s)}</span></p>)}
         {h.cautions.map((s, i) => <p key={`c${i}`} className="flex gap-2"><Minus className="w-5 h-5 mt-1 shrink-0 text-rose-700" aria-hidden /><span>{tb(s)}</span></p>)}
       </div>
-      {h.chalitNote && <p className="mt-3 text-sm text-gray-700"><span data-no-translate="">{tb(h.chalitNote)}</span><FieldInfo field="chalit" className="ml-1" /></p>}
+      {h.rules.length > 0 && (
+        <div className="mt-3 border-l-4 border-indigo-200 pl-3">
+          <h4 className="text-sm font-semibold text-indigo-900">पुस्तक के विशेष नियम<FieldInfo field="houseRules" className="ml-1" /></h4>
+          <ul className="mt-1 space-y-1.5" data-no-translate="">
+            {h.rules.map((x, i) => (
+              <li key={i} className="flex gap-2">
+                {x.tone === 'good' ? <Plus className="w-5 h-5 mt-1 shrink-0 text-emerald-700" aria-hidden /> : x.tone === 'care' ? <Minus className="w-5 h-5 mt-1 shrink-0 text-rose-700" aria-hidden /> : <Dot className="w-5 h-5 mt-1 shrink-0 text-amber-700" aria-hidden />}
+                <span>
+                  {tb(x.result)}{tb({ hi: '।', en: '.' })}
+                  {open && <span className="block text-sm text-gray-600">{tb(x.why)} <PageLink link={bj(x.page)}>{tb({ hi: `पृ. ${x.page}`, en: `p. ${x.page}` })}</PageLink></span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {h.rules.some((x) => x.tone === 'good') && h.rules.some((x) => x.tone === 'care') && (
+            <p className="mt-1.5 text-sm text-gray-600" data-no-translate="">{tb({ hi: 'पुस्तक के ये नियम एक-दूसरे से अलग हैं। दोनों ओर के नियम मिलें तो दोनों बातें कुछ-कुछ दिखती हैं।', en: 'The book lists these rules separately. When they point both ways, expect some of each.' })}</p>
+          )}
+        </div>
+      )}
+      {h.boundaryNote && <p className="mt-3 text-sm text-gray-700"><span data-no-translate="">{tb(h.boundaryNote)}</span><FieldInfo field="chalit" className="ml-1" /></p>}
       {h.verdict !== 'strong' && (
         <div className="mt-3 rounded-xl bg-orange-50 p-3">
           <p className="text-sm font-semibold text-orange-900">क्या करें (कर्म: {tb(h.karma)})<FieldInfo field="bhavaPractice" className="ml-1.5" /></p>
@@ -52,7 +73,7 @@ function Area({ h, open: start }: { h: HouseReading; open: boolean }) {
       </button>
       {open && (
         <div className="text-sm space-y-2 border-t border-gray-200 pt-3">
-          <p>पक्ष में {good.length}, विपक्ष में {hard.length}।</p>
+          <p>पक्ष में {sum(good)} अंक, विपक्ष में {sum(hard)} अंक।</p>
           <ul className="space-y-1" data-no-translate="">
             {[...good, ...hard].map((x, i) => (
               <li key={i} className="flex gap-2">

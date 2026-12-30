@@ -1,8 +1,14 @@
 // Turns a computed chart into direct statements, each with its reasons.
 //
 // Method. Source: BJ-NCS p. 257 (judging a bhava), p. 254 (aspects, dignity),
-// p. 195 (friendship), pp. 198-202 (Vimshottari), pp. 379-385 (period results),
-// p. 366 (rise of fortune).
+// pp. 177-181 (houses by their boundaries), p. 195 (friendship), p. 242
+// (strength), p. 250 (when the Moon and Mercury are benefic), pp. 252, 255-256
+// (significators), pp. 198-202 (Vimshottari), pp. 379-385 (period results),
+// p. 366 (rise of fortune). The special rules of each house: data/houseRules.ts.
+//
+// A graha counts in the house whose boundaries hold it (chalit), because "without
+// the chalit the place of a graha is not rightly known" (p. 180). The rashi and
+// the lord of a house stay those of the birth chart counted from the lagna.
 //
 // What is this app's own, and is said so on screen: every rule counts as one
 // point, and two points either way decide the word (strong / mixed / needs
@@ -11,10 +17,13 @@
 // The grahas are nimitta. They indicate; the bhavas of the soul bind karma.
 // Nothing here speaks of disease, death, the next birth or a guaranteed result.
 import {
-  BENEFIC, BHAVA, BHAVA_PRACTICE, DASHA_BY_RASHI, EXALTED, FORTUNE_YEAR, FRIENDS, FULL_SIGHT,
+  BHAVA, BHAVA_PRACTICE, DASHA_BY_RASHI, EXALTED, FORTUNE_YEAR, FRIENDS, FULL_SIGHT,
   GRAHA_IN_BHAVA, GRAHA_KEYS, GRAHA_NAME, LAGNA_SIGN, LORD_PERIOD, MOON_SIGN, RASHI_LORD, RASHI_NAME, VIMSHOTTARI,
   type Bi, type ReadingGraha,
 } from '../data/jyotishReadings';
+import { mercuryAfflicted, type SevenGraha, type Strength } from './strength';
+import { isVargottama } from './vargas';
+import { houseRulesFor, type RuleChart, type RuleHit } from '../data/houseRules';
 
 export type { Bi } from '../data/jyotishReadings';
 
@@ -24,8 +33,13 @@ export interface ReadingInput {
   longitude: Record<ReadingGraha, number>;
   retrograde: Record<ReadingGraha, boolean>;
   lagna: number;
+  /** Middle of the tenth house, sidereal degrees. */
+  tenth: number;
   /** House of each graha by the boundary chart, BJ-NCS pp. 177-181. */
-  chalit?: Record<ReadingGraha, number>;
+  chalit: Record<ReadingGraha, number>;
+  strength: Record<SevenGraha, Strength>;
+  /** Too near the Sun to be seen. */
+  combust: Record<ReadingGraha, boolean>;
   /** Lahiri ayanamsa at birth, for the Western Sun sign. */
   ayanamsa: number;
   /** Birth date, YYYY-MM-DD. */
@@ -36,7 +50,8 @@ export type Verdict = 'strong' | 'mixed' | 'weak';
 export type Dignity = 'exalted' | 'moola' | 'own' | 'friend' | 'neutral' | 'enemy' | 'debilitated';
 
 /** `page` is where Bharatiya Jyotish states the rule. */
-export interface Reason { good: boolean; text: Bi; page: number }
+/** `weight` is 0.5 for a graha that helps or harms only a little where it stands. */
+export interface Reason { good: boolean; text: Bi; page: number; weight: 1 | 0.5 }
 export interface HouseReading {
   house: number;
   name: Bi;
@@ -56,10 +71,11 @@ export interface HouseReading {
   score: number;
   karma: Bi;
   practice: Bi;
-  /** Said when the boundary chart moves a graha into or out of this house. */
-  chalitNote: Bi | null;
-  /** The word this house gets if every graha is placed by the boundary chart. */
-  chalitVerdict: Verdict;
+  /** The book's special rules for this house that the chart meets. They describe; they
+   *  are not counted in the verdict, since most rest on facts already counted above. */
+  rules: RuleHit[];
+  /** Said when a graha counts here though its rashi belongs to the next house, or the reverse. */
+  boundaryNote: Bi | null;
 }
 export interface PeriodReading {
   graha: ReadingGraha;
@@ -91,14 +107,13 @@ export interface ChartReading {
   /** Rashi of the period lords, 0 = Mesha. */
   mahaRashi: number;
   nextRashi: number | null;
-  /** House of each graha, 1-12. */
+  /** House of each graha by the house boundaries, 1-12. */
   at: Record<ReadingGraha, number>;
 }
 
 const bi = (hi: string, en: string): Bi => ({ hi, en });
 const norm = (d: number) => ((d % 360) + 360) % 360;
 export const signOf = (lon: number) => Math.floor(norm(lon) / 30) % 12;
-const isBenefic = (g: ReadingGraha) => BENEFIC.includes(g);
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export const VERDICT_LABEL: Record<Verdict, Bi> = {
@@ -135,25 +150,60 @@ export const DIGNITY_TEXT: Record<Dignity, Bi> = {
 /** Does a graha in house `from` look at house `to` with full sight? Source: BJ-NCS p. 254 */
 export const fullSight = (g: ReadingGraha, from: number, to: number) => (FULL_SIGHT[g] ?? [7]).includes(((to - from + 12) % 12) + 1);
 
+/**
+ * Benefic grahas of one chart. The Moon is benefic from shukla 10 to krishna 5
+ * and weak outside it; Mercury turns malefic beside a malefic; Ketu is read as
+ * malefic. Source: BJ-NCS pp. 250, 257
+ */
+export function beneficsOf(longitude: Record<ReadingGraha, number>): Set<ReadingGraha> {
+  const out = new Set<ReadingGraha>(['Guru', 'Shukra']);
+  const tithi = Math.floor(norm(longitude.Chandra - longitude.Surya) / 12) + 1;
+  if (tithi >= 10 && tithi <= 20) out.add('Chandra');
+  if (!mercuryAfflicted(longitude)) out.add('Budha');
+  return out;
+}
+
+/**
+ * A malefic in a friend's, a benefic's or its exaltation rashi harms little; a
+ * benefic in a malefic's rashi helps little. Source: BJ-NCS p. 257
+ */
+function forceOf(g: ReadingGraha, benefic: boolean, lon: number): 1 | 0.5 {
+  const host = RASHI_LORD[signOf(lon)];
+  const kindHost = ['Chandra', 'Budha', 'Guru', 'Shukra'].includes(host);
+  if (benefic) return kindHost ? 1 : 0.5;
+  return kindHost || ['exalted', 'friend'].includes(dignityOf(g, lon)) ? 0.5 : 1;
+}
+
+/** Significators of the twelve houses. Source: BJ-NCS pp. 252, 255-256 */
+export const KARAKA: ReadingGraha[][] = [
+  ['Surya'], ['Guru'], ['Mangal'], ['Chandra', 'Budha'], ['Guru'], ['Shani', 'Mangal'],
+  ['Shukra'], ['Shani'], ['Surya', 'Guru'], ['Guru', 'Surya', 'Budha', 'Shani'], ['Guru'], ['Shani'],
+];
+
 function judgeHouse(h: number, at: Record<ReadingGraha, number>, input: ReadingInput, lagnaSign: number): HouseReading {
+  const benefics = beneficsOf(input.longitude);
+  const isBenefic = (g: ReadingGraha) => benefics.has(g);
   const rashi = (lagnaSign + h - 1) % 12;
   const lord = RASHI_LORD[rashi];
   const occupants = GRAHA_KEYS.filter((g) => at[g] === h);
   const sees = (g: ReadingGraha, target: number) => fullSight(g, at[g], target);
   const dignified = (g: ReadingGraha) => ['exalted', 'moola', 'own'].includes(dignityOf(g, input.longitude[g]));
   const reasons: Reason[] = [];
-  const add = (good: boolean, hi: string, en: string, page = 257) => reasons.push({ good, text: bi(hi, en), page });
+  const add = (good: boolean, hi: string, en: string, page = 257, weight: 1 | 0.5 = 1) =>
+    reasons.push({ good, text: weight === 1 ? bi(hi, en) : bi(`${hi} (आधा अंक)`, `${en} (half a point)`), page, weight });
+  const force = (g: ReadingGraha) => forceOf(g, isBenefic(g), input.longitude[g]);
 
   for (const g of occupants) {
     const n = GRAHA_NAME[g];
     if (h === 11) add(true, `${n.hi} ग्यारहवें भाव में है; यहाँ हर ग्रह लाभ का सूचक है`, `${n.en} is in the eleventh house, where every graha indicates gain`);
     else if (h === 8 || h === 12) add(false, `${n.hi} ${h === 8 ? 'आठवें' : 'बारहवें'} भाव में है`, `${n.en} is in the ${h === 8 ? 'eighth' : 'twelfth'} house`);
-    else if (g === 'Guru' && occupants.length === 1 && [2, 5, 7].includes(h)) add(false, 'गुरु इस भाव में अकेला है', 'Jupiter is alone in this house', 264);
-    else if (isBenefic(g)) add(true, `शुभ ग्रह ${n.hi} इस भाव में है`, `${n.en}, a benefic, is in this house`);
+    else if (g === 'Guru' && occupants.length === 1 && [2, 5, 7].includes(h)) add(false, 'गुरु इस भाव में अकेला है', 'Jupiter is alone in this house');
+    else if (occupants.length === 1 && ![3, 6].includes(h) && KARAKA[h - 1].includes(g)) add(false, `इस भाव का कारक ${n.hi} यहाँ अकेला है`, `${n.en}, the significator of this house, stands here alone`);
+    else if (isBenefic(g)) add(true, `शुभ ग्रह ${n.hi} इस भाव में है`, `${n.en}, a benefic, is in this house`, 257, force(g));
     else if (h === 3 || h === 6) add(true, `${n.hi} इस भाव में बल देता है`, `${n.en} is a source of strength in this house`);
     else if (g === 'Mangal' && h === 10) add(true, 'मंगल दसवें भाव में है, जो भाग्य का सूचक है', 'Mars is in the tenth house, a mark of fortune');
     else if (dignified(g)) add(true, `${n.hi} यहाँ ${DIGNITY_TEXT[dignityOf(g, input.longitude[g])].hi} में है`, `${n.en} is in ${DIGNITY_TEXT[dignityOf(g, input.longitude[g])].en} here`);
-    else add(false, `${n.hi} इस भाव में है, जो दबाव का सूचक है`, `${n.en} is in this house, a mark of strain`);
+    else add(false, `${n.hi} इस भाव में है, जो दबाव का सूचक है`, `${n.en} is in this house, a mark of strain`, 257, force(g));
   }
 
   const ln = GRAHA_NAME[lord];
@@ -162,6 +212,12 @@ function judgeHouse(h: number, at: Record<ReadingGraha, number>, input: ReadingI
   const counted = at[lord] === h && dignified(lord) && !isBenefic(lord) && ![3, 6, 8, 11, 12].includes(h);
   if (!counted && ['exalted', 'moola', 'own', 'friend'].includes(dig)) add(true, `स्वामी ${ln.hi} ${DIGNITY_TEXT[dig].hi} में है`, `Its lord ${ln.en} is in ${DIGNITY_TEXT[dig].en}`, dig === 'friend' ? 195 : 254);
   if (dig === 'enemy' || dig === 'debilitated') add(false, `स्वामी ${ln.hi} ${DIGNITY_TEXT[dig].hi} में है`, `Its lord ${ln.en} is in ${DIGNITY_TEXT[dig].en}`, dig === 'enemy' ? 195 : 254);
+  if (at[lord] === 3 && h !== 3 && !isBenefic(lord)) add(true, `पाप ग्रह ${ln.hi} स्वामी होकर तीसरे भाव में है`, `Its lord ${ln.en}, a malefic, is in the third house`);
+  if (input.combust[lord]) add(false, `स्वामी ${ln.hi} सूर्य के पास अस्त है`, `Its lord ${ln.en} is combust, too near the Sun`, 454);
+  if (isVargottama(input.longitude[lord])) add(true, `स्वामी ${ln.hi} वर्गोत्तम है: राशि और नवांश एक ही`, `Its lord ${ln.en} is vargottama: the same sign in the birth chart and the navamsha`, 254);
+  const power = input.strength[lord as SevenGraha];
+  if (power.word === 'full') add(true, `स्वामी ${ln.hi} छह बलों में पूर्ण बलवान है`, `Its lord ${ln.en} is fully strong by the six strengths`, 242);
+  if (power.word === 'weak') add(false, `स्वामी ${ln.hi} छह बलों में निर्बल है`, `Its lord ${ln.en} is weak by the six strengths`, 242);
   if ([6, 8, 12].includes(at[lord]) && at[lord] !== h) add(false, `स्वामी ${ln.hi} भाव ${at[lord]} में है`, `Its lord ${ln.en} is in house ${at[lord]}`);
 
   for (const g of GRAHA_KEYS) {
@@ -171,21 +227,27 @@ function judgeHouse(h: number, at: Record<ReadingGraha, number>, input: ReadingI
       const n = GRAHA_NAME[g];
       add(isBenefic(g),
         `स्वामी ${ln.hi} ${together ? `${n.hi} के साथ है` : `पर ${n.hi} की दृष्टि है`}`,
-        `Its lord ${ln.en} is ${together ? `with ${n.en}` : `seen by ${n.en}`}`);
+        `Its lord ${ln.en} is ${together ? `with ${n.en}` : `seen by ${n.en}`}`, 257, force(g));
     }
   }
   for (const g of GRAHA_KEYS) {
     if (at[g] === h || !sees(g, h)) continue;
     const n = GRAHA_NAME[g];
     if (g === lord) add(true, `स्वामी ${n.hi} अपने भाव को देखता है`, `Its lord ${n.en} looks at its own house`);
-    else add(isBenefic(g), `${n.hi} की दृष्टि इस भाव पर है`, `${n.en} looks at this house`);
+    else add(isBenefic(g), `${n.hi} की दृष्टि इस भाव पर है`, `${n.en} looks at this house`, 257, force(g));
   }
   for (const d of [6, 8, 12]) {
     const dl = RASHI_LORD[(lagnaSign + d - 1) % 12];
     if (d !== h && dl !== lord && at[dl] === h) add(false, `भाव ${d} का स्वामी ${GRAHA_NAME[dl].hi} यहाँ है`, `${GRAHA_NAME[dl].en}, lord of house ${d}, is here`);
   }
 
-  const score = reasons.reduce((t, r) => t + (r.good ? 1 : -1), 0);
+  // Touched only by its own lord, Venus, Mercury or Jupiter.
+  const touching = GRAHA_KEYS.filter((g) => at[g] === h || sees(g, h));
+  if (touching.length && touching.every((g) => g === lord || g === 'Shukra' || g === 'Budha' || g === 'Guru')) {
+    add(true, 'इस भाव पर केवल स्वामी, शुक्र, बुध या गुरु का प्रभाव है', 'Only its lord, Venus, Mercury or Jupiter touches this house');
+  }
+
+  const score = reasons.reduce((t, r) => t + (r.good ? r.weight : -r.weight), 0);
   const verdict: Verdict = score >= 2 ? 'strong' : score <= -2 ? 'weak' : 'mixed';
   const info = BHAVA[h - 1];
   const strengths: Bi[] = [];
@@ -194,13 +256,21 @@ function judgeHouse(h: number, at: Record<ReadingGraha, number>, input: ReadingI
     const row = GRAHA_IN_BHAVA[g][h - 1];
     const n = GRAHA_NAME[g];
     // Saturn on the ascendant reads differently in Libra and Capricorn. Source: BJ-NCS p. 264
-    if (g === 'Shani' && h === 1 && (rashi === 6 || rashi === 9)) {
+    if (g === 'Shani' && h === 1 && [6, 9].includes(signOf(input.longitude.Shani))) {
       strengths.push(bi('शनि: आप सम्पन्न और सुखी हैं।', 'Saturn: you are prosperous and content.'));
       continue;
     }
     if (row.plus) strengths.push(bi(`${n.hi}: ${row.plus.hi}।`, `${n.en}: ${row.plus.en}.`));
     if (row.minus) cautions.push(bi(`${n.hi}: ${row.minus.hi}।`, `${n.en}: ${row.minus.en}.`));
   }
+  const chart: RuleChart = {
+    at, benefic: isBenefic, sees,
+    lord: (x) => RASHI_LORD[(lagnaSign + x - 1) % 12],
+    sign: (g) => signOf(input.longitude[g]),
+    dignity: (g) => dignityOf(g, input.longitude[g]),
+    rashi: (x) => (lagnaSign + x - 1) % 12,
+    name: (g) => GRAHA_NAME[g],
+  };
   const lb = BHAVA[at[lord] - 1];
   const link = occupants.length ? null : at[lord] === h ? null : bi(
     `यह भाव खाली है, इसलिए इसे स्वामी ${ln.hi} से पढ़ा जाता है। ${ln.hi} “${lb.name.hi}” भाव में है: ${lb.subject.hi} से यह क्षेत्र चलता है।`,
@@ -208,8 +278,8 @@ function judgeHouse(h: number, at: Record<ReadingGraha, number>, input: ReadingI
 
   return {
     house: h, name: info.name, rashi: RASHI_NAME[rashi], rashiIndex: rashi, lord, occupants, verdict, verdictLabel: VERDICT_LABEL[verdict],
-    headline: info[verdict], strengths, cautions, link, reasons, score,
-    karma: BHAVA_PRACTICE[h - 1].karma, practice: BHAVA_PRACTICE[h - 1].practice, chalitNote: null, chalitVerdict: verdict,
+    headline: info[verdict], rules: houseRulesFor(h, chart), strengths, cautions, link, reasons, score,
+    karma: BHAVA_PRACTICE[h - 1].karma, practice: BHAVA_PRACTICE[h - 1].practice, boundaryNote: null,
   };
 }
 
@@ -258,24 +328,16 @@ const ordinal = (n: number) => {
 
 export function readChart(input: ReadingInput, today: string): ChartReading {
   const lagnaSign = signOf(input.lagna);
-  const at = Object.fromEntries(GRAHA_KEYS.map((g) =>
-    [g, ((signOf(input.longitude[g]) - lagnaSign + 12) % 12) + 1])) as Record<ReadingGraha, number>;
+  const at = input.chalit;
   const houses = Array.from({ length: 12 }, (_, i) => judgeHouse(i + 1, at, input, lagnaSign));
-  // The book asks for the boundary chart as well (p. 180). The reading stays on
-  // whole rashis, and each house says what the boundary chart would change.
-  if (input.chalit) {
-    const by = input.chalit;
-    for (const x of houses) {
-      x.chalitVerdict = judgeHouse(x.house, by, input, lagnaSign).verdict;
-      const out = GRAHA_KEYS.filter((g) => at[g] === x.house && by[g] !== x.house);
-      const into = GRAHA_KEYS.filter((g) => at[g] !== x.house && by[g] === x.house);
-      if (!out.length && !into.length && x.chalitVerdict === x.verdict) continue;
-      const hi = [...out.map((g) => `${GRAHA_NAME[g].hi} भाव ${by[g]} में गिना जाता है`), ...into.map((g) => `${GRAHA_NAME[g].hi} इस भाव में आता है`)];
-      const en = [...out.map((g) => `${GRAHA_NAME[g].en} counts in house ${by[g]}`), ...into.map((g) => `${GRAHA_NAME[g].en} comes into this house`)];
-      const last = x.chalitVerdict === x.verdict ? bi('निर्णय वही रहता है', 'the verdict stays the same')
-        : bi(`निर्णय “${VERDICT_LABEL[x.chalitVerdict].hi}” होता है`, `the verdict becomes “${VERDICT_LABEL[x.chalitVerdict].en}”`);
-      x.chalitNote = bi(`चलित (भाव की सीमा) से: ${[...hi, last.hi].join('; ')}।`, `By the chalit (house boundaries): ${[...en, last.en].join('; ')}.`);
-    }
+  const byRashi = (g: ReadingGraha) => ((signOf(input.longitude[g]) - lagnaSign + 12) % 12) + 1;
+  for (const x of houses) {
+    const into = GRAHA_KEYS.filter((g) => at[g] === x.house && byRashi(g) !== x.house);
+    const out = GRAHA_KEYS.filter((g) => at[g] !== x.house && byRashi(g) === x.house);
+    if (!into.length && !out.length) continue;
+    x.boundaryNote = bi(
+      `भाव की सीमा (चलित) से: ${[...into.map((g) => `${GRAHA_NAME[g].hi} ${RASHI_NAME[signOf(input.longitude[g])].hi} राशि में है पर इसी भाव में गिना गया है`), ...out.map((g) => `${GRAHA_NAME[g].hi} भाव ${at[g]} में गिना गया है`)].join('; ')}।`,
+      `By the house boundaries (chalit): ${[...into.map((g) => `${GRAHA_NAME[g].en} is in ${RASHI_NAME[signOf(input.longitude[g])].en} but counts in this house`), ...out.map((g) => `${GRAHA_NAME[g].en} counts in house ${at[g]}`)].join('; ')}.`);
   }
 
   const moonSign = signOf(input.longitude.Chandra);
@@ -374,6 +436,12 @@ export function readChart(input: ReadingInput, today: string): ChartReading {
     const where = bi(`${n.hi} आपकी कुण्डली में ${RASHI_NAME[s].hi} राशि और “${BHAVA[at[g] - 1].name.hi}” भाव में है।`,
       `In your chart ${n.en} is in ${RASHI_NAME[s].en}, in the house of ${BHAVA[at[g] - 1].name.en.toLowerCase()}.`);
     if (row.plus) out.push(bi(`यह समय इनका है: ${row.plus.hi}।`, `This period is about ${row.plus.en}.`));
+    if (input.combust[g] || dignityOf(g, input.longitude[g]) === 'debilitated') {
+      // Source: BJ-NCS p. 379
+      out.push(input.combust[g]
+        ? bi(`${n.hi} सूर्य के पास अस्त है, इसलिए इस काल का फल धीमा है और मेहनत अधिक माँगता है।`, `${n.en} is combust, too near the Sun, so this period gives slowly and asks for more effort.`)
+        : bi(`${n.hi} नीच राशि में है, इसलिए इस काल का फल धीमा है और मेहनत अधिक माँगता है।`, `${n.en} is in its sign of debility, so this period gives slowly and asks for more effort.`));
+    }
     if (row.minus) out.push(bi(`इसमें सावधानी की बात: ${row.minus.hi}।`, `Take care over ${row.minus.en}.`));
     const r = ruled(g);
     if (r.length) out.push(bi(`मुख्य विषय: ${r.map((x) => LORD_PERIOD[x - 1].hi).join('; ')}।`, `Main themes: ${r.map((x) => LORD_PERIOD[x - 1].en).join('; ')}.`));
@@ -387,8 +455,9 @@ export function readChart(input: ReadingInput, today: string): ChartReading {
   const mahaText = periodText(maha.graha);
 
   // Sub-period, by class of the two grahas. Source: BJ-NCS pp. 384-385
-  const mg = isBenefic(maha.graha);
-  const ag = isBenefic(antar.graha);
+  const benefics = beneficsOf(input.longitude);
+  const mg = benefics.has(maha.graha);
+  const ag = benefics.has(antar.graha);
   const antarText: Bi[] = [];
   if (maha.graha === antar.graha) antarText.push(bi('यह इस काल की आरम्भिक अवधि है; इसकी दिशा यहीं तय होती है।', 'This is the opening stretch of the period and sets its direction.'));
   else if (mg && ag) antarText.push(bi('यह अनुकूल समय है: धन, सम्मान और सुख बढ़ते हैं।', 'This is a favourable stretch: money, respect and comfort grow.'));

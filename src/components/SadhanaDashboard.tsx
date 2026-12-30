@@ -31,15 +31,13 @@ const CATEGORY_META: Record<Category, { label: string; color: string; bg: string
 };
 
 const MONTH_LABELS: Record<Month, string> = {
-  1: 'माह १: भूमि-शोधन',
-  2: 'माह २: मंत्र-आरोहण',
-  3: 'माह ३: तपस्या',
+  1: 'माह १: नियम',
+  2: 'माह २: मंत्र और व्रत',
+  3: 'माह ३: तप और पूजा',
 };
 
 export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDashboardProps) {
   const sadhana = getKarmaSadhana(profile.dominantKarmaEn);
-  const nakshatraHindi = profile.birthNakshatraHindi || profile.birthNakshatra;
-  const dashaLord = profile.currentDasha?.lord_hindi || profile.currentDashaLegacy || '-';
   const storageKey = `sadhana90_${profile.name}_${profile.dominantKarmaEn}`;
 
   const [checked, setChecked] = useState<Record<string, boolean>>({});
@@ -60,36 +58,30 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
     });
   };
 
+  // The vows are from sadhana.ts. Spreading them over three months is this app's own.
+  const m = sadhana.primaryMantra;
   const tasks: SadhanaTask[] = [
-    // Month 1 — Foundation
-    { id: 'm1_pratah',    month: 1, category: 'mantra',   title: 'प्रातः नियम स्थापित करें',            description: sadhana.pratahNiyam,                                               karmaEffect: `${profile.dominantKarma} कर्म की सतह कमजोर होगी` },
-    { id: 'm1_jaap',      month: 1, category: 'mantra',   title: `${sadhana.primaryMantra.count} बार नित्य जाप`, description: `${sadhana.primaryMantra.text} — ${sadhana.primaryMantra.timing}, ${sadhana.primaryMantra.maala} माला`, karmaEffect: sadhana.primaryMantra.karmaEffect },
-    { id: 'm1_sayam',     month: 1, category: 'vrat',     title: 'सायं-नियम का पालन',                  description: sadhana.saayamNiyam,                                               karmaEffect: 'नव कर्म-बंध में कमी' },
-    { id: 'm1_maun',      month: 1, category: 'tapasya',  title: `${dashaLord} संयम — सप्ताह में एक दिन मौन`, description: `${dashaLord} दशा की ऊर्जा को संयम में लाने हेतु मौन व्रत`,   karmaEffect: 'मोहनीय कर्म की निर्जरा' },
-    { id: 'm1_svadhyay',  month: 1, category: 'svadhyay', title: 'प्रतिदिन ५ मिनट जैन शास्त्र पाठ',   description: 'तत्त्वार्थसूत्र या रत्नकरण्ड श्रावकाचार का पाठ',                         karmaEffect: 'ज्ञानावरणीय कर्म क्षयोपशम' },
-
-    // Month 2 — Mantra Ascent
-    { id: 'm2_stotra',    month: 2, category: 'mantra',   title: `${sadhana.secondaryMantra.stotraName} पाठ`, description: `${sadhana.secondaryMantra.count} बार — ${sadhana.secondaryMantra.timing}`, karmaEffect: `${profile.dominantKarma} कर्म की तीव्रता घटेगी` },
-    { id: 'm2_ekadashi',  month: 2, category: 'vrat',     title: 'अष्टमी-चतुर्दशी व्रत',                 description: 'अष्टमी और चतुर्दशी पर शक्ति अनुसार उपवास और षट्आवश्यक क्रिया — सांयकाल प्रतिक्रमण',       karmaEffect: 'द्रव्य और भाव दोनों स्तर पर कर्म-क्षय' },
-    { id: 'm2_nakshatra', month: 2, category: 'vrat',     title: `${nakshatraHindi} नक्षत्र व्रत`,      description: `${nakshatraHindi} नक्षत्र-दिन श्री ${profile.tirthankarAffinity} भगवान की विशेष पूजा`, karmaEffect: 'तीर्थंकर भक्ति से दर्शनावरणीय कर्म क्षय' },
-    { id: 'm2_yantra',    month: 2, category: 'svadhyay', title: 'सिद्धचक्र यंत्र ध्यान',               description: 'नित्य यंत्र के सामने ५ मिनट — नव पदों का क्रमशः स्मरण',           karmaEffect: 'अष्ट कर्मों पर सर्वांगीण प्रहार' },
-    { id: 'm2_seva',      month: 2, category: 'sevaa',    title: 'साधर्मी सेवा',                        description: 'किसी वृद्ध जैन श्रावक या साधु-संत की निःस्वार्थ सेवा',            karmaEffect: 'गोत्र कर्म और वेदनीय कर्म निर्जरा' },
-
-    // Month 3 — Tapasya
-    { id: 'm3_tapasya',   month: 3, category: 'tapasya',  title: sadhana.tapasya.name,                    description: sadhana.tapasya.description,                                       karmaEffect: `${profile.dominantKarma} कर्म पर सर्वोच्च प्रहार` },
-    { id: 'm3_puja',      month: 3, category: 'mantra',   title: sadhana.puja.name,                        description: sadhana.puja.vidhi,                                               karmaEffect: sadhana.puja.benefit },
-    { id: 'm3_anust',     month: 3, category: 'mantra',   title: '४०-दिवसीय अनुष्ठान',                   description: `प्रतिदिन ${sadhana.primaryMantra.count} बार — एक ही नियत समय। ४०वें दिन उपवास।`, karmaEffect: `${profile.dominantKarma} कर्म की कठोर परतें टूटेंगी` },
-    { id: 'm3_vishesh',   month: 3, category: 'tapasya',  title: 'विशेष उपाय पूर्ण करें',                description: sadhana.visheshUpaya,                                              karmaEffect: `${profile.dominantKarma} की जड़ पर प्रहार` },
-    { id: 'm3_prati',     month: 3, category: 'sevaa',    title: 'नित्य प्रतिक्रमण',                      description: 'सांयकाल प्रतिक्रमण — दिन के दोषों की क्षमा याचना',              karmaEffect: 'नव कर्म-बंध में कमी' },
+    { id: 'm1_pratah',   month: 1, category: 'svadhyay', title: 'सुबह का नियम', description: sadhana.pratahNiyam, karmaEffect: sadhana.sutra.meaning },
+    { id: 'm1_jaap',     month: 1, category: 'mantra',   title: 'णमोकार 108 बार', description: 'रोज़ एक ही समय पर, अर्थ सोचते हुए।', karmaEffect: 'पाँच परमेष्ठी की भक्ति से भाव शुद्ध होते हैं।' },
+    { id: 'm1_sayam',    month: 1, category: 'svadhyay', title: 'शाम का नियम', description: sadhana.saayamNiyam, karmaEffect: 'दिन के दोष देखने से वे दोहराए नहीं जाते।' },
+    { id: 'm1_svadhyay', month: 1, category: 'svadhyay', title: 'रोज़ 15 मिनट स्वाध्याय', description: 'तत्त्वार्थसूत्र या रत्नकरण्ड श्रावकाचार पढ़ें।', karmaEffect: 'स्वाध्याय भीतरी तप है (तत्त्वार्थसूत्र 9/20)।' },
+    { id: 'm2_mantra',   month: 2, category: 'mantra',   title: 'कर्म का मंत्र 108 बार', description: `${m.text} (${m.timing})`, karmaEffect: m.meaning },
+    { id: 'm2_parva',    month: 2, category: 'vrat',     title: 'अष्टमी और चतुर्दशी व्रत', description: 'शक्ति अनुसार उपवास या एकासन। रोग, गर्भ या दवा की स्थिति में पहले चिकित्सक से पूछें।', karmaEffect: 'अनशन बाहरी तप है (तत्त्वार्थसूत्र 9/19)।' },
+    { id: 'm2_dhyan',    month: 2, category: 'svadhyay', title: 'कमल का ध्यान 10 मिनट', description: 'नौ अक्षरों के कमल पर मन टिकाएँ।', karmaEffect: 'ध्यान भीतरी तप है (तत्त्वार्थसूत्र 9/20)।' },
+    { id: 'm2_seva',     month: 2, category: 'sevaa',    title: 'सप्ताह में एक बार सेवा', description: 'किसी साधु, वृद्ध या रोगी की सेवा करें।', karmaEffect: 'वैयावृत्त्य भीतरी तप है (तत्त्वार्थसूत्र 9/20)।' },
+    { id: 'm3_vrat',     month: 3, category: 'tapasya',  title: sadhana.tapasya.name, description: `${sadhana.tapasya.tithi}। ${sadhana.tapasya.description}`, karmaEffect: 'तप से संवर भी होता है और निर्जरा भी (तत्त्वार्थसूत्र 9/3)।' },
+    { id: 'm3_puja',     month: 3, category: 'mantra',   title: sadhana.puja.name, description: sadhana.puja.vidhi, karmaEffect: sadhana.puja.benefit },
+    { id: 'm3_vishesh',  month: 3, category: 'tapasya',  title: 'सबसे कठिन कारण छोड़ें', description: sadhana.samanyaUpaya, karmaEffect: sadhana.sutra.meaning },
+    { id: 'm3_prati',    month: 3, category: 'sevaa',    title: 'रोज़ प्रतिक्रमण', description: 'शाम को दिन के दोषों की क्षमा माँगें।', karmaEffect: 'प्रायश्चित्त भीतरी तप है (तत्त्वार्थसूत्र 9/20)।' },
   ];
 
   const totalTasks = tasks.length;
   const completedTasks = tasks.filter(t => checked[t.id]).length;
   const progressPercent = Math.round((completedTasks / totalTasks) * 100);
   const monthGoals: Record<Month, string> = {
-    1: `${profile.dominantKarma} कर्म की सतह कमजोर करना`,
-    2: sadhana.primaryMantra.karmaEffect,
-    3: `${sadhana.tapasya.name} — संकल्प और चारित्र की नींव`,
+    1: 'नियम की आदत बनाना',
+    2: 'मंत्र, पर्व-व्रत और ध्यान जोड़ना',
+    3: 'अपने मुख्य कर्म का व्रत और पूजा करना',
   };
 
   const activeTasks = tasks.filter(t => t.month === activeMonth);
@@ -106,7 +98,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
         )}
         {part === 2 && (
           <div className="bg-indigo-50 px-5 py-3 rounded-xl border border-indigo-100">
-            <h2 className="font-bold text-indigo-900">साधना ट्रैकर — माह ३: तपस्या (जारी)<FieldInfo field="tracker" className="ml-1.5" /></h2>
+            <h2 className="font-bold text-indigo-900">साधना ट्रैकर — माह ३ (जारी)<FieldInfo field="tracker" className="ml-1.5" /></h2>
           </div>
         )}
         {monthsToShow.map(m => {
@@ -132,7 +124,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
                           </span>
                         </div>
                         <p className="text-xs text-gray-600 leading-relaxed">{task.description}</p>
-                        <p className="text-xs mt-1 text-orange-700 font-medium">कर्म-प्रभाव: {task.karmaEffect}</p>
+                        <p className="text-xs mt-1 text-orange-700 font-medium">कारण: {task.karmaEffect}</p>
                       </div>
                     </div>
                   );
@@ -144,7 +136,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
         {(!part || part === 2) && (
           <div className="bg-orange-50 p-4 rounded-xl border border-orange-200">
             <p className="text-orange-800 text-sm leading-relaxed text-center italic">
-              "दैनिक नियम छोटे हो सकते हैं, लेकिन इनका निरंतर पालन बड़े से बड़े {profile.dominantKarma} कर्म के आवरण को भी नष्ट कर देता है।"
+              छोटा नियम भी रोज़ निभे तो आदत बदलती है।
             </p>
           </div>
         )}
@@ -230,7 +222,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
                 </div>
                 <p className={`text-sm leading-relaxed ${isDone ? 'text-gray-400' : 'text-gray-600'}`}>{task.description}</p>
                 {!isDone && (
-                  <p className="text-xs mt-1.5 text-orange-700 font-medium">कर्म-प्रभाव: {task.karmaEffect}</p>
+                  <p className="text-xs mt-1.5 text-orange-700 font-medium">कारण: {task.karmaEffect}</p>
                 )}
               </div>
             </div>
@@ -264,7 +256,7 @@ export default function SadhanaDashboard({ profile, forExport, part }: SadhanaDa
       {/* Inspiration */}
       <div className="bg-orange-50 p-5 rounded-xl border border-orange-200">
         <p className="text-orange-800 text-sm leading-relaxed text-center italic">
-          "दैनिक नियम छोटे हो सकते हैं, लेकिन इनका निरंतर पालन बड़े से बड़े {profile.dominantKarma} कर्म के आवरण को भी नष्ट कर देता है। जैसे पानी की बूँद पत्थर में छेद कर देती है।"
+          छोटा नियम भी रोज़ निभे तो आदत बदलती है।
         </p>
       </div>
 

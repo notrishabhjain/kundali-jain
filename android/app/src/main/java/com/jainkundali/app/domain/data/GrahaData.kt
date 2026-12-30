@@ -5,43 +5,43 @@ import com.jainkundali.app.domain.models.Graha
 val GRAHAS: List<Graha> = listOf(
     Graha(
         id = 1, name = "Ketu", hindiName = "केतु",
-        color = "धूम्र-पांडु (Ashen-white)", nature = "ashubha",
+        color = "कृष्ण (Black)", nature = "ashubha",
         vimshottariYears = 7,
         speedDescription = "राहु के विपरीत — सदा 180° के अंतर पर",
-        jyotishiDevType = "छाया ग्रह (Shadow body — Jyotishi Dev नहीं)",
-        karmaConnection = "पूर्वजन्म के संचित कर्मों का अकस्मात उदय",
+        jyotishiDevType = "ज्योतिषी देव (८८ ग्रहों में)",
+        karmaConnection = "वेदनीय कर्म: भूख जैसे शरीर के कष्ट",
         sadhana = "नवकार मंत्र का 108 बार जाप, वैराग्य भावना",
-        jainDescription = "जैन ज्योतिष में केतु धूमकेतु जैसा पिंड है। अकस्मात घटनाएँ और पूर्वजन्म के कर्म का उदय इसकी पहचान है।"
+        jainDescription = "तिलोयपण्णत्ती ७.२१-२२ केतु को ८८ ग्रहों में गिनती है। वह ज्योतिषी देव है।"
     ),
     Graha(
         id = 2, name = "Shukra", hindiName = "शुक्र",
-        color = "श्वेत-धवल (White)", nature = "shubha",
+        color = "श्याम-गौर (Dusky fair)", nature = "shubha",
         vimshottariYears = 20,
         speedDescription = "शीघ्र गति — सूर्य के पीछे, ~225 दिन का चक्र",
         jyotishiDevType = "तारग्रह (Jyotishi Dev)",
-        karmaConnection = "वेदनीय कर्म (सुख-वेदना) — भौतिक सुख और आसक्ति",
+        karmaConnection = "मोहनीय कर्म: सांसारिक सुख और इच्छा",
         sadhana = "उत्तम त्याग भावना, परिग्रह का संयम",
-        jainDescription = null
+        jainDescription = "तिलोयपण्णत्ती ७.८२-९९ के अनुसार शुक्र चित्रा पृथ्वी से ८९१ योजन ऊपर है।"
     ),
     Graha(
         id = 3, name = "Surya", hindiName = "सूर्य",
-        color = "स्वर्णिम-ताम्र (Golden-Copper)", nature = "mishra",
+        color = "रक्त (Red)", nature = "mishra",
         vimshottariYears = 6,
         speedDescription = "मध्यम गति — वार्षिक नक्षत्र भ्रमण, 365 दिन",
         jyotishiDevType = "ज्योतिषी देव (Surya Dev — principal Jyotishi Dev)",
-        karmaConnection = "दर्शनावरणीय कर्म — आत्म-साक्षात्कार और आत्मबल",
+        karmaConnection = "दर्शनावरणीय कर्म: नेत्र और आत्मा",
         sadhana = "सूर्योदय पूर्व जागरण, देव-दर्शन, णमोकार स्मरण",
-        jainDescription = null
+        jainDescription = "सूर्य ज्योतिषी देवों का प्रतीन्द्र है और चित्रा पृथ्वी से ८०० योजन ऊपर है।"
     ),
     Graha(
         id = 4, name = "Chandra", hindiName = "चन्द्र",
-        color = "श्वेत-रजत (Silver-White)", nature = "shubha",
+        color = "श्वेत (White)", nature = "shubha",
         vimshottariYears = 10,
         speedDescription = "शीघ्रतम गति — 27.3 दिन में सम्पूर्ण नक्षत्र चक्र",
         jyotishiDevType = "ज्योतिषी देव (Chandra Dev — नक्षत्रों का अधिपति)",
-        karmaConnection = "मोहनीय कर्म (स्नेह-मोह) — भावनात्मक आसक्ति",
+        karmaConnection = "वेदनीय कर्म: मन के सुख-दुःख",
         sadhana = "एकासन, अष्टमी-चतुर्दशी व्रत, भक्तामर स्तोत्र",
-        jainDescription = null
+        jainDescription = "चन्द्र ज्योतिषी देवों का इन्द्र है और चित्रा पृथ्वी से ८८० योजन ऊपर है।"
     ),
     Graha(
         id = 5, name = "Mangal", hindiName = "मंगल",
@@ -49,19 +49,19 @@ val GRAHAS: List<Graha> = listOf(
         vimshottariYears = 7,
         speedDescription = "मध्यम गति — नक्षत्र चक्र लगभग 687 दिन",
         jyotishiDevType = "तारग्रह (Jyotishi Dev)",
-        karmaConnection = "अंतराय कर्म — क्रोध और बाधाएँ",
+        karmaConnection = "मोहनीय कर्म: उत्तेजना और तृष्णा",
         sadhana = "उत्तम क्षमा भावना, क्षमापना, 9 बार णमोकार",
-        jainDescription = "जैन ज्योतिष में मंगल 80 योजन ऊपर स्थित है। इसकी रक्त वर्ण और त्रिकोण आकृति अंतराय-कर्म से जुड़ी है।"
+        jainDescription = "तिलोयपण्णत्ती ७.८२-९९ के अनुसार मंगल चित्रा पृथ्वी से ८९७ योजन ऊपर है।"
     ),
     Graha(
         id = 6, name = "Rahu", hindiName = "राहु",
-        color = "धूम्र-श्याम (Smoky-dark)", nature = "chaya",
+        color = "कृष्ण (Black)", nature = "chaya",
         vimshottariYears = 18,
         speedDescription = "वक्री गति — अन्य ग्रहों के विपरीत दिशा में, 18 वर्ष का चक्र",
-        jyotishiDevType = "छाया ग्रह (Shadow body — Jyotishi Dev नहीं)",
-        karmaConnection = "ज्ञानावरणीय कर्म — भ्रम, भटकाव, और भ्रांत धारणाएँ",
+        jyotishiDevType = "ज्योतिषी देव (८८ ग्रहों में)",
+        karmaConnection = "अन्तराय कर्म: जिस स्थान में हो उसकी उन्नति में रुकावट",
         sadhana = "सम्यक्दर्शन की साधना, तत्त्वार्थसूत्र श्रवण",
-        jainDescription = "जैन ग्रंथों (चंद्रप्रज्ञप्ति) में राहु चंद्रमा को ग्रहण लगाता है। यह एक विशाल अंधकारमय पिंड है — ज्योतिषी देव नहीं।"
+        jainDescription = "तिलोयपण्णत्ती ७.२०४ के अनुसार राहु नाम के देव बड़े परिवार सहित अपने नगरों में रहते हैं। दिन-राहु प्रतिदिन चन्द्र की एक कला ढकता है और पर्व-राहु ग्रहण के समय।"
     ),
     Graha(
         id = 7, name = "Guru", hindiName = "गुरु",
@@ -69,29 +69,29 @@ val GRAHAS: List<Graha> = listOf(
         vimshottariYears = 16,
         speedDescription = "मंद गति — 12 वर्ष का नक्षत्र चक्र",
         jyotishiDevType = "तारग्रह (Jyotishi Dev)",
-        karmaConnection = "ज्ञानावरणीय कर्म निर्जरा — गुरु दीक्षा और शास्त्र ज्ञान",
+        karmaConnection = "ज्ञानावरणीय कर्म: बुद्धि और ज्ञान",
         sadhana = "गुरु-वंदना, शास्त्र-श्रवण, स्वाध्याय",
-        jainDescription = null
+        jainDescription = "तिलोयपण्णत्ती ७.८२-९९ के अनुसार गुरु चित्रा पृथ्वी से ८९४ योजन ऊपर है।"
     ),
     Graha(
         id = 8, name = "Shani", hindiName = "शनि",
-        color = "कृष्ण-नील (Black-Blue)", nature = "ashubha",
+        color = "कृष्ण (Black)", nature = "ashubha",
         vimshottariYears = 19,
         speedDescription = "अति-मंद गति — सबसे धीमा, ~30 वर्ष का चक्र",
         jyotishiDevType = "तारग्रह (Jyotishi Dev)",
-        karmaConnection = "गोत्र और आयुष्य कर्म — कर्मफल और कर्म-बंधन",
+        karmaConnection = "अन्तराय कर्म: विपत्ति और शारीरिक बल",
         sadhana = "तप, परीषह-सहन, कर्म-झड़ाने की भावना",
-        jainDescription = "जैन ज्योतिष में शनि सर्वोच्च तारग्रह है — 800 योजन ऊपर। मंद गति के कारण दीर्घकालिक कर्म-फल का सूचक।"
+        jainDescription = "तिलोयपण्णत्ती ७.८२-९९ के अनुसार शनि सबसे ऊपर है, चित्रा पृथ्वी से ९०० योजन।"
     ),
     Graha(
         id = 9, name = "Budha", hindiName = "बुध",
-        color = "हरित-पीत (Green-Yellow)", nature = "mishra",
+        color = "श्याम (Dark)", nature = "mishra",
         vimshottariYears = 17,
         speedDescription = "शीघ्र गति — सूर्य के निकट, ~88 दिन का चक्र",
         jyotishiDevType = "तारग्रह (Jyotishi Dev)",
-        karmaConnection = "ज्ञानावरणीय कर्म (मति-ज्ञान) — विवेक और तर्कशक्ति",
+        karmaConnection = "ज्ञानावरणीय कर्म: विद्या, विवेक और वाणी",
         sadhana = "स्वाध्याय, प्रतिक्रमण, सत्य-वचन का अभ्यास",
-        jainDescription = null
+        jainDescription = "तिलोयपण्णत्ती ७.८२-९९ के अनुसार बुध चित्रा पृथ्वी से ८८८ योजन ऊपर है।"
     ),
 )
 

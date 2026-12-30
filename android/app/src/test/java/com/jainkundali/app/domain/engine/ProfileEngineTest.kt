@@ -22,7 +22,6 @@ class ProfileEngineTest {
         val p = ProfileEngine.generateUserProfile(form())
         assertTrue(p.birthNakshatraHindi.isNotBlank())
         assertTrue("pada in 1..4", p.nakshatraPada in 1..4)
-        assertTrue("gunasthana in 1..4", p.gunasthana in 1..4)
         assertTrue(p.dominantKarmaEn.isNotBlank())
         assertTrue("moon longitude normalised", p.moonLongitude in 0.0..360.0)
     }
@@ -35,7 +34,6 @@ class ProfileEngineTest {
         assertEquals(a.dominantKarmaEn, b.dominantKarmaEn)
         assertEquals(a.moonLongitude, b.moonLongitude, 0.0001)
         assertEquals(a.currentDasha.lord, b.currentDasha.lord)
-        assertEquals(a.gunasthana, b.gunasthana)
     }
 
     @Test

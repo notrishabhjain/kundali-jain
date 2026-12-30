@@ -9,6 +9,8 @@ import { GRAHA_IN_BHAVA, GRAHA_KEYS, type Bi } from '../src/data/jyotishReadings
 import { PD_FRIENDS, PD_GRAHA_IN_BHAVA, PD_KARAKA, PD_LAGNA_SIGN, PD_PERIOD } from '../src/data/vedicReadings';
 import { getReading, readingInput } from '../src/lib/reading';
 import { compareChart } from '../src/lib/vedicEngine';
+import { PLACES, POINTS_OF } from '../src/lib/ashtakavarga';
+import { SEVEN } from '../src/lib/strength';
 import { generateUserProfile } from '../src/lib/engineFacade';
 
 const HI = /[\u0900-\u097F]/;
@@ -19,7 +21,7 @@ const pair = (x: Bi, where: string) => {
   ok(HI.test(x.hi) || /^[^a-z]*$/i.test(x.hi), `${where}: no Hindi in "${x.hi}"`);
   ok(x.en && !HI.test(x.en), `${where}: English missing or in Devanagari: "${x.en}"`);
 };
-const HOSTS = ['jainqq.org', 'www.wisdomlib.org', 'www.jainkosh.org', 'github.com', 'www.atmadharma.com', 'encyclopediaofjainism.com'];
+const HOSTS = ['jainqq.org', 'www.wisdomlib.org', 'www.jainkosh.org', 'github.com', 'www.atmadharma.com', 'encyclopediaofjainism.com', 'nikkyjain.github.io'];
 const urls = new Set<string>();
 const link = (l: SourceLink, where: string) => {
   pair(l.title, where); pair(l.where, where);
@@ -38,6 +40,7 @@ for (const [k, s] of Object.entries(FIELD_SOURCES) as [string, (typeof FIELD_SOU
   ok(s.links.length > 0, `${k}: no link`);
   if (s.basis === 'sankalita') ok(s.own, `${k}: does not say what is the app's own`);
   s.links.forEach((l) => link(l, k));
+  ok(!['agama', 'grantha'].includes(s.basis) || s.links.some((l) => l.kind !== 'code'), `${k}: says it is from a text but links only to code`);
 }
 MILAN_SOURCE.links.forEach((l) => link(l, 'milan'));
 [MILAN_SOURCE.label, MILAN_SOURCE.how, MILAN_SOURCE.own!].forEach((x) => pair(x, 'milan'));
@@ -57,8 +60,19 @@ for (const g of GRAHA_KEYS) {
   for (const r of [...PD_GRAHA_IN_BHAVA[g], PD_PERIOD[g]]) for (const x of [r.plus, r.minus]) if (x) { pair(x, `PD ${g}`); ok(!BANNED.test(x.hi + x.en), `PD ${g}: "${x.en}"`); }
 }
 const blank = GRAHA_KEYS.flatMap((g) => PD_GRAHA_IN_BHAVA[g].map((r, i) => (r.plus || r.minus ? '' : `${g}${i + 1}`))).filter(Boolean).join();
-ok(blank === 'Surya1,Surya2,Surya3,Surya4,Surya5,Surya6,Chandra8', `houses without a Vedic statement: ${blank}`);
+ok(blank === 'Chandra8', `houses without a Vedic statement: ${blank}`);
 ok(PD_LAGNA_SIGN.length === 12 && PD_KARAKA.length === 12 && Object.keys(PD_FRIENDS).length === 7, 'Vedic tables complete');
+
+// Ashtakavarga against the book's own summary: how many points each giver spreads
+// over the twelve houses counted from itself. Source: PD-VSS 24.34-35
+const SUMMARY: Record<string, string> = {
+  Surya: '3 3 3 3 2 3 4 5 3 5 7 2', Chandra: '2 3 5 2 2 5 2 2 2 3 7 1', Mangal: '4 5 3 5 2 3 4 4 4 6 7 2', Budha: '3 1 5 2 6 6 1 2 5 5 7 3',
+  Guru: '2 2 1 2 3 4 2 4 2 4 7 3', Shukra: '2 3 3 3 4 4 2 3 4 3 6 3', Shani: '3 2 4 4 4 3 3 4 4 4 6 1', lagna: '5 3 5 5 2 6 1 2 2 6 7 1',
+};
+for (const [from, row] of Object.entries(SUMMARY)) {
+  const got = Array.from({ length: 12 }, (_, i) => SEVEN.filter((g) => PLACES[g][from as 'lagna'].split(' ').includes(String(i + 1))).length).join(' ');
+  ok(got === row, `ashtakavarga from ${from}: ${got}, the book has ${row}`);
+}
 
 // 3. The comparison itself, over many births.
 const births = Array.from({ length: 150 }, (_, i) => ({
@@ -79,10 +93,14 @@ for (const x of births) {
     ok(a.vedic.score === a.vedic.reasons.reduce((t, r) => t + (r.good ? 1 : -1), 0), `${x.dob} house ${a.house}: score`);
     a.vedic.reasons.forEach((r) => { pair(r.text, 'Vedic reason'); const [ch, v] = r.verse.split(/\.(.*)/s); link(pd(Number(ch), v), 'Vedic reason'); });
   });
+  // Ashtakavarga: each graha gives its fixed total, wherever the grahas stand.
+  SEVEN.forEach((g) => ok(c.ashtaka.points[g].reduce((t, n) => t + n, 0) === POINTS_OF[g] && Math.max(...c.ashtaka.points[g]) <= 8, `${x.dob}: ashtakavarga of ${g}`));
+  ok(c.ashtaka.sum.reduce((t, n) => t + n, 0) === 337, `${x.dob}: ashtakavarga does not add to 337`);
+  [c.maha, c.antar].forEach((p) => [...p.helps, ...p.harms].forEach((n) => pair(n, 'period area')));
   c.yogas.forEach((y) => { pair(y.name, 'yoga'); pair(y.rule, 'yoga'); pair(y.result, 'yoga'); if (y.page) link(bj(y.page), 'yoga'); link(pd(6, y.verse), 'yoga'); if (y.vedic) formed.add(y.name.en); });
   // Exactly one of the four Moon yogas holds, always.
   ok(c.yogas.filter((y) => ['Sunapha', 'Anapha', 'Durudhara', 'Kemadruma'].includes(y.name.en) && y.vedic).length === 1, `${x.dob}: Moon yogas`);
-  reading.houses.forEach((h) => { h.reasons.forEach((r) => ok(bjPages.includes(r.page), `reason page ${r.page}`)); if (h.chalitNote) pair(h.chalitNote, 'chalit note'); });
+  reading.houses.forEach((h) => { h.reasons.forEach((r) => ok(bjPages.includes(r.page), `reason page ${r.page}`)); if (h.boundaryNote) pair(h.boundaryNote, 'boundary note'); });
 }
 ok(seen.same && seen.partly && seen.different, `the comparison never finds one of its answers: ${JSON.stringify(seen)}`);
 ok(formed.size >= 9, `only ${formed.size} yogas ever form`);
@@ -103,7 +121,9 @@ async function screens() {
       const html = renderToStaticMarkup(React.createElement(KundaliProvider, null, React.createElement(View, { profile })));
       for (const [whole, tag, attrs] of html.matchAll(/<(h[1-6]|dt)\b([^>]*)>[\s\S]*?<\/\1>/g)) {
         // data-part-of marks a cover, a status line, or a heading inside a button whose section already has its icon.
-        ok(whole.includes('data-source=') || attrs.includes('data-part-of='), `${name}: <${tag}> without a source: "${whole.replace(/<[^>]*>/g, '').slice(0, 60)}"`);
+        const part = attrs.match(/data-part-of="([^"]*)"/)?.[1];
+        if (part && part in FIELD_SOURCES) ok(html.includes(`data-source="${part}"`), `${name}: <${tag}> leans on ${part}, which has no icon on this screen`);
+        ok(whole.includes('data-source=') || part, `${name}: <${tag}> without a source: "${whole.replace(/<[^>]*>/g, '').slice(0, 60)}"`);
       }
       icons += html.split('data-source=').length - 1;
       ok(html.includes('data-source='), `${name}: no source icon at all`);

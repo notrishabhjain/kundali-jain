@@ -1,65 +1,22 @@
 // 8-karma analysis engine — Digambar karma-siddhānta.
 //
-// Sources (see references/sources.md):
-//  - The 8 karmas (4 ghātiyā + 4 aghātiyā): Shatkhandagama (SKD), distilled in MP-§G2/C and
-//    MP-§F1 (Namokar's 5-pada → karma-pair mapping).
-//  - State labels Udaya / Sattā / Nirjarā: SKD karma-prakṛti chapter; MP-§D4 engine contract.
-//  - Intensity weights per karma: baseline from MP-§C1 (relative prabal-tā). Exact numeric
-//    weights are [REQUIRES_RESEARCH] pending OCR of SKD verses.
+// Source:
+//  - The eight karmas and their causes: Tattvarthasutra 8/1, 8/4, 6/10-27.
+//  - All eight mool prakritis are in sattā and udaya together: GKK (udaya-prakarana).
+//  - The order of the weights below, and nothing more: GKK §192-193.
 //
-// ─── External audit, 15 Sep 2026 — what changed and why ──────────────────────
-// An independent reviewer examined a generated kundali and rejected this file's
-// central output. The finding, quoted:
+// External audit, 15 Sep 2026. An outside reviewer found that this file turned a
+// horoscope into karma percentages, which no text does. So:
+//  (a) No number from here reaches a screen. `intensity` only sorts the eight, and
+//      `emphasis` is the band the UI may show (check-doctrine D13).
+//  (b) Udaya, sattā and nirjarā are not bands of one quantity. Nirjarā is what
+//      sādhana produces and is never read off a chart (D14).
 //
-//   "No equation converts a horoscope, dasha and gunasthana into these numbers.
-//    Worse, '100% udaya' is treated as a measurable intensity while other
-//    distinct technical states are mixed on one percentage scale. Canonical
-//    texts discuss bondage, fruition, subsidence, destruction and shedding, but
-//    these sources do not supply this horoscope-percentage method."
-//
-// That is correct on both counts, and the second count is the serious one.
-//
-// (a) The weights below are this engine's own. They were already marked
-//     [REQUIRES_RESEARCH] three lines up, and were still being rendered to the
-//     user as "45%" — a precision nothing supports. No percentage now reaches
-//     any surface; `intensity` survives only as an internal ordering key, and
-//     `emphasis` is the qualitative band the UI may show.
-//
-// (b) Udaya, Sattā and Nirjarā are not three bands of one quantity. Sattā is the
-//     condition of being bound at all; udaya is present fruition; nirjarā is
-//     shedding. A soul in udaya of a karma is simultaneously in sattā of it.
-//     Deriving them from thresholds on a single number (`intensity < 40` meant
-//     nirjarā) asserted a relationship the tradition does not hold.
-//
-//     They are now derived structurally instead:
-//       sattā   — every one of the eight, always. This is definitional.
-//       udaya   — the karmas the chart marks as presently fruiting.
-//       nirjarā — NOT DERIVED HERE AT ALL. Shedding is what sādhana produces,
-//                 not a state a birth chart can report. See `nirjaraPractice`
-//                 for what the engine may legitimately say about it.
-// Enforced by check-doctrine D13/D14.
-//  - Gunasthāna damping: MP-§D4 + classical śloka "yathā-yathā gunasthāna-vṛddhi tathā tathā
-//    karma-kṣaya".
-//  - Compound ghātiyā (≥2 distinct ghātiyā in simultaneous Udaya): SKD compound-prakṛti
-//    treatment; MP-§D4 "concurrent obscuration" clause — adds 15 intensity points per
-//    additional ghātiyā beyond the first. [REQUIRES_RESEARCH] verse-level OCR pending.
-//  - Kashayas (4 passions × 4 intensities under Charitra Mohaniya): SKD; MP-§C1.
-//  - 5 Karma-Bandha factors (Mithyatva, Avirati, Pramada, Kashaya, Yoga): SKD. [REQUIRES_RESEARCH].
+// Removed 2026-12-30, because no text gives them: 15 points for "two ghātiyā karmas in
+// udaya together" (all four are, in everyone up to stage 10), points taken off for
+// a higher gunasthana, and the line quoted for it as a classical verse.
 import { KARMA_SADHANA } from '../data/sadhana';
 import type { KarmaInsight } from '../types/karmaInsights';
-
-const GHATIYA_SET = new Set(['Gyanavaraniya', 'Darshanavaraniya', 'Mohaniya', 'Antaraya']);
-
-// Returns the number of distinct ghātiyā karmas in simultaneous Udaya.
-// Compound udaya of 2+ ghātiyā creates a confluent obscuration of jñāna + darśana + cāritra.
-export function countCompoundGhatiya(dominantKarmaEn: string, dashaLord: string, antarLord: string): number {
-  const active = new Set<string>();
-  const effectiveDominant = dominantKarmaEn === 'Charitra Mohaniya' ? 'Mohaniya' : dominantKarmaEn;
-  if (GHATIYA_SET.has(effectiveDominant)) active.add(effectiveDominant);
-  if (GHATIYA_SET.has(dashaLord)) active.add(dashaLord);
-  if (GHATIYA_SET.has(antarLord)) active.add(antarLord);
-  return active.size;
-}
 
 /**
  * Qualitative emphasis band. This is what the reading may show. It deliberately
@@ -118,10 +75,8 @@ const ALL_KARMAS = [
   { en: 'Antaraya', hi: 'अंतराय', base: 50 }
 ];
 
-export function calculateKarmaProfile(dominantKarmaEn: string, dashaLord: string, gunasthana: number, antarLord?: string): KarmaState[] {
+export function calculateKarmaProfile(dominantKarmaEn: string, dashaLord: string): KarmaState[] {
   const effectiveDominant = dominantKarmaEn === 'Charitra Mohaniya' ? 'Mohaniya' : dominantKarmaEn;
-  const compoundCount = countCompoundGhatiya(dominantKarmaEn, dashaLord, antarLord || '');
-  const compoundBonus = Math.max(0, (compoundCount - 1) * 15); // +15 per additional ghātiyā beyond first
 
   return ALL_KARMAS.map(karma => {
     const sadhana = KARMA_SADHANA[karma.en];
@@ -142,25 +97,6 @@ export function calculateKarmaProfile(dominantKarmaEn: string, dashaLord: string
       intensity += 20;
       inFocus = true;
     }
-
-    // Compound ghātiyā bonus: every additional ghātiyā beyond the first adds confluent pressure
-    if (GHATIYA_SET.has(karma.en) && inFocus) {
-      intensity += compoundBonus;
-    }
-
-    // Higher gunasthana lowers the ordering weight (Ratnatraya protective effect)
-    if (gunasthana > 1) {
-      intensity -= (gunasthana - 1) * 5;
-    }
-    // The nirjarā flip that used to live here — `if (intensity < 40) state =
-    // 'Nirjara'` — has been removed. Udirana is real doctrine (Gommatsara
-    // Karmakanda §22: sādhana can bring stored karma to premature, weakened
-    // fruition), but a low number on this engine's own ordering scale is not
-    // evidence that it is happening to this person. Shedding is reported as
-    // what the prescribed practice is FOR, never as a state read off a chart.
-
-    // Clamp the ordering key.
-    intensity = Math.max(10, Math.min(100, intensity));
 
     // Qualitative band — the only form of this quantity the UI may show.
     const emphasis: KarmaEmphasis =
@@ -196,7 +132,7 @@ export function calculateKarmaProfile(dominantKarmaEn: string, dashaLord: string
       id: karma.en.toLowerCase().replace(/\s+/g, '_'),
       karmaEn: karma.en,
       karmaHindi: karma.hi,
-      intensity,
+      intensity: Math.min(100, intensity),
       emphasis,
       emphasisHindi: EMPHASIS_HINDI[emphasis],
       inFocus,
