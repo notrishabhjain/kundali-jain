@@ -47,7 +47,7 @@ async function main() {
   const { renderToStaticMarkup } = await import('react-dom/server');
   const { KundaliProvider } = await import('../src/context/KundaliContext');
   const { generateUserProfile } = await import('../src/lib/engineFacade');
-  const names = ['Kundali', 'Overview', 'LifeReadings', 'VartamanTab', 'BirthChart', 'KarmaProfile', 'RemedyTab', 'DharmaMarg', 'VratCalendar', 'PrintReport',
+  const names = ['Kundali', 'Overview', 'LifeReadings', 'VedicComparison', 'VartamanTab', 'BirthChart', 'KarmaProfile', 'RemedyTab', 'DharmaMarg', 'VratCalendar', 'PrintReport',
     'TirthaYatra', 'MuhurtaCalculator', 'SadhanaDashboard', 'JaapSadhana', 'YantraSadhana', 'ViseshPujas', 'TantraSadhana', 'FullPrintableReport', 'BirthDataForm'];
   const left = new Map<string, string>();
   let screens = 0;

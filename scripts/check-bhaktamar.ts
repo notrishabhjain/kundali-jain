@@ -8,18 +8,13 @@
 //
 // Fails:  any verse field in src/data that is not the verified line for its
 //         number; any defect in the verified table itself.
-//         a fear prescribed on a verse that does not name it, web or Android.
+//         a fear on a verse that does not name it; a riddhi or mantra that is not
+//         in the printed form. Android's list is generated from the same table.
 //
 // Source: BKT-DJW — references/extracted/BKT-DJW__bhaktamar_48_digambar.md
 
-import { readFileSync } from 'node:fs';
 import { BHAKTAMAR_DIGAMBAR_TEXT } from '../src/data/bhaktamarDigambarText';
-import { BHAKTAMAR_SHLOKAS } from '../src/data/sadhana';
-import {
-  BHAKTAMAR_SADHANA_CATALOG,
-  BHAKTAMAR_SADHANA_CATALOG_EXTENDED,
-  BHAKTAMAR_TRADITIONAL_ASSIGNMENTS,
-} from '../src/data/bhaktamarTraditionalAssignments';
+import { BHAKTAMAR_VERSES } from '../src/data/bhaktamar';
 
 const errors: string[] = [];
 let checks = 0;
@@ -47,32 +42,23 @@ if (Object.keys(BHAKTAMAR_DIGAMBAR_TEXT).length !== 48) {
   errors.push(`verified table has ${Object.keys(BHAKTAMAR_DIGAMBAR_TEXT).length} verses; the Digambar recension has 48`);
 }
 
-// ── 2. Every verse field in the data matches the verified line ─────────────
-const fields: Array<[string, number, string | undefined]> = [
-  ...(BHAKTAMAR_SHLOKAS as Array<{ shlokaNumber: number; sanskritVerse: string }>).map(
-    (s) => ['sadhana.ts BHAKTAMAR_SHLOKAS', s.shlokaNumber, s.sanskritVerse] as [string, number, string]
-  ),
-  ...[...BHAKTAMAR_SADHANA_CATALOG, ...BHAKTAMAR_SADHANA_CATALOG_EXTENDED].map(
-    (c) => ['graha catalog', c.shlokaNumber, c.shlokaFirstLine] as [string, number, string | undefined]
-  ),
-];
-let fieldCount = 0;
-for (const [where, n, line] of fields) {
-  if (line === undefined) continue;
-  fieldCount++;
-  checks++;
-  if (line !== BHAKTAMAR_DIGAMBAR_TEXT[n]?.line1) {
-    errors.push(`${where} verse ${n}: text is not the Digambar verse ${n} — "${line.slice(0, 40)}"`);
-  }
-}
-
-// ── 3. Nothing may claim a verse is still unverified ───────────────────────
-for (const t of BHAKTAMAR_TRADITIONAL_ASSIGNMENTS) {
-  checks++;
-  if (t.sanskritVersePending) {
-    errors.push(`traditional assignment ${t.shlokaNumber} still marked sanskritVersePending, but its verse is verified`);
-  }
-}
+// ── 2. The verse table: whole, in order, and each line the verified one ────
+checks++;
+if (BHAKTAMAR_VERSES.length !== 48) errors.push(`bhaktamar.ts has ${BHAKTAMAR_VERSES.length} verses, not 48`);
+const seenRiddhi = new Set<string>();
+BHAKTAMAR_VERSES.forEach((v, i) => {
+  checks += 6;
+  if (v.number !== i + 1) errors.push(`row ${i + 1} is numbered ${v.number}`);
+  if (v.firstLine !== BHAKTAMAR_DIGAMBAR_TEXT[i + 1]?.line1) errors.push(`verse ${v.number}: not the Digambar line`);
+  // The printed riddhis begin ॐ ह्रीं अर्हं णमो and all 48 differ. The old table
+  // had अहं for अर्हं and repeated six of them.
+  if (!v.riddhi.startsWith('ॐ ह्रीं अर्हं णमो ') || seenRiddhi.has(v.riddhi)) errors.push(`verse ${v.number}: riddhi "${v.riddhi}"`);
+  seenRiddhi.add(v.riddhi);
+  if (!v.mantra.startsWith('ॐ ह्रीं') || !/नमः$/.test(v.mantra)) errors.push(`verse ${v.number}: mantra "${v.mantra}"`);
+  // The mantras printed for 38-47 promise to destroy danger or illness.
+  if (/भय|रोग|रक्षण|उपद्रव|विजय(?!ी)/.test(v.mantra)) errors.push(`verse ${v.number}: the mantra promises protection or a cure (D19)`);
+  if (!v.karmas.length || !v.teaching || !v.reflection) errors.push(`verse ${v.number}: a field is empty`);
+});
 
 // ── 4. Each fear sits on the verse that names it ───────────────────────────
 // Verses 38-46 describe the fears in their own words and 47 lists them all, so
@@ -90,27 +76,7 @@ const FEARS: Array<[RegExp, number[], string]> = [
 ];
 const VERSE_WITH_ALL_FEARS = 47;
 type Themed = { where: string; n: number; text: string };
-const themed: Themed[] = [
-  ...BHAKTAMAR_SHLOKAS.map((e) => ({
-    where: 'sadhana.ts', n: e.shlokaNumber,
-    text: [e.name, e.targetAffliction, e.remedialMantra].join(' | '),
-  })),
-  ...BHAKTAMAR_TRADITIONAL_ASSIGNMENTS.map((e) => ({
-    where: 'traditional', n: e.shlokaNumber, text: [e.name, e.targetAffliction, e.riddhiKey ?? ''].join(' | '),
-  })),
-  ...[...BHAKTAMAR_SADHANA_CATALOG, ...BHAKTAMAR_SADHANA_CATALOG_EXTENDED].map((e) => ({
-    where: 'graha catalog', n: e.shlokaNumber, text: e.remedyTarget,
-  })),
-];
-const kt = readFileSync('android/app/src/main/java/com/jainkundali/app/domain/data/JainCosmologyData.kt', 'utf8');
-const ktRows = kt.split(/\n\s*BhaktamarShloka\((?=\d)/).slice(1);
-for (const row of ktRows) {
-  // Positional strings: name, affliction, verse line, riddhi, remedial mantra.
-  const q = [...row.replace(/listOf\([^)]*\)/, '').matchAll(/"([^"]*)"/g)].map((m) => m[1]);
-  themed.push({ where: 'Android', n: parseInt(row, 10), text: [q[0], q[1], q[4]].join(' | ') });
-}
-checks++;
-if (ktRows.length === 0) errors.push('no Bhaktamar rows parsed from the Android catalogue, so it was not checked');
+const themed: Themed[] = BHAKTAMAR_VERSES.map((v) => ({ where: 'bhaktamar.ts', n: v.number, text: [v.name, v.teaching, v.reflection].join(' | ') }));
 for (const e of themed) {
   if (e.n === VERSE_WITH_ALL_FEARS) continue;
   for (const [re, verses, fear] of FEARS) {
@@ -124,7 +90,7 @@ for (const [, verses, fear] of FEARS) {
   for (const n of verses) {
     checks++;
     const re = FEARS.find((f) => f[2] === fear)![0];
-    if (!themed.some((e) => e.where !== 'graha catalog' && e.n === n && re.test(e.text))) {
+    if (!themed.some((e) => e.n === n && re.test(e.text))) {
       errors.push(`verse ${n} names ${fear}, but its row does not`);
     }
   }
@@ -133,7 +99,6 @@ for (const [, verses, fear] of FEARS) {
 // ── Report ──────────────────────────────────────────────────────────────────
 console.log(`Bhaktamar text guard — ${checks} checks\n`);
 console.log(`  verified Digambar verses   48/48`);
-console.log(`  verse fields in src/data   ${fieldCount} checked\n`);
 if (errors.length) {
   console.error(`Bhaktamar guard FAILED — ${errors.length}:`);
   errors.forEach((e) => console.error(`- ${e}`));

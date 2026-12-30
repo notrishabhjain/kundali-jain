@@ -38,11 +38,14 @@ fun Panel(
 }
 
 @Composable
-fun ScreenBar(title: String, onBack: () -> Unit, actions: @Composable RowScope.() -> Unit = {}) {
+fun ScreenBar(title: String, onBack: () -> Unit, sources: String? = null, actions: @Composable RowScope.() -> Unit = {}) {
     TopAppBar(
         title = { Text(title, style = MaterialTheme.typography.titleLarge) },
         navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.Default.ArrowBack, contentDescription = tr("वापस")) } },
-        actions = actions,
+        actions = {
+            sources?.let { SourceInfo(it) }
+            actions()
+        },
         colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
     )
 }

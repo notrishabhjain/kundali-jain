@@ -27,26 +27,11 @@ object ProfileEngine {
         "ashubha" to "अशुभ"
     )
 
-    private val TIRTHANKAR_HI_TO_EN: Map<String, String> = mapOf(
-        "ऋषभदेव" to "Rishabhdev", "आदिनाथ" to "Adinatha", "अजितनाथ" to "Ajitnatha",
-        "संभवनाथ" to "Sambhavanatha", "अभिनन्दननाथ" to "Abhinandananatha",
-        "सुमतिनाथ" to "Sumatinatha", "पद्मप्रभु" to "Padmaprabhu",
-        "सुपार्श्वनाथ" to "Suparshvanatha", "चन्द्रप्रभु" to "Chandraprabhu",
-        "सुविधिनाथ" to "Suvidhinatha", "शीतलनाथ" to "Shitalnatha",
-        "श्रेयांसनाथ" to "Shreyamsanatha", "वासुपूज्यनाथ" to "Vasupujyanatha",
-        "विमलनाथ" to "Vimalnatha", "अनंतनाथ" to "Anantnatha",
-        "धर्मनाथ" to "Dharmanatha", "शान्तिनाथ" to "Shantinatha",
-        "कुन्थुनाथ" to "Kunthunatha", "अरनाथ" to "Aranatha",
-        "मल्लिनाथ" to "Mallinatha", "मुनिसुव्रतनाथ" to "Munisuvratanatha",
-        "नमिनाथ" to "Naminatha", "नेमिनाथ" to "Neminatha",
-        "पार्श्वनाथ" to "Parshvanatha", "महावीर स्वामी" to "Mahavira"
-    )
-
     fun getTirthankarAffinity(nakshatra: Nakshatra): Pair<String, String> {
         if (nakshatra.tirthankarasBorn.isNotEmpty()) {
             val first = nakshatra.tirthankarasBorn[0]
             val hi = first.replace(Regex("\\([^)]*\\)"), "").trim()
-            val en = TIRTHANKAR_HI_TO_EN[hi] ?: hi
+            val en = TIRTHANKARAS.find { it.hindiName == hi }?.name ?: hi
             return Pair(en, hi)
         }
         val defaults: Map<String, Pair<String, String>> = mapOf(
@@ -61,27 +46,6 @@ object ProfileEngine {
             "Ayushya" to Pair("Aranatha", "अरनाथ")
         )
         return defaults[nakshatra.karmaType.key] ?: Pair("Mahavira", "महावीर स्वामी")
-    }
-
-    fun estimateGunasthana(nakshatraNature: String, dashaLord: String): Int {
-        var base = when (nakshatraNature) {
-            "param_shubha" -> 4
-            "shubha" -> 3
-            "mishra" -> 2
-            else -> 1
-        }
-        if (dashaLord == "Mohaniya" || dashaLord == "Darshanavaraniya") {
-            base = maxOf(1, base - 1)
-        }
-        if (dashaLord == "Gyanavaraniya") {
-            base = maxOf(1, base - 1)
-        }
-        if (dashaLord == "Vedaniya" && base > 2) {
-            base = maxOf(2, base - 1)
-        }
-        // Pancham Kāla ceiling: Gunasthāna 4 (Samyak Darshan) is the maximum attainable in
-        // this era — muni gunasthānas (6+) are not possible. Source: MP-§D2 L3 + G2-C3.
-        return base.coerceIn(1, DashaEngine.PANCHAM_KAAL_MAX_GUNASTHANA)
     }
 
     /**
@@ -122,7 +86,6 @@ object ProfileEngine {
 
             val dasha = DashaEngine.calculateDasha(siderealDeg, data.dob.ifEmpty { "2000-01-01" })
             val tirthankar = getTirthankarAffinity(nakshatra)
-            val gunasthana = estimateGunasthana(nakshatra.nature.key, dasha.lord)
 
             // Birth tithi (1..30) — drives the daily karma-peak / nirjarā status layer.
             val birthTithi: Int = if (birthElongation >= 0.0) (birthElongation / 12.0).toInt() + 1 else 0
@@ -155,7 +118,6 @@ object ProfileEngine {
                 currentDasha = dasha,
                 dominantKarma = dominantKarmaHindi,
                 dominantKarmaEn = karmaType,
-                gunasthana = gunasthana,
                 formData = data,
                 birthTithiNum = birthTithi,
                 ishtakaal = ishtakaal,
@@ -181,9 +143,6 @@ object ProfileEngine {
                 currentDasha = fallbackDasha,
                 dominantKarma = "\u091C\u094D\u091E\u093E\u0928\u093E\u0935\u0930\u0923\u0940\u092F",
                 dominantKarmaEn = "Gyanavaraniya",
-                // Default to 1st gunasthana (Mithy\u0101d\u1E5B\u1E63\u1E6Di) \u2014 2nd (S\u0101s\u0101dana) is a rare
-                // transition state, not where most j\u012Bvas in pa\u00F1cham k\u0101la begin.
-                gunasthana = 1,
                 formData = data
             )
         }
@@ -216,60 +175,5 @@ object ProfileEngine {
             paksha = paksha,
             tithiNum = tithiNum.coerceIn(1, 30)
         )
-    }
-}
-
-/**
- * Narrative synthesizer — produces the "आज का संदेश" (today's message) by weaving the user's
- * birth nakshatra, three-layer dashā (mahā / antar / pratyantar), dominant karma manifestation,
- * gunasthāna, today's tithi/vāra, and the prescribed sādhana into one personal reading.
- *
- * Sources (see references/sources.md):
- *  - Output contract (200-300 word personalized daily briefing): MP-§D1 + MP-§E3 (Section P1).
- *  - Voice rules — always 'आप', never generic, every sentence must contain a specific data
- *    point from this person's kundalī, every karma statement must carry a daily-life
- *    manifestation, every remedy must have count + timing + karma-connection: MP-§G1 R1-R5.
- *  - Pancham-Kāla doctrinal scrub (no mokṣa promise — only samyak-darśana / dev-gati / punya
- *    bandha): Codex constraint G2-C3; final pass via [PanchamKaalGuard.sanitizeNarrative].
- *  - Three-layer dashā synthesis (mahā → antar → pratyantar): MP-§D2.
- *  - Tirthankara affinity weaving: MP-§C1 + MP-§C2.
- */
-class AnalysisSynthesizer {
-    companion object {
-        fun generateTodaysMessage(profile: UserProfile, day: DayContext): String {
-            val greeting = "जय जिनेंद्र।\n\n"
-
-            val tithiOpening = "आज ${day.tithi} की पावन तिथि है, वार ${day.vara} है। आत्म-निरीक्षण और इंद्रिय-संयम का यह विशेष अवसर है। "
-
-            // LAYER 2 — Tithi Pravāh: relate today's tithi to the birth tithi (karma peak /
-            // nirjarā day). Source: MP-§D2 L2 + MP-§E3 P1 ("आज [tithi] है — और आपके जन्म तिथि
-            // से इसका [distance] का संबंध है").
-            val pravah = DashaEngine.tithiPravah(profile.birthTithiNum, day.tithiNum)
-            val tithiPravahLine =
-                if (pravah.offsetFromBirthTithi >= 0) pravah.detail + " " else ""
-
-            // Three-layer Jain dasha synthesis: mahādaśā → antardaśā → pratyantardaśā, plus the
-            // tīrthaṅkara-affinity of the birth nakshatra. This is what makes the reading specific
-            // to this chart rather than a generic horoscope.
-            val prat = profile.currentDasha.pratyantardasha
-            val astrologicalContext = "आपका जन्म ${profile.birthNakshatraHindi} नक्षत्र (${profile.nakshatraNatureHindi} प्रकृति, पाद ${profile.nakshatraPada}) में हुआ है। यह ${profile.birthRashi} का नक्षत्र है, और इसका तीर्थंकर-संबंध श्री ${profile.tirthankarAffinityHindi} से है। वर्तमान में तीन-स्तरीय दशा-क्रम इस प्रकार है — महादशा: ${profile.currentDasha.lordHindi} (शेष ${profile.currentDasha.yearsRemaining} वर्ष), अंतर्दशा: ${profile.currentDasha.antardashaHindi}, प्रत्यंतर्दशा: ${prat.lordHindi}। यही संयोग आज की साधना की दिशा तय करता है।\n\n"
-
-            val karmaProfile = KarmaEngine.calculateKarmaProfile(profile.dominantKarmaEn, profile.currentDasha.lord, profile.gunasthana, profile.currentDasha.antardashaInfo.lord)
-            val dominant = karmaProfile.find { it.karmaEn == profile.dominantKarmaEn }
-                ?: karmaProfile.firstOrNull()
-
-            val resonanceNote = if (profile.dominantKarmaEn == profile.currentDasha.lord) {
-                "विशेष ध्यान दें — आपका जन्मगत प्रबल कर्म और वर्तमान महादशा एक ही (${profile.currentDasha.lordHindi}) हैं, अतः इस काल में आपका ध्यान इसी कर्म पर रहे। "
-            } else ""
-
-            val karmaNarrative = if (dominant != null) {
-                "${profile.birthNakshatraHindi} नक्षत्र में जन्मे जातकों में ${dominant.karmaHindi} कर्म का विशेष प्रभाव रहता है। ${resonanceNote}${profile.currentDasha.lordHindi} दशा में यह कर्म इस रूप में प्रकट होता है: ${dominant.manifestation}\n\nआप वर्तमान में ${profile.gunasthana}वें गुणस्थान पर हैं — पंचम काल में लक्ष्य सम्यग्दर्शन की दृढ़ता और देशव्रत-पालन है।\n\n"
-            } else ""
-
-            val remedies = RemedyEngine.generateRemedies(profile)
-            val prescription = "${day.tithi} की इस ऊर्जा में आज आपके लिए विशेष साधना है: ${remedies.primarySadhana}\n\nआज ${profile.currentDasha.lordHindi} दशा की चंचलता को सम्यग्दर्शन की दृढ़ता में बदलने का अवसर है। ${remedies.dashaRemedy}"
-
-            return greeting + tithiOpening + tithiPravahLine + astrologicalContext + karmaNarrative + prescription
-        }
     }
 }

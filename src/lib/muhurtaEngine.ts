@@ -1,297 +1,262 @@
-// Personalized Shubha-Muhurta scanning engine.
+// Favourable days, by the rules printed in Digambar books.
 //
-// Source: PARITY-REPORT-2026 §"Web Port: Personalized Muhurta Scanning Engine"
-// (UnifiedMuhurtaEngine) — with two fidelity upgrades the report itself mandates
-// elsewhere (Gap E): the report's mock linear ephemeris is replaced by the real
-// Sun/Moon longitudes, and the karma-shubhaTithi personalization from the Android
-// native engine is kept as an additive signal.
+// Source, by key:
+//   BJ-NCS  Bharatiya Jyotish: tithi classes p. 114, weekday and star faults
+//           p. 117, weekdays p. 120, gulika pp. 158-159, general faults p. 467,
+//           each work pp. 471-485
+//   KPC     Kevalajnana Prashna Chudamani, Dr. Nemichandra Shastri's appendices:
+//           amrita-siddhi pp. 27-28, faults pp. 165-166, mantra-siddhi p. 185
+//   PP      Pratishtha Pradip, Pt. Nathulal Jain: sarvartha-siddhi p. 16, ravi
+//           yoga and visha triples p. 18
+//   MC      Muhurta Chintamani, NOT a Jain book: durmuhurta and abhijit pp. 274-275.
+//           Bharatiya Jyotish takes its star classes from it. Labelled on screen.
+//   AGD     Anagara Dharmamrita 8/79 and Kartikeyanupreksha 354, through JainKosh:
+//           the three times of worship, three ghati either side of sunrise, noon
+//           and sunset
 //
-// Scoring model (report):
-//  - base score 100
-//  - Rikta tithis (4, 9, 14) — excluded class: −40
-//  - personal Antarāya level: −(antaraya/100 × 30)
-//  - personal Mohaniya level: −(mohaniya/100 × 15)
-//  - tiers: ≥75 EXCELLENT, <50 UNSUITABLE (filtered out), else ORDINARY
+// Until 2026-12-29 this file scored days out of 100 from karma levels. No text
+// has such a score, so it is gone: a day now either passes the printed rules for
+// a work or it does not.
+//
+// This app's own: at least two hours must be free of every fault, and the
+// daylight is checked every quarter of an hour.
+import { b as pair, type Bi } from '../data/bi';
+import { getElongation, getMoonSiderealLongitude, getSunSiderealLongitude, toJulianDay } from './astronomy';
+import { calculateKarana, calculateYoga, getVarjitYogas, isSiddhaCombo } from './calendarEngine';
+import { addDays, type Place } from './jainCalendar';
+import { getLunarMonth } from './lunarMonth';
+import { calculateApparentSunTimes } from './sunriseEngine';
 
-import { toJulianDay, getSunLongitude, getMoonTropicalLongitude } from './calendarEngine';
-import { getKarmaSadhana } from '../data/sadhana';
+const STAR = 360 / 27;
+const starOf = (lon: number) => Math.min(26, Math.floor(lon / STAR));
+const weekdayOf = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay();
 
-function normDeg(d: number): number { return ((d % 360) + 360) % 360; }
+const UTTARAS = [11, 20, 25];
+const PURVAS = [10, 19, 24];
 
-export interface MuhurtaWindow {
-  dateString: string;        // YYYY-MM-DD
-  tithiRaw: number;          // 0–29 within the lunar month
-  tithiIndex: number;        // 1–15 within the paksha
-  tithiName: string;         // e.g. "शुक्ल पंचमी"
-  personalizedScore: number; // 0–100
-  suitability: 'EXCELLENT' | 'ORDINARY' | 'UNSUITABLE';
-  activity: string;          // recommended activity for this tithi
-  isKarmaShubhaTithi: boolean;
+export type WorkKey = 'mantra' | 'vidhan' | 'study' | 'travel' | 'house' | 'entry' | 'shop' | 'job';
+export interface Work {
+  key: WorkKey;
+  name: Bi;
+  /** 0 = Ashwini. */
+  stars: number[];
+  /** 0 = Sunday. */
+  days: number[];
+  /** Tithis 1-15 of either fortnight; amavasya is 30. */
+  tithis: number[];
+  /** Religious work leaves out the rules about a person's own star and rashi. */
+  dharma: boolean;
+  source: 'BJ' | 'KPC';
+  page: number;
 }
 
-// Rikta (empty) tithis — inauspicious for new undertakings.
-// Source: PARITY-REPORT-2026 EXCLUDED_TITHIS.
-const RIKTA_TITHIS = [4, 9, 14];
-
-const TITHI_NAMES_HINDI = [
-  'प्रतिपदा', 'द्वितीया', 'तृतीया', 'चतुर्थी', 'पंचमी',
-  'षष्ठी', 'सप्तमी', 'अष्टमी', 'नवमी', 'दशमी',
-  'एकादशी', 'द्वादशी', 'त्रयोदशी', 'चतुर्दशी', 'पूर्णिमा'
+const ALL_BUT = (...no: number[]) => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 30].filter((t) => !no.includes(t));
+export const WORKS: Work[] = [
+  { key: 'mantra', name: pair('मंत्र-जाप का अनुष्ठान', 'Beginning a mantra practice'), dharma: true, source: 'KPC', page: 185,
+    stars: [11, 12, 0, 21, 15, 4], days: [0, 1, 3, 4, 5], tithis: [2, 3, 5, 7, 10, 11, 13, 15] },
+  { key: 'vidhan', name: pair('विधान या शान्ति-पूजा', 'A vidhan or shanti puja'), dharma: true, source: 'BJ', page: 483,
+    stars: [0, 7, 12, ...UTTARAS, 3, 26, 21, 22, 23, 6, 14, 16, 9], days: [1, 3, 4, 5], tithis: ALL_BUT(4, 8, 9, 14, 15, 30) },
+  { key: 'study', name: pair('पढ़ाई आरम्भ', 'Beginning a course of study'), dharma: false, source: 'BJ', page: 471,
+    stars: [4, 5, 6, 12, 13, 14, 21, 22, 23, 0, 18, ...PURVAS, 7, 8], days: [0, 4, 5], tithis: [2, 3, 5, 6, 10, 11, 12] },
+  { key: 'travel', name: pair('यात्रा', 'A journey'), dharma: false, source: 'BJ', page: 473,
+    stars: [0, 6, 16, 4, 7, 26, 12, 21, 22], days: [0, 1, 2, 3, 4, 5, 6], tithis: [2, 3, 5, 7, 10, 11, 13] },
+  { key: 'house', name: pair('गृह-निर्माण आरम्भ', 'Beginning to build a house'), dharma: false, source: 'BJ', page: 482,
+    stars: [4, 7, 16, 22, 23, 13, 12, 14, 3, 26, ...UTTARAS], days: [1, 3, 4, 5, 6], tithis: [2, 3, 5, 7, 10, 11, 13] },
+  { key: 'entry', name: pair('नए घर में प्रवेश', 'Moving into a new house'), dharma: false, source: 'BJ', page: 482,
+    stars: [...UTTARAS, 3, 4, 13, 16, 26], days: [1, 3, 4, 5, 6], tithis: [2, 3, 5, 6, 7, 10, 11, 12, 13] },
+  { key: 'shop', name: pair('दुकान खोलना', 'Opening a shop'), dharma: false, source: 'BJ', page: 484,
+    stars: [3, ...UTTARAS, 12, 7, 13, 26, 16, 4, 0], days: [1, 3, 4, 5], tithis: ALL_BUT(4, 9, 14, 30) },
+  { key: 'job', name: pair('नौकरी आरम्भ', 'Starting a job'), dharma: false, source: 'BJ', page: 485,
+    stars: [12, 13, 16, 26, 0, 4, 7], days: [0, 3, 4, 5], tithis: ALL_BUT(4, 9, 14, 30) },
 ];
 
-// Tithi → recommended activity (karma-personalized native mapping, retained).
-function getActivityForTithi(tithiRaw: number): string {
-  if ([2, 3, 7, 8].includes(tithiRaw)) return 'यंत्र स्थापना';
-  if ([0, 1, 5, 6, 15, 16, 20, 21].includes(tithiRaw)) return 'साधना आरंभ';
-  if ([4, 9, 10, 19, 24, 25].includes(tithiRaw)) return 'पूजा';
-  if ([13, 14, 28, 29].includes(tithiRaw)) return 'व्रत';
-  return 'साधना आरंभ';
-}
+/** Star that burns each weekday. Source: BJ-NCS p. 117; PP p. 16 */
+const DAGDHA_STAR = [1, 13, 20, 22, 11, 17, 26];
+/** Source: KPC pp. 27-28, quoting Acharya Vasunandi */
+const AMRITA_SIDDHI = [[12, 6, 7], [4, 3], [0, 26], [16, 23], [...UTTARAS, 7], [21, 26], [15, 2, 3, 21]];
+/** Source: PP p. 16 */
+const SARVARTHA_SIDDHI = [
+  [12, 18, ...UTTARAS, 7, 0], [21, 3, 4, 7, 16], [0, 25, 2, 8], [3, 16, 12, 2, 4], [26, 16, 0, 6, 7], [26, 16, 0, 6, 21], [21, 3, 14],
+];
+/** Weekday, tithi and star that spoil a siddhi yoga when they meet. Source: PP p. 18 */
+const VISHA_TRIPLE: [number, number][] = [[5, 12], [6, 4], [7, 0], [8, 16], [9, 7], [10, 26], [11, 3]];
+/** Stars from the Sun's to the Moon's, inclusive. Source: PP p. 18 */
+const RAVI = [4, 6, 9, 10, 13, 20];
 
-/**
- * Scans the next [daysAhead] days and returns personalized Shubha-Muhurta windows,
- * scored against the user's Antarāya (obstacle) and Mohaniya (delusion) levels.
- * UNSUITABLE windows are filtered out per the report.
- *
- * Source: PARITY-REPORT-2026 scanPersonalizedMuhurtas.
- *
- * @param dominantKarmaEn    user's dominant karma (for shubha-tithi personalization)
- * @param antarayaIntensity  0–100 from KarmaEngine
- * @param mohaniyaIntensity  0–100 from KarmaEngine
- */
-export function scanPersonalizedMuhurtas(
-  dominantKarmaEn: string,
-  antarayaIntensity: number,
-  mohaniyaIntensity: number,
-  daysAhead: number = 90
-): MuhurtaWindow[] {
-  const sadhana = getKarmaSadhana(dominantKarmaEn);
-  const shubhaTithis = new Set(sadhana.shubhaTithi);
-
-  const obstacleFactor = Math.max(0, Math.min(100, antarayaIntensity)) / 100.0;
-  const delusionFactor = Math.max(0, Math.min(100, mohaniyaIntensity)) / 100.0;
-
-  const windows: MuhurtaWindow[] = [];
-  const today = new Date();
-  let prevTithiRaw = -1;
-
-  for (let i = 0; i < daysAhead; i++) {
-    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
-    const dateStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-    let tithiRaw: number;
-    let elongation: number;
-    try {
-      const jde = toJulianDay(dateStr, '06:00');
-      elongation = normDeg(getMoonTropicalLongitude(jde) - getSunLongitude(jde));
-      tithiRaw = Math.floor(elongation / 12);
-    } catch {
-      continue;
-    }
-
-    // One window per tithi — skip repeated days of the same tithi (Vriddhi).
-    if (tithiRaw === prevTithiRaw) continue;
-    prevTithiRaw = tithiRaw;
-
-    const tithiIndex = tithiRaw < 15 ? tithiRaw + 1 : tithiRaw - 14;
-    const paksha = elongation < 180 ? 'शुक्ल' : 'कृष्ण';
-    const baseName = tithiRaw === 29 ? 'अमावस्या'
-      : tithiRaw === 14 ? 'पूर्णिमा'
-      : (TITHI_NAMES_HINDI[tithiIndex - 1] || 'तिथि');
-
-    // Scoring per PARITY-REPORT-2026.
-    const isRikta = RIKTA_TITHIS.includes(tithiIndex);
-    const isKarmaShubha = shubhaTithis.has(tithiRaw) || shubhaTithis.has(tithiIndex);
-    let score = 100.0;
-    if (isRikta) score -= 40.0;
-    score -= obstacleFactor * 30.0 + delusionFactor * 15.0;
-    // Additive personalization: the user's karma-specific shubha tithis get a lift
-    // (native-engine signal retained alongside the report's scoring).
-    if (isKarmaShubha) score += 10.0;
-    score = Math.max(0, Math.min(100, score));
-
-    const suitability: MuhurtaWindow['suitability'] =
-      score >= 75.0 ? 'EXCELLENT' : score < 50.0 ? 'UNSUITABLE' : 'ORDINARY';
-
-    windows.push({
-      dateString: dateStr,
-      tithiRaw,
-      tithiIndex,
-      tithiName: `${paksha} ${baseName}`,
-      personalizedScore: Math.round(score * 10) / 10,
-      suitability,
-      activity: getActivityForTithi(tithiRaw),
-      isKarmaShubhaTithi: isKarmaShubha
-    });
-  }
-
-  // UNSUITABLE windows are filtered out. Source: PARITY-REPORT-2026.
-  return windows.filter(w => w.suitability !== 'UNSUITABLE');
-}
-
-// ─── Fixed daily windows (GG.5) ───────────────────────────────────────────────
-// Sources: GAP_CLOSING_RESEARCH GG.5 (Abhijit/Brahma) + A.6 (Gulika/Durmuhurta).
-//  - Abhijit Muhurta (~11:48–12:12 IST): universally auspicious; Abhijit is
-//    Adinatha's birth nakshatra → ideal for Navkar initiation.
-//  - Brahma Muhurta (96 minutes before sunrise): ideal for Samayika,
-//    Pratikramana, mantra recitation.
-//  - Gulika/Durmuhurta: divide the local Dinamaan into 8 equal khandas; lords
-//    assigned sequentially from the day's ruler (Varadipati) following the
-//    weekday order. The Saturn-ruled khanda = Gulika Kaal; the Mars-ruled
-//    khanda = Durmuhurta (both varjit for new undertakings).
-
-export interface FixedMuhurtaWindow {
-  key: 'abhijit' | 'brahma' | 'gulika' | 'durmuhurta';
-  hindiName: string;
-  startHHMM: string;
-  endHHMM: string;
-  qualityHindi: string;
-  guidance: string;
-}
-
-const WEEKDAY_LORDS = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
-const LORD_HINDI: Record<string, string> = {
-  Sun: 'सूर्य', Moon: 'चन्द्र', Mars: 'मंगल', Mercury: 'बुध',
-  Jupiter: 'गुरु', Venus: 'शुक्र', Saturn: 'शनि'
+const YOGA_NAME = {
+  siddha: pair('सिद्ध योग', 'Siddha yoga'), amrita: pair('अमृत-सिद्धि योग', 'Amrita-siddhi yoga'),
+  sarvartha: pair('सर्वार्थ-सिद्धि योग', 'Sarvartha-siddhi yoga'), ravi: pair('रवि योग', 'Ravi yoga'),
 };
 
-function hhmmToMinutes(hhmm: string): number {
-  const [h, m] = hhmm.split(':').map(Number);
-  return h * 60 + m;
+/** Yogas that favour a beginning when this weekday, tithi and star meet. */
+export function goodYogas(weekday: number, tithi: number, star: number, sunStar: number): Bi[] {
+  const [vt, vs] = VISHA_TRIPLE[weekday];
+  if (tithi === vt && star === vs) return [];
+  const out: Bi[] = [];
+  if (isSiddhaCombo(weekday, tithi)) out.push(YOGA_NAME.siddha);
+  if (AMRITA_SIDDHI[weekday].includes(star)) out.push(YOGA_NAME.amrita);
+  if (SARVARTHA_SIDDHI[weekday].includes(star)) out.push(YOGA_NAME.sarvartha);
+  if (RAVI.includes(((star - sunStar + 27) % 27) + 1)) out.push(YOGA_NAME.ravi);
+  return out;
 }
-function minutesToHHMM(mins: number): string {
-  const wrapped = ((mins % 1440) + 1440) % 1440;
-  const h = Math.floor(wrapped / 60);
-  const m = wrapped % 60;
-  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
-}
-
-/** Returns the [start,end] HHMM of the 8-part khanda ruled by `lord` during daytime. */
-function findLordKhanda(
-  lordEn: 'Mars' | 'Saturn',
-  startLordIdx: number,
-  riseMin: number,
-  setMin: number
-): { startHHMM: string; endHHMM: string } | null {
-  if (!(setMin > riseMin)) return null;
-  const partLen = (setMin - riseMin) / 8;
-  for (let i = 0; i < 8; i++) {
-    const lord = WEEKDAY_LORDS[(startLordIdx + i) % 7];
-    if (lord === lordEn) {
-      return {
-        startHHMM: minutesToHHMM(riseMin + i * partLen),
-        endHHMM: minutesToHHMM(riseMin + (i + 1) * partLen)
-      };
-    }
-  }
-  return null;
-}
-
-/**
- * Night-side khandas — FINAL RULING (ultimate blueprint §2): Khanda-1 lord is
- * the UPCOMING day's Varadipati (next-day's ruler), sequence continues in
- * weekday order across the 8 parts.
- */
-function findNightLordKhanda(
-  lordEn: 'Mars' | 'Saturn',
-  date: Date,
-  sunsetHHMM: string,
-  nextSunriseHHMM: string
-): { startHHMM: string; endHHMM: string } | null {
-  const setMin = hhmmToMinutes(sunsetHHMM);
-  let riseNext = hhmmToMinutes(nextSunriseHHMM);
-  if (riseNext <= setMin) riseNext += 1440; // crosses midnight
-  const nightLordIdx = (date.getDay() + 1) % 7; // upcoming weekday
-  const partLen = (riseNext - setMin) / 8;
-  for (let i = 0; i < 8; i++) {
-    const lord = WEEKDAY_LORDS[(nightLordIdx + i) % 7];
-    if (lord === lordEn) {
-      return {
-        startHHMM: minutesToHHMM(setMin + i * partLen),
-        endHHMM: minutesToHHMM(setMin + (i + 1) * partLen)
-      };
-    }
-  }
-  return null;
-}
-
-export function getFixedDailyWindows(
-  sunriseHHMM = '06:00',
-  sunsetHHMM = '18:00',
-  date: Date = new Date(),
-  nextSunriseHHMM?: string
-): FixedMuhurtaWindow[] {
-  // Brahma Muhurta = 96 minutes before sunrise (per GG.5).
-  const brahmaStart = minutesToHHMM(hhmmToMinutes(sunriseHHMM) - 96);
-
-  // Day khandas start from the day's Varadipati.
-  const gulikaDay = findLordKhanda('Saturn', date.getDay(), hhmmToMinutes(sunriseHHMM), hhmmToMinutes(sunsetHHMM));
-  const durmuhurtaDay = findLordKhanda('Mars', date.getDay(), hhmmToMinutes(sunriseHHMM), hhmmToMinutes(sunsetHHMM));
-
-  const windows: FixedMuhurtaWindow[] = [
-    {
-      key: 'brahma',
-      hindiName: 'ब्रह्म मुहूर्त',
-      startHHMM: brahmaStart,
-      endHHMM: sunriseHHMM,
-      qualityHindi: 'अति शुभ',
-      guidance: 'सामायिक, प्रतिक्रमण और णमोकार जाप के लिए सर्वोत्तम समय।'
-    },
-    {
-      key: 'abhijit',
-      hindiName: 'अभीजीत मुहूर्त',
-      startHHMM: '11:48',
-      endHHMM: '12:12',
-      qualityHindi: 'सर्व-शुभ',
-      guidance: 'णमोकार मंत्र का उपनयन/संकल्प हेतु आदर्श — अभीजित आदिनाथ भगवान का जन्म-नक्षत्र है।'
-    }
+/** Faults of a weekday with a tithi or star. */
+export function weekdayFaults(weekday: number, tithi: number, star: number): Bi[] {
+  const v = getVarjitYogas(weekday, tithi);
+  const [vt, vs] = VISHA_TRIPLE[weekday];
+  return [
+    ...(v.dagdha ? [pair('दग्ध तिथि', 'burnt tithi')] : []),
+    ...(v.visha || (tithi === vt && star === vs) ? [pair('विष योग', 'visha yoga')] : []),
+    ...(v.hutashan ? [pair('हुताशन योग', 'hutashana yoga')] : []),
+    ...(DAGDHA_STAR[weekday] === star ? [pair('दग्ध नक्षत्र', 'burnt star')] : []),
   ];
+}
 
-  if (gulikaDay) {
-    windows.push({
-      key: 'gulika',
-      hindiName: 'गुलिक काल (दिन)',
-      startHHMM: gulikaDay.startHHMM,
-      endHHMM: gulikaDay.endHHMM,
-      qualityHindi: 'परिहार्य',
-      guidance: 'दिन का शनि-अधीन अष्टम-भाग — शुभ कार्यों का आरंभ वर्जित है।'
-    });
-  }
-  if (durmuhurtaDay) {
-    windows.push({
-      key: 'durmuhurta',
-      hindiName: 'दुर्मुहूर्त (दिन)',
-      startHHMM: durmuhurtaDay.startHHMM,
-      endHHMM: durmuhurtaDay.endHHMM,
-      qualityHindi: 'परिहार्य',
-      guidance: 'दिन का मंगल-अधीन अष्टम-भाग — नवारंभ परिहार्य।'
-    });
-  }
+interface Slot { hour: number; tithiIndex: number; star: number; sunStar: number; rashi: number; blocked: boolean }
+interface DayLimbs { date: string; weekday: number; excluded: boolean; masa: string; slots: Slot[] }
 
-  // Night khandas — ruled from the NEXT day's Varadipati (final ruling).
-  const nextRise = nextSunriseHHMM ?? sunriseHHMM;
-  const gulikaNight = findNightLordKhanda('Saturn', date, sunsetHHMM, nextRise);
-  const durmuhurtaNight = findNightLordKhanda('Mars', date, sunsetHHMM, nextRise);
-  if (gulikaNight) {
-    windows.push({
-      key: 'gulika',
-      hindiName: 'गुलिक काल (रात्रि)',
-      startHHMM: gulikaNight.startHHMM,
-      endHHMM: gulikaNight.endHHMM,
-      qualityHindi: 'परिहार्य',
-      guidance: 'रात्रि का शनि-अधीन खंड — रात्रि-मुहूर्त में शुभारंभ वर्जित।'
-    });
-  }
-  if (durmuhurtaNight) {
-    windows.push({
-      key: 'durmuhurta',
-      hindiName: 'दुर्मुहूर्त (रात्रि)',
-      startHHMM: durmuhurtaNight.startHHMM,
-      endHHMM: durmuhurtaNight.endHHMM,
-      qualityHindi: 'परिहार्य',
-      guidance: 'रात्रि का मंगल-अधीन खंड — रात्रि-नवारंभ परिहार्य।'
-    });
-  }
+/** Sunrise and sunset as Indian clock hours; 6 and 18 where the Sun does neither. */
+function sunHours(date: string, place: Place): { rise: number; set: number } {
+  const s = calculateApparentSunTimes(date, place.lat, place.lng);
+  return s.polarDay || s.polarNight ? { rise: 6, set: 18 } : { rise: s.sunriseLocalHours, set: s.sunsetLocalHours };
+}
+const indexAt = (date: string, hour: number) => Math.floor(getElongation(toJulianDay(date, '00:00') + hour / 24) / 12);
 
-  return windows;
+function dayLimbs(date: string, place: Place): DayLimbs {
+  const weekday = weekdayOf(date);
+  const { rise, set } = sunHours(date, place);
+  const today = indexAt(date, rise);
+  const next = indexAt(addDays(date, 1), rise);
+  const prev = indexAt(addDays(date, -1), rise);
+  // A lost or doubled tithi. Source: BJ-NCS p. 467
+  const uneven = (next - today + 30) % 30 !== 1 || (today - prev + 30) % 30 === 0;
+  const month = getLunarMonth(toJulianDay(date, '00:00') + rise / 24);
+  const [gFrom, gTo] = gulikaPart(weekday, rise, set);
+  const slots: Slot[] = [];
+  for (let hour = rise; hour + 0.25 <= set; hour += 0.25) {
+    const jde = toJulianDay(date, '00:00') + (hour + 0.125) / 24;
+    const elong = getElongation(jde);
+    const moon = getMoonSiderealLongitude(jde);
+    const sunLon = getSunSiderealLongitude(jde);
+    const tithiIndex = Math.floor(elong / 12);
+    const yoga = calculateYoga(sunLon, moon).index;
+    slots.push({
+      hour, tithiIndex, star: starOf(moon), sunStar: starOf(sunLon), rashi: Math.floor(moon / 30),
+      // Bhadra, vyatipata, vaidhriti and gulika. Source: BJ-NCS p. 467
+      blocked: calculateKarana(tithiIndex + 1, elong - tithiIndex * 12 >= 6).isVishti || yoga === 16 || yoga === 26 || (hour + 0.25 > gFrom && hour < gTo),
+    });
+  }
+  return { date, weekday, excluded: uneven || month.isAdhika, masa: month.name, slots };
+}
+
+const toClock = (hour: number) => {
+  const m = (Math.round(hour * 60) + 1440) % 1440;
+  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+};
+
+export interface GoodDay {
+  date: string;
+  from: string;
+  to: string;
+  tithiIndex: number;
+  masa: string;
+  star: number;
+  yogas: Bi[];
+}
+
+const TWO_HOURS = 8;
+const tithiNumber = (index: number) => (index === 29 ? 30 : (index % 15) + 1);
+
+/** Next days, within `days`, on which a work passes every printed rule. */
+export function findGoodDays(work: Work, from: string, place: Place, birth: { star: number; rashi: number }, days = 90, limit = 6): GoodDay[] {
+  const out: GoodDay[] = [];
+  for (let i = 0; i < days && out.length < limit; i++) {
+    const date = addDays(from, i);
+    if (!work.days.includes(weekdayOf(date))) continue;
+    const day = limbs(date, place);
+    if (day.excluded) continue;
+    const fits = (s: Slot) => {
+      const tithi = tithiNumber(s.tithiIndex);
+      if (s.blocked || !work.tithis.includes(tithi) || !work.stars.includes(s.star)) return false;
+      if (weekdayFaults(day.weekday, Math.min(tithi, 15), s.star).length) return false;
+      if (work.dharma) return true;
+      // The birth star, and the Moon in the 4th, 8th or 12th from the birth rashi.
+      // Source: KPC p. 165; BJ-NCS p. 472
+      return s.star !== birth.star && ![3, 7, 11].includes((s.rashi - birth.rashi + 12) % 12);
+    };
+    let best: Slot[] = [];
+    let run: Slot[] = [];
+    for (const s of day.slots) {
+      run = fits(s) ? [...run, s] : [];
+      if (run.length > best.length) best = run;
+    }
+    if (best.length < TWO_HOURS) continue;
+    const s = best[0];
+    out.push({
+      date, from: toClock(s.hour), to: toClock(best[best.length - 1].hour + 0.25), tithiIndex: s.tithiIndex, masa: day.masa, star: s.star,
+      yogas: goodYogas(day.weekday, Math.min(tithiNumber(s.tithiIndex), 15), s.star, s.sunStar),
+    });
+  }
+  return out;
+}
+const seen = new Map<string, DayLimbs>();
+function limbs(date: string, place: Place): DayLimbs {
+  const key = `${date}|${place.lat}|${place.lng}`;
+  let day = seen.get(key);
+  if (!day) {
+    if (seen.size > 400) seen.clear();
+    seen.set(key, day = dayLimbs(date, place));
+  }
+  return day;
+}
+
+// ─── The day's fixed parts ───────────────────────────────────────────────────
+
+/** Eight parts of the day from the weekday's lord; Saturn's is gulika. Source: BJ-NCS pp. 158-159 */
+function gulikaPart(weekday: number, rise: number, set: number): [number, number] {
+  const part = (set - rise) / 8;
+  const n = 6 - weekday;
+  return [rise + n * part, rise + (n + 1) * part];
+}
+/** The night's parts begin with the fifth lord from the day's. Source: BJ-NCS p. 159 */
+export const gulikaNightPart = (weekday: number) => (6 - ((weekday + 4) % 7)) + 1;
+export const gulikaDayPart = (weekday: number) => 7 - weekday;
+
+/** Source: Anagara Dharmamrita 8/79. A ghati is 24 minutes. */
+const THREE_GHATI = 3 * 0.4;
+
+/** Which of the day's fifteen muhurtas are durmuhurta. Source: MC pp. 274-275 */
+export const DURMUHURTA: number[][] = [[14], [9, 12], [4], [8], [6, 12], [4, 9], [1, 2]];
+
+export interface DayWindow { key: 'worship' | 'abhijit' | 'gulika' | 'gulikaNight' | 'durmuhurta'; name: Bi; from: string; to: string; good: boolean; note: Bi }
+
+export function getDayWindows(date: string, place: Place): DayWindow[] {
+  const { rise, set } = sunHours(date, place);
+  const weekday = weekdayOf(date);
+  const muhurta = (set - rise) / 15;
+  const night = (rise + 24 - set) / 8;
+  const [gFrom, gTo] = gulikaPart(weekday, rise, set);
+  const gn = gulikaNightPart(weekday);
+  const noon = (rise + set) / 2;
+  const out: DayWindow[] = ([[rise, pair('सुबह की सामायिक', 'Morning samayika')], [noon, pair('दोपहर की सामायिक', 'Noon samayika')], [set, pair('शाम की सामायिक', 'Evening samayika')]] as const)
+    .map(([mid, name]) => ({ key: 'worship', name, from: toClock(mid - THREE_GHATI), to: toClock(mid + THREE_GHATI), good: true,
+      note: pair('सामायिक, वन्दना और जाप का काल। शास्त्र में हर सन्ध्या पर छह घड़ी तक का समय कहा है।', 'The time for samayika, worship and recitation. The texts give up to six ghati at each of the three junctions.') }));
+  // On Wednesday the eighth muhurta is itself counted as durmuhurta.
+  if (weekday !== 3) out.push({ key: 'abhijit', name: pair('अभिजित मुहूर्त', 'Abhijit muhurta'), from: toClock(rise + 7 * muhurta), to: toClock(rise + 8 * muhurta), good: true,
+    note: pair('दिन के पन्द्रह भागों में आठवाँ। हर शुभ कार्य के लिए अच्छा।', 'The eighth of the day’s fifteen parts. Good for every auspicious work.') });
+  out.push({ key: 'gulika', name: pair('गुलिक काल, दिन', 'Gulika, day'), from: toClock(gFrom), to: toClock(gTo), good: false,
+    note: pair('दिन के आठ भागों में शनि का भाग। नया शुभ कार्य इसमें आरम्भ न करें।', 'Saturn’s part of the day’s eight. Do not begin an auspicious work in it.') });
+  DURMUHURTA[weekday].forEach((n) => out.push({ key: 'durmuhurta', name: pair('दुर्मुहूर्त', 'Durmuhurta'), from: toClock(rise + (n - 1) * muhurta), to: toClock(rise + n * muhurta), good: false,
+    note: pair('यह भाग मुहूर्त चिन्तामणि से है, जो जैन ग्रंथ नहीं है। नया कार्य टालना चाहें तो टालें।', 'This part comes from Muhurta Chintamani, which is not a Jain text. Avoid beginning new work in it if you wish.') }));
+  out.push({ key: 'gulikaNight', name: pair('गुलिक काल, रात', 'Gulika, night'), from: toClock(set + (gn - 1) * night), to: toClock(set + gn * night), good: false,
+    note: pair('रात के आठ भागों में शनि का भाग।', 'Saturn’s part of the night’s eight.') });
+  return out;
+}
+
+/** The yogas and faults of the day as it stands at sunrise. */
+export function getDayYogas(date: string, place: Place): { good: Bi[]; faults: Bi[] } {
+  const first = limbs(date, place).slots[0];
+  if (!first) return { good: [], faults: [] };
+  const weekday = weekdayOf(date);
+  const tithi = Math.min(tithiNumber(first.tithiIndex), 15);
+  return { good: goodYogas(weekday, tithi, first.star, first.sunStar), faults: weekdayFaults(weekday, tithi, first.star) };
 }

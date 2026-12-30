@@ -18,28 +18,25 @@
 // admitting lagna/bhava machinery by explicit choice.
 //
 // ─── Accuracy, stated rather than implied ────────────────────────────────────
-// Planetary longitudes come from the Standish Keplerian elements with secular
-// rates (JPL, "Approximate Positions of the Planets"), valid 1800-2050. The
-// published maximum longitude errors over that span are:
+// Mercury to Saturn come from astronomy-engine (MIT), which uses the VSOP87
+// theory with light-time, aberration, precession and nutation and is checked
+// against NOVAS and JPL Horizons to within one arcminute. It replaced the
+// Standish mean elements on 2026-12-29: over 1900-2050 those put Saturn as much
+// as 13.7' out and Jupiter 10.1', more than this file then claimed, and the
+// divisional charts need better. The Standish elements stay below because the
+// motional strength (cheshta bala) is defined on MEAN longitudes.
 //
-//   Mercury 15"   Venus 21"   Mars 25"   Jupiter 100"   Saturn 200"
-//
-// An independent Swiss Ephemeris check found our Jupiter 3.2' and Saturn 6.0'
-// out — beyond those claims — so the bounds actually used below are raised to
-// 240" and 420" to cover what was measured. See MAX_ERROR_ARCSEC.
-//
-// 420" is 7 arcmin. That is comfortably inside a rashi (30 deg) and a
-// nakshatra (13 deg 20'), and inside a pada (3 deg 20') except within a few
-// arcmin of a pada boundary. checkPadaConfidence() below flags exactly that
-// case rather than letting the reading assert a pada it cannot support.
-//
-// The Sun and Moon do NOT use this theory — they keep the full Meeus series
-// already in astronomy.ts, which is an order of magnitude better.
+// The Sun and Moon use the Meeus series already in astronomy.ts.
 
+import * as AstronomyModule from 'astronomy-engine';
+import { buildChalit, chalitHouse } from './chalit';
 import {
   normDeg, toJulianDay, julianCentury, getLahiriAyanamsa,
   getSunSiderealLongitude, getMoonSiderealLongitude,
 } from './astronomy';
+
+// Bundlers read the ES build, which has named exports; Node reads the CommonJS one.
+const Astronomy = (AstronomyModule as unknown as { default?: typeof AstronomyModule }).default ?? AstronomyModule;
 
 const toRad = (d: number) => (d * Math.PI) / 180;
 const toDeg = (r: number) => (r * 180) / Math.PI;
@@ -70,64 +67,13 @@ const ELEMENTS: Record<string, KeplerElements> = {
 };
 
 /**
- * Maximum longitude error, arcseconds. These started as Standish's published
- * table-2 figures for 1800-2050 (Mercury 15, Venus 21, Mars 25, Jupiter 100,
- * Saturn 200), but an independent Swiss Ephemeris check of a real chart put our
- * Jupiter 3.2' out and our Saturn 6.0' out — both beyond what table 2 claims.
- *
- * Rather than keep quoting a bound we do not meet, these are raised to cover the
- * observed disagreement with a margin. An optimistic error bar is worse than a
- * wide one here: `padaConfident` below is computed from these numbers, so
- * understating them would let the reading assert a pada it cannot actually
- * support. Mercury, Venus and Mars matched to well inside their published
- * figures and keep them.
- *
- * Source: Standish (JPL), Keplerian Elements table 2, adjusted against
- * "Revised Digambar Jain Kundali — Full audit", 15 Sep 2026 §1.
+ * Largest longitude error, arcseconds. astronomy-engine documents one arcminute.
+ * `padaConfident` below is computed from this, so a graha closer than this to a
+ * boundary is marked rather than asserted.
  */
 const MAX_ERROR_ARCSEC: Record<string, number> = {
-  Mercury: 15, Venus: 21, Mars: 25, Jupiter: 240, Saturn: 420,
+  Mercury: 60, Venus: 60, Mars: 60, Jupiter: 60, Saturn: 60,
 };
-
-/** Heliocentric rectangular ecliptic coordinates (J2000), AU. */
-function heliocentricJ2000(name: string, T: number): { x: number; y: number; z: number } {
-  const el = ELEMENTS[name];
-  const a = el.a + el.aDot * T;
-  const e = el.e + el.eDot * T;
-  const I = el.I + el.IDot * T;
-  const L = el.L + el.LDot * T;
-  const peri = el.peri + el.periDot * T;
-  const node = el.node + el.nodeDot * T;
-
-  const omega = peri - node;                 // argument of perihelion
-  let M = L - peri;                          // mean anomaly
-  M = ((M % 360) + 540) % 360 - 180;         // wrap to [-180, 180)
-
-  // Kepler's equation, Newton-Raphson. e is small for every body here, so this
-  // converges in a handful of iterations; the cap only guards pathological input.
-  const eStar = toDeg(e);
-  let E = M + eStar * Math.sin(toRad(M));
-  for (let i = 0; i < 40; i++) {
-    const dM = M - (E - eStar * Math.sin(toRad(E)));
-    const dE = dM / (1 - e * Math.cos(toRad(E)));
-    E += dE;
-    if (Math.abs(dE) < 1e-9) break;
-  }
-
-  // Position in the orbital plane.
-  const xp = a * (Math.cos(toRad(E)) - e);
-  const yp = a * Math.sqrt(1 - e * e) * Math.sin(toRad(E));
-
-  const cw = Math.cos(toRad(omega)), sw = Math.sin(toRad(omega));
-  const cO = Math.cos(toRad(node)), sO = Math.sin(toRad(node));
-  const cI = Math.cos(toRad(I)), sI = Math.sin(toRad(I));
-
-  return {
-    x: (cw * cO - sw * sO * cI) * xp + (-sw * cO - cw * sO * cI) * yp,
-    y: (cw * sO + sw * cO * cI) * xp + (-sw * sO + cw * cO * cI) * yp,
-    z: (sw * sI) * xp + (cw * sI) * yp,
-  };
-}
 
 /**
  * General precession in ecliptic longitude from J2000 to the date, degrees.
@@ -144,12 +90,18 @@ function precessionFromJ2000(T: number): number {
 
 /** Geocentric apparent ecliptic longitude of date, degrees (tropical). */
 function geocentricLongitude(name: string, jde: number): number {
+  const at = Astronomy.MakeTime(new Date((jde - 2440587.5) * 86_400_000));
+  return normDeg(Astronomy.Ecliptic(Astronomy.GeoVector(name as AstronomyModule.Body, at, true)).elon);
+}
+
+/**
+ * Mean longitude of a planet round the Sun, sidereal degrees; for `Earth`, the
+ * mean longitude of the Sun. Used only for cheshta bala. Source: Standish (JPL)
+ */
+export function getMeanLongitude(name: 'Mercury' | 'Venus' | 'Earth' | 'Mars' | 'Jupiter' | 'Saturn', jde: number): number {
   const T = julianCentury(jde);
-  const p = heliocentricJ2000(name, T);
-  const earth = heliocentricJ2000('Earth', T);
-  const x = p.x - earth.x;
-  const y = p.y - earth.y;
-  return normDeg(toDeg(Math.atan2(y, x)) + precessionFromJ2000(T));
+  const el = ELEMENTS[name];
+  return normDeg(el.L + el.LDot * T + precessionFromJ2000(T) - getLahiriAyanamsa(jde) + (name === 'Earth' ? 180 : 0));
 }
 
 /**
@@ -278,6 +230,31 @@ export function getLagna(jde: number, latDeg: number, lonDegEast: number): numbe
   return normDeg(tropical - getLahiriAyanamsa(jde));
 }
 
+/** Hour angle of the Sun, degrees, -180 to 180: 0 at true noon, positive after it. */
+export function getSunHourAngle(jde: number, lonDegEast: number): number {
+  const eps = toRad(meanObliquity(julianCentury(jde)));
+  const lon = toRad(getSunSiderealLongitude(jde) + getLahiriAyanamsa(jde));
+  const ra = toDeg(Math.atan2(Math.cos(eps) * Math.sin(lon), Math.cos(lon)));
+  return normDeg(gmstDegrees(jde) + lonDegEast - ra + 180) - 180;
+}
+
+/** Hour angle at which the Sun's upper limb sets, refraction included, degrees. Source: Meeus ch. 15 */
+export function getHalfDayArc(jde: number, latDeg: number): number {
+  const eps = toRad(meanObliquity(julianCentury(jde)));
+  const dec = Math.asin(Math.sin(eps) * Math.sin(toRad(getSunSiderealLongitude(jde) + getLahiriAyanamsa(jde))));
+  const phi = toRad(Math.max(-89.5, Math.min(89.5, latDeg)));
+  const c = (Math.sin(toRad(-0.8333)) - Math.sin(phi) * Math.sin(dec)) / (Math.cos(phi) * Math.cos(dec));
+  return toDeg(Math.acos(Math.max(-1, Math.min(1, c))));
+}
+
+/** Sidereal degree crossing the meridian, the middle of the tenth house. Source: Meeus ch. 13, 24 */
+export function getTenth(jde: number, lonDegEast: number): number {
+  const eps = meanObliquity(julianCentury(jde));
+  const lst = normDeg(gmstDegrees(jde) + lonDegEast);
+  const tropical = toDeg(Math.atan2(Math.sin(toRad(lst)), Math.cos(toRad(lst)) * Math.cos(toRad(eps))));
+  return normDeg(tropical - getLahiriAyanamsa(jde));
+}
+
 export interface BhavaChart {
   /** Sidereal ascendant longitude, degrees. */
   lagnaLongitude: number;
@@ -289,6 +266,10 @@ export interface BhavaChart {
   houses: number[];
   /** Which bhava (1-12) each graha falls in. */
   grahaBhava: Record<string, number>;
+  /** Sidereal degree on the meridian, the middle of the tenth house. */
+  tenth: number;
+  /** The bhava of each graha by the boundary chart (chalit). */
+  grahaChalit: Record<string, number>;
 }
 
 /**
@@ -296,7 +277,8 @@ export interface BhavaChart {
  * following rashi is the next. Chosen over quadrant systems (Placidus, Sripati)
  * because it needs no further interpretive commitment and degenerates
  * gracefully at high latitudes, where quadrant houses become unstable or
- * undefined.
+ * undefined. The chalit houses of BJ-NCS pp. 177-181 are computed beside them,
+ * and every screen that reads a graha by its house says where the two differ.
  */
 export function buildBhavaChart(
   jde: number, latDeg: number, lonDegEast: number, grahas: GrahaPosition[]
@@ -310,6 +292,8 @@ export function buildBhavaChart(
     grahaBhava[g.key] = ((g.rashiIndex - lagnaRashi + 12) % 12) + 1;
   }
 
+  const tenth = getTenth(jde, lonDegEast);
+  const chalit = buildChalit(lagna, tenth);
   const nakIndex = Math.min(26, Math.floor(lagna / NAKSHATRA_SPAN));
   return {
     lagnaLongitude: lagna,
@@ -318,6 +302,8 @@ export function buildBhavaChart(
     lagnaPada: Math.min(4, Math.floor((lagna - nakIndex * NAKSHATRA_SPAN) / PADA_SPAN) + 1),
     houses,
     grahaBhava,
+    tenth,
+    grahaChalit: Object.fromEntries(grahas.map((g) => [g.key, chalitHouse(chalit, g.siderealLongitude)])),
   };
 }
 
@@ -325,6 +311,8 @@ export interface GrahaChart {
   grahas: GrahaPosition[];
   bhava: BhavaChart;
   jde: number;
+  lat: number;
+  lng: number;
 }
 
 /** Whole chart from birth data. Latitude/longitude in degrees, east positive. */
@@ -333,5 +321,5 @@ export function computeGrahaChart(
 ): GrahaChart {
   const jde = toJulianDay(dob, time || '12:00');
   const grahas = getAllGrahaPositions(jde);
-  return { grahas, bhava: buildBhavaChart(jde, latDeg, lonDegEast, grahas), jde };
+  return { grahas, bhava: buildBhavaChart(jde, latDeg, lonDegEast, grahas), jde, lat: latDeg, lng: lonDegEast };
 }

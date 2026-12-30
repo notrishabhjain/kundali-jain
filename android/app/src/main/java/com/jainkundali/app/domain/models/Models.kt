@@ -57,11 +57,6 @@ data class Nakshatra(
     val nature: NakshatraNature,
     val karmaType: KarmaType,
     val tirthankarasBorn: List<String>,
-    val rulingJyotishiDev: String,
-    val spiritualTraits: String,
-    val karmaManifestation: String,
-    val sadhana: String,
-    val deityNote: String
 )
 
 data class Ara(
@@ -102,40 +97,7 @@ data class PrimaryMantra(
     val meaning: String = "",
     val count: Int,
     val timing: String,
-    val maala: String,
     val karmaEffect: String
-)
-
-data class SecondaryMantra(
-    val stotraName: String,
-    val shloka: String,
-    val meaning: String = "",
-    val count: Int,
-    val timing: String
-)
-
-data class Yantra(
-    val name: String,
-    val material: String,
-    val installation: String,
-    val dimension: String,
-    val effect: String
-)
-
-data class Puja(
-    val name: String,
-    val tirthankara: String,
-    val vidhi: String,
-    val benefit: String,
-    val tithi: String,
-    val stotra: String
-)
-
-data class Tapasya(
-    val name: String,
-    val description: String,
-    val tithi: String,
-    val anusthana: String
 )
 
 data class KarmaSadhana(
@@ -143,27 +105,10 @@ data class KarmaSadhana(
     val karmaHindi: String,
     val isGhatiya: Boolean,
     val dailyManifestation: String,
-    val statusWhenDominant: String,
-    val statusWhenNormal: String,
     val samanyaUpaya: String,
-    val visheshUpaya: String,
     val pratahNiyam: String,
     val saayamNiyam: String,
-    val primaryMantra: PrimaryMantra,
-    val secondaryMantra: SecondaryMantra,
-    val yantra: Yantra,
-    val puja: Puja,
-    val tapasya: Tapasya,
-    val shubhaTithi: List<Int>
-)
-
-data class DashaSadhana(
-    val lord: String,
-    val lordHindi: String,
-    val natureDescription: String,
-    val dashaEffect: String,
-    val dashaSadhana: String,
-    val bestTithi: String
+    val primaryMantra: PrimaryMantra
 )
 
 data class JainFestival(
@@ -238,21 +183,6 @@ data class LifeDomainPrediction(
     val isFavorable: Boolean
 )
 
-data class CombinedRemedy(
-    val primarySadhana: String,
-    val dashaRemedy: String,
-    val karmaRemedy: String,
-    val recommendedTithi: String,
-    val yantraRecommendation: String,
-    val tapasyaRecommendation: String,
-    // Bhaktamar Stotra prescription — Pursharth (free will) layer from Panch Samvay.
-    // Source: Research Report §1 (Pursharth vector) + §5-§7 (Bhaktamar remedial matrix).
-    // Manatunga Acharya's 48-verse hymn mapped to planetary/karma afflictions.
-    val bhaktamarShloka: String = "",
-    val bhaktamarMantra: String = "",
-    val bhaktamarProtocol: String = ""
-)
-
 // Ishtakaal — birth moment elapsed time in traditional Jain time units.
 // Source: PARITY-REPORT-2026 §"Precise Ishtakaal Conversion" (primary).
 // Hierarchy: 1 Ghati = 60 Palas; 1 Pala = 24s = 60 Vipalas (Prāṇas);
@@ -262,8 +192,9 @@ data class IshtakaalResult(
     val palas: Int,
     val vipalas: Int,
     val equivalentMuhurtas: Double,
-    val stokaMicro: Int,
-    val lavaMicro: Int,
+    val muhurtas: Int,
+    val lavas: Int,
+    val stokas: Int,
     val formatted: String
 )
 
@@ -302,14 +233,12 @@ data class UserProfile(
     val currentDasha: DashaInfo,
     val dominantKarma: String,
     val dominantKarmaEn: String,
-    val gunasthana: Int,
     val formData: BirthFormData,
-    // 1..30 tithi of the lunar month at birth; 0 = unknown. Drives the Tithi Pravāh
-    // dashā layer (MP-§D2 L2) — karma peak / nirjarā day computation.
+    // 1..30 tithi of the lunar month at birth; 0 = unknown.
     val birthTithiNum: Int = 0,
-    // Jain high-precision temporal coordinate. Source: Research Report §2 + SP-1.
+    // Time from sunrise to birth. Source: BJ-NCS p. 128
     val ishtakaal: IshtakaalResult? = null,
-    // Jain sidereal zodiac projection from unequal muhurta spans. Source: SP-1 + Research Report §4.
+    // Jain sidereal zodiac projection from unequal muhurta spans. Source: TLP-1 7.470-472
     val jainZodiacProjection: JainZodiacProjection? = null
 )
 

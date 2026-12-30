@@ -8,6 +8,9 @@
 import type { UserProfile } from '../lib/engineFacade';
 import ChartDiagram from './ChartDiagram';
 import FieldInfo from './FieldInfo';
+import GrahaStrength from './GrahaStrength';
+import { isCombust } from '../lib/combustion';
+import type { ReadingGraha } from '../data/jyotishReadings';
 
 const RASHI_HINDI = [
   'मेष', 'वृष', 'मिथुन', 'कर्क', 'सिंह', 'कन्या',
@@ -32,7 +35,7 @@ function dms(deg: number): string {
   return m === 60 ? `${d + 1}° 00'` : `${d}° ${String(m).padStart(2, '0')}'`;
 }
 
-export default function GrahaChart({ profile }: { profile: UserProfile }) {
+export default function GrahaChart({ profile, part }: { profile: UserProfile; part?: 'chart' | 'strength' }) {
   const chart = profile.grahaChart;
   if (!chart) {
     return (
@@ -42,7 +45,9 @@ export default function GrahaChart({ profile }: { profile: UserProfile }) {
     );
   }
 
+  if (part === 'strength') return <GrahaStrength chart={chart} />;
   const { grahas, bhava } = chart;
+  const sun = grahas.find((g) => g.key === 'Surya')!.siderealLongitude;
   const anyPadaUnsure = grahas.some((g) => !g.padaConfident);
 
   return (
@@ -55,40 +60,54 @@ export default function GrahaChart({ profile }: { profile: UserProfile }) {
       </div>
 
       <ChartDiagram chart={chart} />
-      <p className="text-sm text-gray-700 flex items-center gap-1"><span>हर राशि एक पूरा भाव है</span> <FieldInfo field="bhavaSystem" /></p>
+      <div className="grid sm:grid-cols-2 gap-5">
+        <div>
+          <h3 className="font-bold text-gray-900 mb-2">चलित कुण्डली<FieldInfo field="chalit" className="ml-1.5" /></h3>
+          <ChartDiagram chart={chart} kind="chalit" />
+        </div>
+        <div>
+          <h3 className="font-bold text-gray-900 mb-2">नवांश कुण्डली<FieldInfo field="navamsha" className="ml-1.5" /></h3>
+          <ChartDiagram chart={chart} kind="navamsha" />
+        </div>
+      </div>
+      <p className="text-sm text-gray-700"><span>ऊपर की कुण्डली में हर राशि एक भाव है। चलित में ग्रह भाव की सीमा से रखे गए हैं, और इस ऐप का फल चलित के भाव से पढ़ा गया है।</span><FieldInfo field="bhavaSystem" className="ml-1" /></p>
 
       <p className="rounded-xl bg-indigo-50 p-3">
         ग्रह ज्योतिषी देव हैं और निमित्त हैं, कारण नहीं। वे पहले से बँधे कर्म के उदय-काल का संकेत देते हैं। उनसे निकला फल “जीवन के क्षेत्र” में कारण सहित लिखा है। रत्न का कोई विधान नहीं है।
       </p>
 
-      <table className="w-full text-sm">
+      <table className="w-full text-xs min-[380px]:text-[13px] sm:text-sm">
         <thead>
           <tr className="text-left text-gray-600 border-b border-gray-300">
-            <th className="py-2 pr-2">ग्रह</th>
-            <th className="py-2 pr-2">राशि, अंश</th>
-            <th className="py-2 pr-2">नक्षत्र, पाद</th>
-            <th className="py-2">भाव</th>
+            <th className="py-2 pr-1 sm:pr-2">ग्रह</th>
+            <th className="py-2 pr-1 sm:pr-2">राशि, अंश</th>
+            <th className="py-2 pr-1 sm:pr-2">नक्षत्र, पाद</th>
+            <th className="py-2 pr-1 sm:pr-2">भाव</th>
+            <th className="py-2">चलित <FieldInfo field="chalit" /></th>
           </tr>
         </thead>
         <tbody>
           {grahas.map((g) => (
             <tr key={g.key} className="border-b border-gray-200 last:border-0">
-              <td className="py-2 pr-2 font-bold text-gray-900">
+              <td className="py-2 pr-1 sm:pr-2 font-bold text-gray-900">
                 <span>{GRAHA_HINDI[g.key]}</span>
                 {g.retrograde && g.key !== 'Rahu' && g.key !== 'Ketu' && <span className="block text-xs font-normal">वक्री</span>}
+                {isCombust(g.key as ReadingGraha, g.siderealLongitude, sun, g.retrograde) && <span className="block text-xs font-normal">अस्त</span>}
               </td>
-              <td className="py-2 pr-2"><span>{RASHI_HINDI[g.rashiIndex]}</span> <span className="whitespace-nowrap">{dms(g.degreeInRashi)}</span></td>
-              <td className="py-2 pr-2"><span>{NAKSHATRA_HINDI[g.nakshatraIndex]}</span> <span>{g.pada}{g.padaConfident ? '' : ' ≈'}</span></td>
-              <td className="py-2">{bhava.grahaBhava[g.key]}</td>
+              <td className="py-2 pr-1 sm:pr-2"><span>{RASHI_HINDI[g.rashiIndex]}</span> <span className="whitespace-nowrap">{dms(g.degreeInRashi)}</span></td>
+              <td className="py-2 pr-1 sm:pr-2"><span>{NAKSHATRA_HINDI[g.nakshatraIndex]}</span> <span>{g.pada}{g.padaConfident ? '' : ' ≈'}</span></td>
+              <td className="py-2 pr-1 sm:pr-2">{bhava.grahaBhava[g.key]}</td>
+              <td className={`py-2 ${bhava.grahaChalit[g.key] !== bhava.grahaBhava[g.key] ? 'font-bold text-amber-900' : ''}`}>{bhava.grahaChalit[g.key]}</td>
             </tr>
           ))}
         </tbody>
       </table>
 
       <p className="muted">
-        सूर्य और चन्द्र की गणना मीयस श्रेणी से है, शेष ग्रहों की जे॰पी॰एल॰ के कक्षा-तत्त्वों से। अधिकतम त्रुटि शनि में २००″ है, जो राशि और नक्षत्र के लिए नगण्य है।
+        सूर्य और चन्द्र की गणना मीयस श्रेणी से है, शेष ग्रहों की VSOP87 सिद्धान्त से। किसी ग्रह में त्रुटि एक कला से अधिक नहीं है।
         {anyPadaUnsure ? ' ≈ वाले ग्रह पाद की सीमा पर हैं, इसलिए उनका पाद एक इधर-उधर हो सकता है।' : ''}
       </p>
+      {!part && <GrahaStrength chart={chart} />}
     </div>
   );
 }

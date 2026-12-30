@@ -34,7 +34,7 @@ fun MantraListScreen(
 
     Scaffold(
         topBar = {
-            ScreenBar("मंत्र एवं पूजा", onNavigateBack)
+            ScreenBar("मंत्र एवं पूजा", onNavigateBack, sources = "mantra")
         }
     ) { padding ->
         Column(

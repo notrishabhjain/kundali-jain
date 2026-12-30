@@ -1,19 +1,14 @@
 // Jain Cosmological and Astrological Framework
 //
 // Sources (see references/sources.md):
-//  - Panch Samvay (Five-fold Causality): Tattvarthasutra ch. 5 + Research Report §1.
-//  - Planetary → karma mapping: Research Report §1 (karma-graha table).
-//    [REQUIRES_RESEARCH] verse-level OCR from Bhadrabahu Samhita pending.
-//  - Jain sidereal geometry: Surya Prajnapti (SP-1) + Jambudvipa Prajnapti (JP-1);
-//    distilled in Research Report §3-§4.
-//  - 28 nakshatra model with unequal muhurta spans: SP-1 ch. 3;
-//    Research Report §4 (Sidereal Geometry table).
-//  - Bhadrabahu Samhita transit rules: BDS-1; Research Report §5.
-//    [REQUIRES_RESEARCH] full BDS-1 OCR pending.
+//  - Panch Samvay: JainKosh नियति, समवाय.
+//  - What each graha indicates: BJ-NCS pp. 249-251. Its link to a karma: applied.
+//  - 28 stars of unequal span: TLP-1 7.470-472, Trilokasara 398-400.
+//  - Venus mandalas and vithis: BDS ch. 15. Transit houses: see GOCHARA_VEDHA.
 
 // ─── Panch Samvay (Five-fold Causality Matrix) ───────────────────────────────
 // Governs all worldly occurrences through interaction of five vectors.
-// Source: Tattvarthasutra ch. 5 + Research Report §1.
+// Source: JainKosh नियति, समवाय
 // The kundali engine treats the first four vectors as a fixed coordinate system;
 // Pursharth (free will / sadhana) is the open interface for remedies.
 export interface PanchSamvayVector {
@@ -30,113 +25,90 @@ export const PANCH_SAMVAY: PanchSamvayVector[] = [
   { name: 'Pursharth', hindiName: 'पुरुषार्थ', description: 'आपका प्रयास: संयम, स्वाध्याय और तप। बदलाव यहीं से आता है।' },
 ];
 
-// ─── Planetary → Karma Mapping ────────────────────────────────────────────────
-// Maps astrological indicators (Navagraha afflictions, house placements)
-// to the 8 Jain karmas they indicate. This is a diagnostic table, NOT a causal
-// claim — planets are Nimitta Gyana (indicative science), not causes.
-// Source: Research Report §1 (karma-graha table) + [REQUIRES_RESEARCH] BDS-1 verification.
+// ─── Graha → karma pairing ───────────────────────────────────────────────────
+// What each graha indicates is Source: BJ-NCS pp. 249-251 (Moon and lagna also
+// p. 242, tenth house p. 256). That grahas make the fruit of karma known and do
+// not cause it is Source: BDS introduction p. 19 (Dr. Nemichandra Shastri).
+//
+// Which karma goes with which graha is THIS APP'S OWN applied reading. No text
+// read (BDS, BJ-NCS, KPC, NGV and others, see the BDS extract) pairs a named
+// graha with one of the eight karmas, and the screen says so. Until 2026-12-29
+// it wrongly named the Bhadrabahu Samhita as the source.
 export interface GrahaKarmaMapping {
   graha: string;
   grahaHindi: string;
   indicatedKarma: string;
   karmaHindi: string;
-  obscurationFunction: string;
+  /** What the book says the graha indicates. */
+  indicates: string;
   afflictionIndicator: string;
 }
 
 export const GRAHA_KARMA_MAPPINGS: GrahaKarmaMapping[] = [
   {
-    graha: 'Mercury',
-    grahaHindi: 'बुध',
-    indicatedKarma: 'Gyanavaraniya',
-    karmaHindi: 'ज्ञानावरणीय',
-    obscurationFunction: 'Obscures infinite knowledge (Kevaljnana)',
-    afflictionIndicator: 'बुध की पीड़ा — ज्ञानावरणीय कर्म का सूचक; बुद्धि, स्मृति, वाणी में बाधा'
+    graha: 'Mercury', grahaHindi: 'बुध', indicatedKarma: 'Gyanavaraniya', karmaHindi: 'ज्ञानावरणीय',
+    indicates: 'Learning, discernment and speech',
+    afflictionIndicator: 'बुध से विद्या, विवेक और वाणी देखी जाती है। ज्ञान ढकने वाला कर्म यहीं दिखता है: याद न रहना या बात न समझा पाना।',
   },
   {
-    graha: 'Jupiter',
-    grahaHindi: 'बृहस्पति',
-    indicatedKarma: 'Gyanavaraniya',
-    karmaHindi: 'ज्ञानावरणीय',
-    obscurationFunction: 'Obscures wisdom and teaching (Shrutagyan)',
-    afflictionIndicator: 'बृहस्पति की पीड़ा — श्रुत-ज्ञान और गुरु-भक्ति में बाधा का सूचक'
+    graha: 'Jupiter', grahaHindi: 'बृहस्पति', indicatedKarma: 'Gyanavaraniya', karmaHindi: 'ज्ञानावरणीय',
+    indicates: 'Understanding and knowledge',
+    afflictionIndicator: 'गुरु से बुद्धि और ज्ञान देखा जाता है। ज्ञान ढकने वाला कर्म यहाँ शास्त्र और गुरु से दूरी के रूप में दिखता है।',
   },
   {
-    graha: 'Sun',
-    grahaHindi: 'सूर्य',
-    indicatedKarma: 'Darshanavaraniya',
-    karmaHindi: 'दर्शनावरणीय',
-    obscurationFunction: 'Obscures infinite perception (Kevaldarshana) — primary luminary of consciousness',
-    afflictionIndicator: 'सूर्य की पीड़ा — दर्शनावरणीय कर्म का सूचक'
+    graha: 'Sun', grahaHindi: 'सूर्य', indicatedKarma: 'Darshanavaraniya', karmaHindi: 'दर्शनावरणीय',
+    indicates: 'The eyes and the self',
+    afflictionIndicator: 'सूर्य से नेत्र और आत्मा का विचार होता है। दर्शन ढकने वाला कर्म यहाँ आलस्य, नींद और अनदेखी के रूप में दिखता है।',
   },
   {
-    graha: 'Moon',
-    grahaHindi: 'चन्द्र',
-    indicatedKarma: 'Darshanavaraniya',
-    karmaHindi: 'दर्शनावरणीय',
-    obscurationFunction: 'Obscures perception — secondary luminary, also governs Vedaniya (pleasure/pain)',
-    afflictionIndicator: 'चन्द्र की पीड़ा — दर्शन-बाधा और वेदनीय (सुख-दुःख) दोनों का सूचक'
+    graha: 'Moon', grahaHindi: 'चन्द्र', indicatedKarma: 'Vedaniya', karmaHindi: 'वेदनीय',
+    indicates: 'The state of mind',
+    afflictionIndicator: 'चन्द्र से मन और चित्त की दशा देखी जाती है। वेदनीय कर्म यहाँ मन के सुख-दुःख के रूप में दिखता है।',
   },
   {
-    graha: 'Venus',
-    grahaHindi: 'शुक्र',
-    indicatedKarma: 'Mohaniya',
-    karmaHindi: 'मोहनीय',
-    obscurationFunction: 'Governs emotional and relational drives under Mohaniya',
-    afflictionIndicator: 'शुक्र की पीड़ा — मोहनीय कर्म (कषाय, आसक्ति, कलह) का सूचक'
+    graha: 'Venus', grahaHindi: 'शुक्र', indicatedKarma: 'Mohaniya', karmaHindi: 'मोहनीय',
+    indicates: 'Worldly pleasure and desire',
+    afflictionIndicator: 'शुक्र से सांसारिक सुख और इच्छा देखी जाती है। मोहनीय कर्म यहाँ वस्तु और सम्बन्ध के लगाव के रूप में दिखता है।',
   },
   {
-    graha: 'Mars',
-    grahaHindi: 'मंगल',
-    indicatedKarma: 'Mohaniya',
-    karmaHindi: 'मोहनीय',
-    obscurationFunction: 'Governs physical drives and passions (Charitra Mohaniya)',
-    afflictionIndicator: 'मंगल की पीड़ा — चारित्र-मोहनीय, क्रोध-कषाय का तीव्र सूचक'
+    graha: 'Mars', grahaHindi: 'मंगल', indicatedKarma: 'Mohaniya', karmaHindi: 'मोहनीय',
+    indicates: 'Excitement and craving',
+    afflictionIndicator: 'मंगल उत्तेजना और तृष्णा का सूचक है। मोहनीय कर्म यहाँ क्रोध और उतावलेपन के रूप में दिखता है।',
   },
   {
-    graha: 'Saturn',
-    grahaHindi: 'शनि',
-    indicatedKarma: 'Antaraya',
-    karmaHindi: 'अंतराय',
-    obscurationFunction: 'Obscures infinite energy (Anantshakti), creating obstacles to achievement',
-    afflictionIndicator: 'शनि की पीड़ा — अंतराय कर्म (लाभ-दान-भोग-उपभोग-वीर्य-अंतराय) का सूचक'
+    graha: 'Saturn', grahaHindi: 'शनि', indicatedKarma: 'Antaraya', karmaHindi: 'अंतराय',
+    indicates: 'Hardship and bodily strength',
+    afflictionIndicator: 'शनि से विपत्ति और शारीरिक बल देखा जाता है। अन्तराय कर्म यहाँ देर, रुकावट और थकान के रूप में दिखता है।',
   },
   {
-    graha: 'Moon (Transit)',
-    grahaHindi: 'चन्द्र (गोचर)',
-    indicatedKarma: 'Vedaniya',
-    karmaHindi: 'वेदनीय',
-    obscurationFunction: 'Generates sensory experiences of physical pleasure and pain',
-    afflictionIndicator: 'गोचर चन्द्र — वेदनीय कर्म के उदय-काल का सूचक; सुख-दुःख का ज्वार'
+    graha: 'Rahu', grahaHindi: 'राहु', indicatedKarma: 'Antaraya', karmaHindi: 'अंतराय',
+    indicates: 'Holds back the place it stands in',
+    afflictionIndicator: 'राहु जिस स्थान में हो उसकी उन्नति रोकता है, ऐसा पुस्तक कहती है। अन्तराय कर्म भी लाभ और प्रयत्न में रुकावट से पहचाना जाता है।',
   },
   {
-    graha: 'Ascendant (Lagna)',
-    grahaHindi: 'लग्न',
-    indicatedKarma: 'Naam',
-    karmaHindi: 'नाम',
-    obscurationFunction: 'Determines physical form, bodily structure, and sensory organs',
-    afflictionIndicator: 'लग्न-दुर्बलता — नाम कर्म का शरीर-रचना पक्ष, रूप-सम्बन्धी चिंताओं का सूचक'
+    graha: 'Ketu', grahaHindi: 'केतु', indicatedKarma: 'Vedaniya', karmaHindi: 'वेदनीय',
+    indicates: 'Pains such as hunger',
+    afflictionIndicator: 'केतु से भूख जैसे कष्ट देखे जाते हैं। वेदनीय कर्म का असाता रूप यहाँ शरीर की असुविधा में दिखता है।',
   },
   {
-    graha: 'Sun (9th/10th house)',
-    grahaHindi: 'सूर्य (नवम/दशम)',
-    indicatedKarma: 'Gotra',
-    karmaHindi: 'गोत्र',
-    obscurationFunction: 'Dictates environmental circumstances, family lineage, and social status',
-    afflictionIndicator: 'नवम-दशम सूर्य-पीड़ा — गोत्र कर्म, कुल-प्रतिष्ठा और सामाजिक स्थान का सूचक'
+    graha: 'Ascendant (Lagna)', grahaHindi: 'लग्न', indicatedKarma: 'Naam', karmaHindi: 'नाम',
+    indicates: 'The body and its form',
+    afflictionIndicator: 'लग्न से शरीर और रूप देखा जाता है। शरीर की रचना नाम कर्म का कार्य है; यह अपने रूप की चिन्ता के रूप में दिखता है।',
   },
   {
-    graha: 'Saturn (longevity)',
-    grahaHindi: 'शनि (आयु-कारक)',
-    indicatedKarma: 'Ayushya',
-    karmaHindi: 'आयुष्य',
-    obscurationFunction: 'Defines the exact chronological life span of the current incarnation',
-    afflictionIndicator: 'शनि की स्थिति — आयुष्य कर्म के चिन्तन का सूचक; इससे आयु की लम्बाई नहीं जानी जाती'
-  }
+    graha: 'Sun (10th house)', grahaHindi: 'सूर्य (दशम भाव)', indicatedKarma: 'Gotra', karmaHindi: 'गोत्र',
+    indicates: 'Standing and honour',
+    afflictionIndicator: 'दसवें भाव से मान-प्रतिष्ठा देखी जाती है और सूर्य उसका एक कारक है। गोत्र कर्म यहाँ पद के अभिमान या हीनता के रूप में दिखता है।',
+  },
+  {
+    graha: 'Saturn (longevity)', grahaHindi: 'शनि (आयु-कारक)', indicatedKarma: 'Ayushya', karmaHindi: 'आयुष्य',
+    indicates: 'Lifespan',
+    afflictionIndicator: 'पुस्तक शनि से आयु का विचार करती है। यह ऐप आयु की लम्बाई नहीं बताता; यह समय का सदुपयोग करने का स्मरण है।',
+  },
 ];
 
 // ─── Jain Sidereal Geometry — Nakshatra Span Classes ─────────────────────────
-// Source: Surya Prajnapti (SP-1) + Jambudvipa Prajnapti (JP-1); Research Report §3-§4.
+// Source: TLP-1 7.470-472; Trilokasara 398-400. Extract: TLP-7__nakshatra_spans_graha_heights.md
 //
 // Key differences from standard 27-nakshatra Vedic model:
 // 1. 28 nakshatras — includes Abhijit (α Lyrae)
@@ -146,12 +118,13 @@ export const GRAHA_KARMA_MAPPINGS: GrahaKarmaMapping[] = [
 //    (= 27 + 21/67 sidereal days × 30 muhurtas/day)
 // 5. Summer solstice epoch (vs Vedanga Jyotisha winter solstice)
 //
-// ARBITRATION (latest extraction supersedes RESEARCH-REPORT-2025 §4):
-//   Abhijit span = 9 + 27/67 muhurtas (was 9 + 11/67); four nakshatras were
-//   reclassified between span classes — Shatabhisha & Jyeshtha: short→standard(30);
-//   Purva Phalguni & Hasta: standard→short(15). Both old and new tables close to
-//   their own totals; the new allocation (270 + 450 + 90 + 9·27/67) is adopted as
-//   authoritative per user directive on source precedence.
+// Class of each star. Source: TLP-1 7.470-472 and 7.521-524; Trilokasara 398-400.
+//   15 muhurta: Shatabhisha, Bharani, Ardra, Swati, Ashlesha, Jyeshtha
+//   45 muhurta: the three Uttaras, Punarvasu, Rohini, Vishakha
+//   30 muhurta: the other fifteen;  Abhijit 630/67 = 9 27/67
+// An earlier research report had Shatabhisha and Jyeshtha at 30, and Purva
+// Phalguni and Hasta at 15. Both agamas say otherwise, so it was corrected on
+// 2026-12-29.
 //
 // Verification: (1 × 9 + 27/67) + (6 × 15) + (6 × 45) + (15 × 30) = 819 + 27/67 ✓
 
@@ -168,11 +141,11 @@ export interface JainNakshatraSpan {
 }
 
 // Shravana-first ordering per SP-1 (epoch ~500 BCE).
-// Source: Research Report §4 + SP-1 ch.3; class memberships per latest arbitration.
+// Class of each star: TLP-1 7.470-472.
 export const JAIN_NAKSHATRAS_ORDERED: JainNakshatraSpan[] = [
   { name: 'Shravana',          spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
   { name: 'Dhanistha',         spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
-  { name: 'Satabhisha',        spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
+  { name: 'Satabhisha',        spanClass: 'short_span',    zodiacStretchMuhurtas: 15, solarConjunctionDays: 6,  solarConjunctionMuhurtas: 21 },
   { name: 'Purvabhadrapada',   spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
   { name: 'Uttarabhadrapada',  spanClass: 'long_span',     zodiacStretchMuhurtas: 45, solarConjunctionDays: 20, solarConjunctionMuhurtas: 3  },
   { name: 'Revati',            spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
@@ -186,14 +159,14 @@ export const JAIN_NAKSHATRAS_ORDERED: JainNakshatraSpan[] = [
   { name: 'Pushya',            spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
   { name: 'Aslesha',           spanClass: 'short_span',    zodiacStretchMuhurtas: 15, solarConjunctionDays: 6,  solarConjunctionMuhurtas: 21 },
   { name: 'Magha',             spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
-  { name: 'Purvaphalguni',     spanClass: 'short_span',    zodiacStretchMuhurtas: 15, solarConjunctionDays: 6,  solarConjunctionMuhurtas: 21 },
+  { name: 'Purvaphalguni',     spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
   { name: 'Uttaraphalguni',    spanClass: 'long_span',     zodiacStretchMuhurtas: 45, solarConjunctionDays: 20, solarConjunctionMuhurtas: 3  },
-  { name: 'Hasta',             spanClass: 'short_span',    zodiacStretchMuhurtas: 15, solarConjunctionDays: 6,  solarConjunctionMuhurtas: 21 },
+  { name: 'Hasta',             spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
   { name: 'Chitra',            spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
   { name: 'Svati',             spanClass: 'short_span',    zodiacStretchMuhurtas: 15, solarConjunctionDays: 6,  solarConjunctionMuhurtas: 21 },
   { name: 'Vishakha',          spanClass: 'long_span',     zodiacStretchMuhurtas: 45, solarConjunctionDays: 20, solarConjunctionMuhurtas: 3  },
   { name: 'Anuradha',          spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
-  { name: 'Jyestha',           spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
+  { name: 'Jyestha',           spanClass: 'short_span',    zodiacStretchMuhurtas: 15, solarConjunctionDays: 6,  solarConjunctionMuhurtas: 21 },
   { name: 'Mula',              spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
   { name: 'Poorvashadha',      spanClass: 'standard_span', zodiacStretchMuhurtas: 30, solarConjunctionDays: 13, solarConjunctionMuhurtas: 12 },
   { name: 'Uttarashadha',      spanClass: 'long_span',     zodiacStretchMuhurtas: 45, solarConjunctionDays: 20, solarConjunctionMuhurtas: 3  },
@@ -204,7 +177,7 @@ export const JAIN_NAKSHATRAS_ORDERED: JainNakshatraSpan[] = [
 // (1 × (9 + 27/67)) + (6 × 15) + (6 × 45) + (15 × 30) = 819.403
 
 // ─── Jyotish-Loka belt & Vimana metrics (GS.5) ───────────────────────────────
-// Source: GAP_CLOSING_RESEARCH GS.5 (SP/TP corpus) — VERIFIED.
+// Source: TLP-1 7.36-108, read through JainKosh ज्योतिष_लोक.
 // The Jyotish Chakra belt resides strictly between 790 and 900 yojanas above the
 // Madhya Loka plane (thickness exactly 110 yojanas).
 export const JYOTISH_LOKA_BELT = {
@@ -282,9 +255,16 @@ export const JYOTISHI_DEV_VITALS = {
 } as const;
 
 // ─── Coordinate Transformation: Standard Longitude → Jain Zodiac ─────────────
-// Transforms standard sidereal longitude (0-360°) into the graduated Jain zodiac
-// representation of 819.164179 muhurtas based on unequal nakshatra classes.
-// Source: Research Report §4 + SP-1.
+// Lays the 28 unequal spans round the circle from the start of Ashwini, where
+// sidereal longitude is counted from. Abhijit falls between Uttarashadha and
+// Shravana (TLP-1 7.26-28). No text read ties the spans to degrees, so setting
+// them against a longitude is this app's own step, and the screen says so.
+
+/** The same cycle beginning with Ashwini, where 0 degrees lies. */
+const FROM_ASHWINI = [
+  ...JAIN_NAKSHATRAS_ORDERED.slice(JAIN_NAKSHATRAS_ORDERED.findIndex((n) => n.name === 'Ashwini')),
+  ...JAIN_NAKSHATRAS_ORDERED.slice(0, JAIN_NAKSHATRAS_ORDERED.findIndex((n) => n.name === 'Ashwini')),
+];
 
 export interface JainZodiacProjection {
   graduatedMuhurtas: number;
@@ -297,7 +277,7 @@ export function calculateJainZodiacProjection(standardLongitude: number): JainZo
   const gradMuhurtas = (((standardLongitude % 360) + 360) % 360 / 360.0) * JAIN_ZODIAC_TOTAL_MUHURTAS;
 
   let accumulated = 0.0;
-  for (const n of JAIN_NAKSHATRAS_ORDERED) {
+  for (const n of FROM_ASHWINI) {
     const end = accumulated + n.zodiacStretchMuhurtas;
     if (gradMuhurtas >= accumulated && gradMuhurtas < end) {
       return {
@@ -309,8 +289,8 @@ export function calculateJainZodiacProjection(standardLongitude: number): JainZo
     }
     accumulated = end;
   }
-  // Wrap: last nakshatra (Abhijit)
-  const last = JAIN_NAKSHATRAS_ORDERED[JAIN_NAKSHATRAS_ORDERED.length - 1];
+  // Rounding at the very end of the circle.
+  const last = FROM_ASHWINI[FROM_ASHWINI.length - 1];
   return {
     graduatedMuhurtas: gradMuhurtas,
     activeNakshatra: last.name,
@@ -322,17 +302,15 @@ export function calculateJainZodiacProjection(standardLongitude: number): JainZo
 // ─── Ishtakaal Calculation ────────────────────────────────────────────────────
 // Elapsed time between the APPARENT astronomical sunrise and the precise birth
 // moment (umbilical cord severance).
-// Source: PARITY-REPORT-2026 §"Precise Ishtakaal Conversion" (primary; supersedes
-// the earlier RESEARCH-REPORT-2025 Ucchvasa/Stoka/Lava hierarchy).
+// Source: BJ-NCS p. 128 (ishtakaal, ghati, pala, vipala), pp. 146-147 (rules).
 //
-// Unit hierarchy (PARITY-REPORT-2026):
-//  - 1 solar day = 24 hours = 60 Ghatis (Nālikās)
-//  - 1 Ghati  = 24 minutes = 60 Palas (Vighatis)
-//  - 1 Pala   = 24 seconds = 60 Vipalas (Prāṇas)
-//  - 1 Vipala = 0.4 seconds = 1 Prāṇa
-//  - 1 Prāṇa  = 7 Stokas
-//  - 1 Stoka  = 7 Lavas
-//  - 1 Lava   = innumerable Āvalis
+//  - 1 day = 60 ghati;  1 ghati = 24 minutes = 60 pala;  1 pala = 60 vipala
+//
+// The agama counts in smaller units of breath. Source: JainKosh गणित, table of time.
+//  - 7 ucchvasa = 1 stoka;  7 stoka = 1 lava;  77 lava = 1 muhurta = 2 ghati
+//
+// Until 2026-12-30 this file had stoka and lava the other way round and hung them
+// below the vipala; no text does that.
 //
 // Formulas:
 //  Ghatis  = ⌊Ishtakaal(hours) × 2.5⌋
@@ -345,10 +323,10 @@ export interface IshtakaalResult {
   vipalas: number;
   equivalentMuhurtas: number;
   microState: {
-    // Sub-Vipala breakdown: 1 Vipala (Prāṇa) = 7 Stokas; 1 Stoka = 7 Lavas.
-    // Source: PARITY-REPORT-2026 (Stoka > Lava — inverts RESEARCH-REPORT-2025).
-    stokas: number;
+    /** The same span in the units of the agama. */
+    muhurtas: number;
     lavas: number;
+    stokas: number;
   };
   formatted: string;
 }
@@ -366,7 +344,7 @@ export function calculateIshtakaal(
   const sunriseH = toDecimalHours(sunriseTimeHHMM || '06:00');
 
   // Birth before sunrise belongs to the preceding astronomical day.
-  // Source: PARITY-REPORT-2026 Ishtakaal case split.
+  // Source: BJ-NCS p. 146
   const deltaT = birthH >= sunriseH ? birthH - sunriseH : (birthH + 24) - sunriseH;
 
   const ishtakaalGhatis = deltaT * 2.5;
@@ -375,53 +353,68 @@ export function calculateIshtakaal(
   const V = Math.floor(((ishtakaalGhatis - G) * 60 - P) * 60);
   const equivalentMuhurtas = ishtakaalGhatis / 2;
 
-  // Sub-Vipala: fractional Vipala → Stokas (×7) → Lavas (×7).
-  const vipalaFrac = ((ishtakaalGhatis - G) * 60 - P) * 60 - V;
-  const stokas = Math.floor(vipalaFrac * 7);
-  const lavas = Math.floor((vipalaFrac * 7 - stokas) * 7);
+  const inStoka = Math.floor(equivalentMuhurtas * 77 * 7 + 1e-9);
+  const muhurtas = Math.floor(inStoka / 539);
+  const lavas = Math.floor((inStoka % 539) / 7);
+  const stokas = inStoka % 7;
 
   return {
     ghatis: G,
     palas: P,
     vipalas: V,
     equivalentMuhurtas: Math.round(equivalentMuhurtas * 100) / 100,
-    microState: { stokas, lavas },
+    microState: { muhurtas, lavas, stokas },
     formatted: `${G} घटी ${P} पल ${V} विपल (${Math.round(equivalentMuhurtas * 10) / 10} मुहूर्त)`
   };
 }
 
 // ─── Bhadrabahu Samhita: Venus Mandala System ─────────────────────────────────
-// Three Mandalas (vessels) — planets change effects when crossing them.
-// Source: GAP_CLOSING_RESEARCH GG.4 (blueprint §A.4) — supersedes the earlier
-// six-mandala RESEARCH-REPORT-2025 stub, which was flagged [REQUIRES_RESEARCH].
+// Six mandalas from Bharani. Source: BDS 15.7-44, pp. 264-270.
+// Every result is about rain, crops and countries. The text says nothing here
+// about one person, so this never enters a birth reading.
 export interface VenusMandala {
   id: number;
   name: string;
   hindiName: string;
   nakshatras: string[];
+  /** Grade given in BDS 15.10-12. */
+  grade: 'madhyama' | 'nindita' | 'shreshtha';
   indicator: string;
   indicatorHindi: string;
+  verses: string;
 }
 
 export const VENUS_MANDALAS: VenusMandala[] = [
   {
-    id: 1, name: 'Abhyantara', hindiName: 'अभ्यंतर मंडल (आंतरिक)',
-    nakshatras: ['Krittika', 'Rohini', 'Mrigashira', 'Ardra', 'Punarvasu', 'Pushya'],
-    indicator: 'High spiritual potency, stable rainfall',
-    indicatorHindi: 'उच्च आध्यात्मिक सामर्थ्य, स्थिर वर्षा'
+    id: 1, name: 'Rakta', hindiName: 'रक्त', grade: 'madhyama', verses: '15.14-18',
+    nakshatras: ['Bharani', 'Krittika', 'Rohini', 'Mrigashira'],
+    indicator: 'middling rain and crops', indicatorHindi: 'मध्यम वर्षा और मध्यम उपज',
   },
   {
-    id: 2, name: 'Madhyama', hindiName: 'मध्यम मंडल',
-    nakshatras: ['Ashlesha', 'Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra'],
-    indicator: 'Worldly development, political transitions',
-    indicatorHindi: 'लौकिक विकास, राजनीतिक परिवर्तन'
+    id: 2, name: 'Parusha', hindiName: 'परुष', grade: 'madhyama', verses: '15.19-23',
+    nakshatras: ['Ardra', 'Punarvasu', 'Pushya', 'Ashlesha'],
+    indicator: 'uneven rain, autumn crop damaged', indicatorHindi: 'असमान वर्षा, शरद की उपज को हानि',
   },
   {
-    id: 3, name: 'Bahya', hindiName: 'बाह्य मंडल',
-    nakshatras: ['Svati', 'Vishakha', 'Anuradha', 'Jyeshtha', 'Mula', 'Purvashadha', 'Uttarashadha'],
-    indicator: 'Worldly upheavals, droughts, market volatility',
-    indicatorHindi: 'सांसारिक उथल-पुथल'
-  }
+    id: 3, name: 'Rochana', hindiName: 'रोचन', grade: 'nindita', verses: '15.24-27',
+    nakshatras: ['Magha', 'Purva Phalguni', 'Uttara Phalguni', 'Hasta', 'Chitra'],
+    indicator: 'loss of grain and stores', indicatorHindi: 'अन्न और भण्डार की हानि',
+  },
+  {
+    id: 4, name: 'Urdhva', hindiName: 'ऊर्ध्व', grade: 'shreshtha', verses: '15.28-32',
+    nakshatras: ['Svati', 'Vishakha', 'Anuradha'],
+    indicator: 'good rain and plenty', indicatorHindi: 'अच्छी वर्षा और सुभिक्ष',
+  },
+  {
+    id: 5, name: 'Chanda', hindiName: 'चण्ड', grade: 'nindita', verses: '15.33-39',
+    nakshatras: ['Jyeshtha', 'Mula', 'Purvashadha', 'Uttarashadha', 'Shravana'],
+    indicator: 'drought and scarcity', indicatorHindi: 'अनावृष्टि और दुर्भिक्ष',
+  },
+  {
+    id: 6, name: 'Tikshna', hindiName: 'तीक्ष्ण', grade: 'shreshtha', verses: '15.40-44',
+    nakshatras: ['Dhanishtha', 'Shatabhisha', 'Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati', 'Ashwini'],
+    indicator: 'graded best, though grain is dear and late rain fails', indicatorHindi: 'श्रेष्ठ कहा गया, पर अन्न महँगा और पिछली वर्षा का अभाव',
+  },
 ];
 
 export function getVenusMandalaForNakshatra(nakshatraName: string): VenusMandala | undefined {
@@ -429,18 +422,23 @@ export function getVenusMandalaForNakshatra(nakshatraName: string): VenusMandala
 }
 
 // ─── Gochara base-house table (GG.4) ─────────────────────────────────────────
-// Auspicious transit houses counted from the natal Moon sign.
-// Source: GAP_CLOSING_RESEARCH GG.4 (blueprint §A.4) — first Agamic-grounded
-// gochara baseline; per-graha vedha rules remain [REQUIRES_RESEARCH] (BDS-1 OCR).
-export const GOCHARA_AUSPICIOUS_HOUSES: Record<string, number[]> = {
-  Sun:    [3, 6, 10, 11],
-  Moon:   [1, 3, 6, 7, 10, 11],
-  Mars:   [3, 6, 11],
-  Mercury:[2, 4, 6, 8, 10, 11],
-  Jupiter:[2, 5, 7, 9, 11],
-  Venus:  [1, 2, 3, 4, 5, 8, 9, 11, 12],
-  Saturn: [3, 6, 11]
+// Good transit houses from the birth Moon, and the house whose occupant blocks
+// each one (vedha). Sun, Moon and Jupiter: Source: BJ-NCS pp. 243, 471-472, which
+// calls the Moon in house 1 middling. The rest and every vedha: Muhurta
+// Chintamani pp. 140-141 (not a Jain book); the Shvetambara Arambhasiddhi 2.41-44
+// agrees, but prints 4 where it has 5 for Mars and Saturn in house 11.
+// BJ-NCS p. 243 calls results by transit coarse, so this never decides a reading.
+export const GOCHARA_VEDHA: Record<string, Record<number, number>> = {
+  Sun: { 3: 9, 6: 12, 10: 4, 11: 5 },
+  Moon: { 3: 9, 6: 12, 7: 2, 10: 4, 11: 8 },
+  Mars: { 3: 12, 6: 9, 11: 5 },
+  Mercury: { 2: 5, 4: 3, 6: 9, 8: 1, 10: 8, 11: 12 },
+  Jupiter: { 2: 12, 5: 4, 7: 3, 9: 10, 11: 8 },
+  Venus: { 1: 8, 2: 7, 3: 1, 4: 10, 5: 9, 8: 5, 9: 11, 11: 3, 12: 6 },
+  Saturn: { 3: 12, 6: 9, 11: 5 },
 };
+export const GOCHARA_AUSPICIOUS_HOUSES: Record<string, number[]> = Object.fromEntries(
+  Object.entries(GOCHARA_VEDHA).map(([g, houses]) => [g, Object.keys(houses).map(Number)]));
 
 const GOCHARA_GRAHA_HINDI: Record<string, string> = {
   Sun: 'सूर्य', Moon: 'चन्द्र', Mars: 'मंगल', Mercury: 'बुध',
@@ -462,29 +460,24 @@ export function getGocharaSummary(grahaEn: string, houseFromMoon: number): strin
 }
 
 // ─── Bhadrabahu Samhita: Venus Veethi (Orbital Lane) ─────────────────────────
-// Three orbital lanes of Venus, each spanning a group of nakshatras.
-// Source: Research Report §5. [REQUIRES_RESEARCH] BDS-1 OCR.
-
+// Nine lanes from the northernmost to the southernmost. Source: BDS 15.45-73,
+// pp. 270-274. The verse puts Svati in Aja and the Hindi puts it in Vaishvanara;
+// the verse is followed. Like the mandalas, these speak of countries and crops.
 export interface VenusVeethi {
   name: string;
+  hindiName: string;
   nakshatras: string[];
-  indicator: string;
+  verses: string;
 }
 
 export const VENUS_VEETHIS: VenusVeethi[] = [
-  {
-    name: 'Naagveethi',
-    nakshatras: ['Ashwini', 'Bharani', 'Krittika'],
-    indicator: 'सर्प-मार्ग'
-  },
-  {
-    name: 'Gajveethi',
-    nakshatras: ['Rohini', 'Mrigashira', 'Ardra'],
-    indicator: 'हस्ति-मार्ग'
-  },
-  {
-    name: 'Airavatveethi',
-    nakshatras: ['Punarvasu', 'Pushya', 'Aslesha'],
-    indicator: 'ऐरावत-मार्ग'
-  }
+  { name: 'Naga', hindiName: 'नाग', nakshatras: ['Ashwini', 'Bharani', 'Krittika'], verses: '15.70' },
+  { name: 'Gaja', hindiName: 'गज', nakshatras: ['Rohini', 'Mrigashira', 'Ardra'], verses: '15.68' },
+  { name: 'Airavana', hindiName: 'ऐरावण', nakshatras: ['Punarvasu', 'Pushya', 'Ashlesha'], verses: '15.65-66' },
+  { name: 'Vrisha', hindiName: 'वृष', nakshatras: ['Magha', 'Purva Phalguni', 'Uttara Phalguni'], verses: '15.64' },
+  { name: 'Go', hindiName: 'गो', nakshatras: ['Purva Bhadrapada', 'Uttara Bhadrapada', 'Revati'], verses: '15.62' },
+  { name: 'Jaradgava', hindiName: 'जरद्गव', nakshatras: ['Shravana', 'Dhanishtha', 'Shatabhisha'], verses: '15.60' },
+  { name: 'Aja', hindiName: 'अज', nakshatras: ['Hasta', 'Chitra', 'Vishakha', 'Svati'], verses: '15.57' },
+  { name: 'Mriga', hindiName: 'मृग', nakshatras: ['Anuradha', 'Jyeshtha', 'Mula'], verses: '15.55' },
+  { name: 'Vaishvanara', hindiName: 'वैश्वानर', nakshatras: ['Purvashadha', 'Uttarashadha', 'Abhijit'], verses: '15.53' },
 ];

@@ -7,7 +7,7 @@ import com.jainkundali.app.domain.models.MantraEntry
 // The Avashyaka sutras in their Svetambara wording (Logassa, Karemi bhante,
 // Iriyavahiyam, Tassa uttari, Annattha, Icchami khamasamano, Arihanta ceiyanam) and a
 // lengthened Uvasaggaharam are not here, nor is an unsourced modern prayer: this app follows Digambar practice.
-// [REQUIRES_RESEARCH] the Digambar Samayika and Pratikramana texts from a checked edition.
+// The full Samayik Path and short pratikraman are linked from the web screens (field recitations).
 val MANTRAS: List<MantraEntry> = listOf(
     MantraEntry(
         text = "णमो अरिहंताणं\nणमो सिद्धाणं\nणमो आयरियाणं\nणमो उवज्झायाणं\nणमो लोए सव्व साहूणं\n\nएसो पंच णमोक्कारो\nसव्व पावप्पणासणो\nमंगलाणं च सव्वेसिं\nपढमं हवइ मंगलं",
@@ -42,16 +42,16 @@ val MANTRAS: List<MantraEntry> = listOf(
         karmaEffect = "भगवान के गुणों में मन लगाने का पाठ; यह भक्ति है, किसी रोग या संकट का उपचार नहीं।"
     ),
     MantraEntry(
-        text = "ॐ ह्रीं अर्हं णमः।\nॐ ह्रीं श्री पार्श्वनाथाय नमः।",
-        meaning = "अर्हन्त भगवान और श्री पार्श्वनाथ भगवान को नमस्कार।",
+        text = "अर्हत्सिद्धाचार्योपाध्यायसाधुभ्यो नमः",
+        meaning = "अरिहन्त, सिद्ध, आचार्य, उपाध्याय और साधु, पाँचों को नमस्कार।",
         recommendedCount = 108,
-        timing = "प्रातःकाल, शांत मन से माला पर जाप",
-        category = "पार्श्वनाथ बीज मंत्र",
-        karmaEffect = "मोहनीय और अंतराय कर्म के उदय में समता और धैर्य का अभ्यास।"
+        timing = "ध्यान के समय, मन में",
+        category = "16 अक्षर का मंत्र",
+        karmaEffect = "पदस्थ ध्यान का मंत्र (द्रव्यसंग्रह 49, ज्ञानार्णव 38)।"
     )
 )
 
-/** Every mantra the app offers: the ones above, one for each karma and one for each Tirthankara. */
+/** Every mantra the app offers: the ones above, one for each karma, each Tirthankara and each Bhaktamar verse. */
 val MANTRA_CATALOG: List<MantraEntry> by lazy {
     val karma = KARMA_SADHANA.values.map { s ->
         MantraEntry(
@@ -65,5 +65,11 @@ val MANTRA_CATALOG: List<MantraEntry> by lazy {
             timing = "प्रातःकाल देव-दर्शन के समय", category = "तीर्थंकर मंत्र - ${t.hindiName}", karmaEffect = t.pujaBenefit
         )
     }
-    (MANTRAS + karma + jina).distinctBy { it.text }
+    val bhaktamar = BHAKTAMAR_VERSES.map { v ->
+        MantraEntry(
+            text = v.mantra, meaning = v.teaching, recommendedCount = BHAKTAMAR_COUNT,
+            timing = BHAKTAMAR_VIDHI, category = "भक्तामर श्लोक ${v.number}: ${v.name}", karmaEffect = v.reflection
+        )
+    }
+    (MANTRAS + karma + jina + bhaktamar).distinctBy { it.text }
 }

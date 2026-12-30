@@ -64,7 +64,6 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
   const dynamicKarmas: KarmaPetalData[] = calculateKarmaProfile(
     profile.dominantKarmaEn,
     profile.currentDasha?.lord || 'Guru',
-    profile.gunasthana || 4
   ).map(k => ({
     id: k.id,
     name: k.karmaHindi,
@@ -85,14 +84,14 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
       {(!part || part === 1) && (
         <>
           <section className="card">
-            <h2 className="card-title">आज: {today.tithi}, {today.vara}</h2>
+            <h2 className="card-title">आज: {today.tithi}, {today.vara}<FieldInfo field="todayPanchang" className="ml-1.5" /></h2>
             <p className="text-sm text-gray-600">चन्द्र नक्षत्र: {today.nakshatra}</p>
             <p className="mt-3 whitespace-pre-line">{todaysMessage}</p>
           </section>
 
           {focus && (
             <section className="card !bg-orange-50 !border-orange-300">
-              <h2 className="card-title mb-1">आज का अभ्यास</h2>
+              <h2 className="card-title mb-1">आज का अभ्यास<FieldInfo field="karmaPractice" className="ml-1.5" /></h2>
               <p className="text-lg text-gray-900">{focus.sadhanaHindi}</p>
               <p className="mt-2"><strong>क्यों: </strong><span>{focus.dailyHindi}</span></p>
             </section>
@@ -103,7 +102,7 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
           {/* The karma dasha: what to work on, not what will happen. */}
           {dasha && (
             <section className="card">
-              <h2 className="card-title">साधना का क्रम: {dashaLord} कर्म</h2>
+              <h2 className="card-title">साधना का क्रम: {dashaLord} कर्म<FieldInfo field="mahadasha" className="ml-1.5" /></h2>
               <p className="mt-1">इस काल में आपकी साधना का मुख्य विषय {dashaLord} कर्म है और उसके भीतर {dasha.antardashaInfo.lord_hindi} कर्म। आठों कर्म साथ-साथ उदय में रहते हैं; यह क्रम बताता है कि अभ्यास कहाँ से शुरू करें।</p>
               <dl className="mt-3 grid sm:grid-cols-3 gap-3">
                 {([['महादशा', dasha.lord_hindi, dasha.startDate, dasha.endDate, 'mahadasha'],
@@ -149,7 +148,7 @@ export default function VartamanTab({ profile, part, forExport }: VartamanTabPro
           </section>
 
           <section className="card">
-            <h2 className="card-title">पंच समवाय: फल के पाँच कारण</h2>
+            <h2 className="card-title">पंच समवाय: फल के पाँच कारण<FieldInfo field="panchSamvay" className="ml-1.5" /></h2>
             <p className="muted mb-3">हर घटना इन पाँचों के मिलने से होती है। इनमें पुरुषार्थ आपके हाथ में है।</p>
             <ol className="space-y-3">
               {PANCH_SAMVAY.map((v) => (

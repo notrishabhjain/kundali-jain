@@ -18,7 +18,6 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { generateUserProfile, BirthFormData } from '../src/lib/analysisSynthesizer';
 import { generateRemedies } from '../src/lib/remedyEngine';
-import { BHAKTAMAR_TRADITIONAL_ASSIGNMENTS } from '../src/data/bhaktamarTraditionalAssignments';
 import { measureBhaktamarReach } from '../src/lib/bhaktamarSelector';
 
 const ROOT = process.cwd();
@@ -145,43 +144,12 @@ let checks = 0;
   }
 
   notices.push(
-    `Bhaktamar: ${primaries.size} of 48 shlokas can be a birth's allotted primary; ` +
+    `Bhaktamar: ${primaries.size} of 48 shlokas can be a birth's own verse; ` +
       `${eligible.size} of 48 are eligible and shown as alternates ` +
       `(was 8 primaries / 22 eligible before the nakshatra-driven selector). ` +
       `Sampled ${prescribed.size} distinct primaries across ${N} random charts.`
   );
 
-  // The three that remain out of reach are out of reach for a reason worth
-  // stating, not for want of wiring: they target karma types no birth nakshatra
-  // carries.
-  const unreachable = [...Array(48)].map((_, i) => i + 1).filter((n) => !eligible.has(n));
-  checks++;
-  if (unreachable.length > 0) {
-    notices.push(
-      `Bhaktamar: shlokas ${unreachable.join(', ')} remain unreachable — they target Ayushya and ` +
-        `"Sarva karma kshay", and no nakshatra in the 27-star cycle carries either as its karma_type ` +
-        `(Sarva karma kshay belongs to Abhijit, which no birth longitude resolves to). Forcing them ` +
-        `into reach would mean inventing a karma assignment, which C4 forbids.`
-    );
-  }
-
-  // The traditional-assignment table (shlokas 25-47) was written to fill the gap
-  // above 24. It is now consulted by the selector via its own targetKarma.
-  checks++;
-  const traditionalNums = new Set(BHAKTAMAR_TRADITIONAL_ASSIGNMENTS.map((a) => a.shlokaNumber));
-  const traditionalReached = [...eligible].filter((n) => traditionalNums.has(n));
-  if (traditionalReached.length === 0) {
-    errors.push(
-      `Bhaktamar: none of the ${BHAKTAMAR_TRADITIONAL_ASSIGNMENTS.length} traditional assignments ` +
-        `(shlokas 25-47) is reachable. They carry their own targetKarma and must be consulted by the ` +
-        `selector; if this fires, that wiring has been removed.`
-    );
-  } else {
-    notices.push(
-      `Bhaktamar: ${traditionalReached.length} of ${BHAKTAMAR_TRADITIONAL_ASSIGNMENTS.length} traditional ` +
-        `assignments (shlokas 25-47) are now reachable — they were entirely dead before.`
-    );
-  }
 }
 
 // ── Report ──────────────────────────────────────────────────────────────────

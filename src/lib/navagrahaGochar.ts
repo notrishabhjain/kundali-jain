@@ -5,7 +5,8 @@
 // way, as occupying that rashi today, and nothing more: no aspects, no
 // benefic or malefic grading, no forecast.
 // Source: NGV §stotra 7
-// [REQUIRES_RESEARCH] a Digambar definition of ग्रह-पीड़ा.
+// The printed vidhan speaks of the birth lagna and the gochar of the time together
+// ("जन्म लग्न गोचर समय"), which is what is compared here. No text read grades it.
 import { getAllGrahaPositions, type GrahaChart, type GrahaKey } from './planets';
 
 export interface GocharMark {

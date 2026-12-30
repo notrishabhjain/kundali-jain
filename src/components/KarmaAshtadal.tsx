@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { t } from '../i18n';
+import FieldInfo from './FieldInfo';
 
 export interface KarmaPetalData {
   id: string;
@@ -30,7 +31,7 @@ export function KarmaAshtadal({ karmas, gunasthana, gunasthanaDeterminable, forE
       <div className="grid grid-cols-2 gap-3">
         {karmas.map((k) => (
           <div key={k.id} className="border border-gray-300 rounded-xl p-3">
-            <h4 className="font-bold text-gray-900">{k.name} कर्म{k.inFocus ? ' (इस काल का विषय)' : ''}</h4>
+            <h4 className="font-bold text-gray-900">{k.name} कर्म{k.inFocus ? ' (इस काल का विषय)' : ''}<FieldInfo field="eightKarmas" className="ml-1.5" /></h4>
             <p className="text-sm">{k.manifestation}</p>
             <p className="text-sm mt-1"><strong>निर्जरा: </strong><span>{k.nirjaraPractice}</span></p>
           </div>
@@ -64,11 +65,11 @@ export function KarmaAshtadal({ karmas, gunasthana, gunasthanaDeterminable, forE
         })}
       </div>
       <div className="min-w-0" aria-live="polite">
-        <h3 className="text-xl font-bold text-rose-800">{sel.name} कर्म</h3>
+        <h3 className="text-xl font-bold text-rose-800">{sel.name} कर्म<FieldInfo field="eightKarmas" className="ml-1.5" /></h3>
         {sel.inFocus && <p className="text-sm font-semibold text-orange-800">इस काल का विषय</p>}
-        <h4 className="font-bold text-gray-900 mt-3">आपके दिन में</h4>
+        <h4 className="font-bold text-gray-900 mt-3">आपके दिन में<FieldInfo field="eightKarmas" className="ml-1.5" /></h4>
         <p>{sel.manifestation}</p>
-        <h4 className="font-bold text-gray-900 mt-3">निर्जरा का अभ्यास</h4>
+        <h4 className="font-bold text-gray-900 mt-3">निर्जरा का अभ्यास<FieldInfo field="karmaPractice" className="ml-1.5" /></h4>
         <p>{sel.nirjaraPractice}</p>
       </div>
     </div>

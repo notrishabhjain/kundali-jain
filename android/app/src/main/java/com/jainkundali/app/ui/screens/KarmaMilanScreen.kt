@@ -41,7 +41,7 @@ fun KarmaMilanScreen(profileRepository: ProfileRepository, onNavigateBack: () ->
         }
     }
 
-    Scaffold(topBar = { ScreenBar("कर्म मिलान", onNavigateBack) }) { padding ->
+    Scaffold(topBar = { ScreenBar("कर्म मिलान", onNavigateBack, sources = "milan") }) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)

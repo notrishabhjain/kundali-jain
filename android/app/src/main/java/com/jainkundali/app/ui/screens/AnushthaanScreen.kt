@@ -50,7 +50,7 @@ fun AnushthaanScreen(
 
     Scaffold(
         topBar = {
-            ScreenBar("अनुष्ठान", onNavigateBack)
+            ScreenBar("अनुष्ठान", onNavigateBack, sources = "anushthaan")
         },
         floatingActionButton = {
             if (dialogSadhana != null) {

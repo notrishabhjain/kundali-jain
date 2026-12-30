@@ -10,7 +10,7 @@ import { createTranslator } from '../src/i18n/translate';
 
 const HI = /[\u0900-\u097F]/;
 /** Written in both languages already, or not shown. */
-const SKIP = /jyotishReadings|data\/cities|readingEngine|src\/i18n\/|LanguageToggle|data\/(aras|avakahadaChakra|grahas|gunasthanas|karmaPrakritis|karmaSthitiMatrix|kashayas|leshyas)|doctrinalEnhancer|liturgicalStateMachine|panchamKaalGuard|astNarrativeComposer/;
+const SKIP = /jyotishReadings|data\/cities|readingEngine|data\/sources|vedicReadings|vedicEngine|src\/i18n\/|LanguageToggle|data\/(aras|avakahadaChakra|grahas|gunasthanas|karmaPrakritis|karmaSthitiMatrix|kashayas|leshyas)|doctrinalEnhancer|liturgicalStateMachine|panchamKaalGuard|astNarrativeComposer|data\/(practice|houseRules)/;
 const SKIP_FIELD = /^(statusWhenDominant|statusWhenNormal|dashaEffect)$/;
 
 function walk(dir: string): string[] {
@@ -39,6 +39,9 @@ export function extract(): { file: string; text: string }[] {
     const gaps = () => { let i = 0; return () => (i < 10 ? `{${i++}}` : ''); };
     const visit = (n: ts.Node, inRun = false): void => {
       if (ts.isImportDeclaration(n) || ts.isRegularExpressionLiteral(n)) return;
+      // Written in both languages side by side: b('हिन्दी', 'English') or { hi, en }.
+      if (ts.isCallExpression(n) && /^(b|bi|jk|pair|say)$/.test(n.expression.getText()) && n.arguments.length >= 2) return;
+      if (ts.isObjectLiteralExpression(n) && ['hi', 'en'].every((k) => n.properties.some((q) => q.name?.getText() === k))) return;
       if (ts.isPropertyAssignment(n) && SKIP_FIELD.test(n.name.getText())) return;
       if (ts.isJsxElement(n) || ts.isJsxFragment(n)) {
         let run = ''; let g = gaps(); let has = false;

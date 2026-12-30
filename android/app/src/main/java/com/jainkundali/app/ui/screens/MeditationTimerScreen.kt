@@ -50,7 +50,7 @@ fun MeditationTimerScreen(
 
     Scaffold(
         topBar = {
-            ScreenBar("ध्यान साधना", onNavigateBack)
+            ScreenBar("ध्यान साधना", onNavigateBack, sources = "meditation")
         }
     ) { padding ->
         Column(

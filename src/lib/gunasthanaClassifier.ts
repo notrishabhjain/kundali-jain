@@ -231,8 +231,9 @@ export function estimateGunasthana(
 }
 
 // ─── Mohaniya sub-type → Gunasthana blocking matrix (B.3) ─────────────────────
-// Source: blueprint §B.3 (Sarvarthasiddhi + Gommatsar staging) — each active
-// deluding sub-type caps the maximum reachable gunasthana.
+// The last gunasthana at which each sub-type is in udaya.
+// Source: JainKosh उदय (udaya by gunasthana); GKK §45. Corrected 2026-12-30: mishra
+// is 3, samyaktva 7 and anantanubandhi 2; this table had 2, 3 and 3.
 export interface GunasthanaBlockRule {
   karmaSubtype: string;
   maxGunasthanaAllowed: number;
@@ -240,12 +241,12 @@ export interface GunasthanaBlockRule {
 
 export const MOHANIYA_GUNASTHANA_MATRIX: GunasthanaBlockRule[] = [
   { karmaSubtype: 'Mithyatva',                          maxGunasthanaAllowed: 1 },
-  { karmaSubtype: 'Samyaktva-Mithyatva',                maxGunasthanaAllowed: 2 },
-  { karmaSubtype: 'Samyaktva',                          maxGunasthanaAllowed: 3 },
-  { karmaSubtype: 'Anantanubandhi Krodha',              maxGunasthanaAllowed: 3 },
-  { karmaSubtype: 'Anantanubandhi Mana',                maxGunasthanaAllowed: 3 },
-  { karmaSubtype: 'Anantanubandhi Maya',                maxGunasthanaAllowed: 3 },
-  { karmaSubtype: 'Anantanubandhi Lobha',               maxGunasthanaAllowed: 3 },
+  { karmaSubtype: 'Samyaktva-Mithyatva',                maxGunasthanaAllowed: 3 },
+  { karmaSubtype: 'Samyaktva',                          maxGunasthanaAllowed: 7 },
+  { karmaSubtype: 'Anantanubandhi Krodha',              maxGunasthanaAllowed: 2 },
+  { karmaSubtype: 'Anantanubandhi Mana',                maxGunasthanaAllowed: 2 },
+  { karmaSubtype: 'Anantanubandhi Maya',                maxGunasthanaAllowed: 2 },
+  { karmaSubtype: 'Anantanubandhi Lobha',               maxGunasthanaAllowed: 2 },
   { karmaSubtype: 'Apratyakhyana Krodha',               maxGunasthanaAllowed: 4 },
   { karmaSubtype: 'Apratyakhyana Mana',                 maxGunasthanaAllowed: 4 },
   { karmaSubtype: 'Apratyakhyana Maya',                 maxGunasthanaAllowed: 4 },

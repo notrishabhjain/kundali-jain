@@ -1,6 +1,6 @@
 import { calculateKarmaProfile } from '../src/lib/karmaEngine';
 
-const sample = calculateKarmaProfile('Mohaniya', 'Mohaniya', 2);
+const sample = calculateKarmaProfile('Mohaniya', 'Mohaniya');
 const errors: string[] = [];
 
 for (const karma of sample) {

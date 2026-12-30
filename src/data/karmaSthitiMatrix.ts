@@ -1,11 +1,7 @@
-// Karma-Sthiti bounds matrix — Shatkhandagama / Dhavala.
+// Greatest and least sthiti of each karma.
 //
-// Source: GAP_CLOSING_RESEARCH GD.6 (Dhavala commentary vols. 1–6) + A8 schema,
-// cross-checked against the extraction library (M5.4 anchors: Ayushya max =
-// 33 Sagaropam; Gotra max = 20 Kodakodi Sagar).
-//
-// Confidence: VERIFIED per GAP_CLOSING_RESEARCH; verse-level OCR from SKD-Dhavala
-// still pending for each individual bound ([REQUIRES_RESEARCH] on final citation pass).
+// Source: Tattvarthasutra 8/14-20; GKK §127-128, §133, §139, §142. Every bound was
+// read in both texts on 2026-12-29.
 //
 // Dasha lengths are derived from these maxima in data/karmaUdaya.ts.
 

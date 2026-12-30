@@ -48,7 +48,8 @@ in `src/engine/*` and `android/.../domain/engine/*` must trace back to a citatio
 | JJSD | Jain Jyotish Sahitya: Ek Drushti | `1hN020yqNmnEKLOT9FFDw3aBulIhvdA7V` | 0.7 MB | scanned | survey of Jain jyotish literature |
 | JJPP | Jain Jyotish: Pragati aur Parampara | `127GOAH0K64WS7Q-0Nd1IzLZ6i8iaw8MO` | 1.7 MB | scanned | doctrinal frame of Jain jyotish tradition |
 | JSS | Jyotish Sar Sangrah (Manuscript, Ram Narayan Paliyar) | `1mk9NH07yIFCdOK0KpfRP5kZkZFuP9U72` | 110 MB | scanned | classical jyotish synthesis |
-| BJ-NCS | Bharatiya Jyotish, Dr. Nemichandra Shastri, Bharatiya Jnanpith, 9th ed. 1981 (text on jainqq.org, 002676) | not in Drive | n/a | OCR text | direct readings: bhava, graha, Vimshottari; see `references/extracted/BJ-NCS__graha_bhava_dasha_phala.md` |
+| BJ-NCS | Bharatiya Jyotish, Dr. Nemichandra Shastri, Bharatiya Jnanpith, 9th ed. 1981 (text on jainqq.org, 002676) | not in Drive | n/a | OCR text | direct readings: bhava, graha, Vimshottari; see `references/extracted/BJ-NCS__graha_bhava_dasha_phala.md`, `BJ-NCS__house_rules.md`, `BJ-NCS__strength_and_vargas.md`, `BJ-NCS__panchang_muhurta.md` |
+| PD-VSS | Phaladeepika, Mantreswara, tr. V. Subrahmanya Sastri, 1950 (text on wisdomlib.org). **Vedic; comparison only** | not in Drive | n/a | OCR text, not proofread | the Vedic column of the comparison screen; see `references/extracted/PD-VSS__phaladeepika_rules.md` |
 | BJ-NCS-1 | Bharatiya Jyotish — Nemi Chandra Shastri (33 MB ed.) | `1GvUo4QOmSRPzyMgNVeoxAbTrUZZSipyb` | 33 MB | scanned | tirthankar nakshatras, kalyanak data, jain calendar |
 | BJ-NCS-2 | Bharatiya Jyotish — Nemi Chandra Shastri (46 MB ed.) | `1nMrD9hoaX-Acd2KCnrBh-_jhb0XlG1NJ` | 46 MB | scanned | same, alt. edition |
 
@@ -64,7 +65,8 @@ in `src/engine/*` and `android/.../domain/engine/*` must trace back to a citatio
 > contradicts pre-existing app code or the Codex Master Prompt distillation, the
 > **report is primary** and the code must follow the report. PARITY-REPORT-2026 is
 > the most recent and takes precedence over RESEARCH-REPORT-2025 where they conflict
-> (e.g. the Stoka/Lava micro-unit hierarchy).
+> (e.g. the Stoka/Lava micro-unit hierarchy). Since 2026-12-30 an agama that was read
+> directly outranks the reports; see TLP-7 below.
 
 | Source id | Title | Location | OCR | Feeds engine modules |
 | :-: | --- | --- | :-: | --- |
@@ -79,8 +81,14 @@ in `src/engine/*` and `android/.../domain/engine/*` must trace back to a citatio
 | VVS | Vrata Vidhana Sangraha, via JainKosh | `references/extracted/VVS__vrat_vidhan_sangraha.md` | transcription | `src/data/jainFestivals.ts`, Android `SourcedCalendar.kt`. Compare with print. |
 | BKT-DJW | Bhaktamar Stotra, Digambar 48-verse recension — verified Sanskrit text of all 48 verses with traditional benefit titles, from DigJainWiki | `references/extracted/BKT-DJW__bhaktamar_48_digambar.md` | transcription | Each verse accepted only when its audio anchor and its ॥N॥ agree; 48/48. Sole source of verse text in the engine (`src/data/bhaktamarDigambarText.ts`); enforced by `check:bhaktamar`. |
 | NAKSHATRA-3WAY | Three-way reconciliation: engine vs the repo's own authoring files vs the published record | `references/extracted/NAKSHATRA_SOURCES__three_way_analysis.md` | derived | Establishes that `tirthankar_data.md` and `JAIN NAKSHATRA RULING FRAMEWORK.md` are NOT authoritative for birth nakshatra; resolves #19 Mallinatha; shows the param_shubha rule was never implemented. |
-| BKT-1 | Bhaktamar Stotra — Manatunga Acharya (48 shlokas) | Referenced via RESEARCH-REPORT-2025 | partial | `BHAKTAMAR_SHLOKAS` in sadhana.ts + JainCosmologyData.kt. [REQUIRES_RESEARCH] Full verse OCR from canonical printed edition for Sanskrit verification. |
-| BDS-1 | Bhadrabahu Samhita | Referenced via RESEARCH-REPORT-2025 | unknown | Venus Mandala system, Saturn-in-Shravana rule, cometary tracking. [REQUIRES_RESEARCH] OCR from printed edition before citation-level implementation. |
+| BKT-1 | Bhaktamar Stotra — Manatunga Acharya (48 shlokas) | Replaced by BKT-DJW for the text; riddhis and mantras from encyclopediaofjainism.com | transcription | `src/data/bhaktamar.ts`, Android `SourcedBhaktamar.kt` |
+| BDS-1 | Bhadrabahu Samhita, ed. and tr. Dr. Nemichandra Shastri, Bharatiya Jnanpith | jainqq.org 023114; `references/extracted/BDS__venus_saturn_graha.md` | OCR text | Venus mandalas and vithis in `src/data/jainCosmology.ts`; the grahas give notice and do not cause (introduction p. 19) |
+| TLP-7, TRK | Tiloyapannatti 7 and Trilokasara: spans of 28 stars, heights, Rahu and Ketu | jainqq.org 001275, 090512, 007269; `references/extracted/TLP-7__nakshatra_spans_graha_heights.md` | OCR text | `src/data/jainCosmology.ts`, `src/data/grahas.ts`, Android `JainCosmologyData.kt`. **Overrides PARITY-REPORT-2026** on four spans and on stoka and lava, despite the precedence rule above: both agamas contradict the report |
+| KPC-1 | Kevalajnana Prashna Chudamani, ed. Dr. Nemichandra Shastri, with his appendices | jainqq.org 002323; `references/extracted/BJ-NCS__panchang_muhurta.md` | OCR text | amrita-siddhi, faults of a muhurta, time for a mantra: `src/lib/muhurtaEngine.ts` |
+| PP-1 | Pratishtha Pradip, Pt. Nathulal Jain, 1988 | jainqq.org 002630; same extract | OCR text | six-ghati rule in `src/lib/jainCalendar.ts`; sarvartha-siddhi and ravi yoga |
+| MC-1 | Muhurta Chintamani, Rama Daivajna. **Not a Jain book** | jainqq.org 002342; same extract | OCR text | durmuhurta and abhijit only, labelled on screen |
+| EOJ-VRAT | Karma-nivaran, Karma-dahan and Bhaktamar vrats, riddhis and the Adinath puja, Encyclopedia of Jainism | encyclopediaofjainism.com; `references/extracted/EOJ__karma_vrat_and_practice.md` | web text | `src/data/sadhana.ts`, `src/data/practice.ts`, `src/data/bhaktamar.ts` |
+| SS-1 | Surya Siddhanta 9.6-9, 10.1. **Not a Jain book** | link in `src/data/sources.ts` | web text | degrees of combustion in `src/lib/combustion.ts` |
 | SP-1 | Surya Prajnapti (सूर्य प्रज्ञप्ति) | Referenced via CPS + RESEARCH-REPORT-2025 | scanned | Jain sidereal geometry: 28 nakshatras, Shravana-first ordering, unequal muhurta spans, summer solstice epoch. |
 | JP-1 | Jambudvipa Prajnapti (जम्बूद्वीप प्रज्ञप्ति) | Referenced via CPS + RESEARCH-REPORT-2025 | scanned | Jain terrestrial cosmology: Jambudvipa geography, Meru-centred concentric model underlying the sidereal projection; cited alongside SP-1 in `src/data/jainCosmology.ts`. |
 
@@ -115,7 +123,7 @@ The scanned PDFs above need OCR before any citation can be drawn from them. Reco
 ## Doctrinal rules already cited (from the Codex Master Prompt)
 
 The Codex Master Prompt
-(`Jain_Kundali_Codex_Master_Prompt`, owner=rjnegd@gmail.com) is itself a curated
+(`Jain_Kundali_Codex_Master_Prompt`) is itself a curated
 distillation of the 131-page knowledge base. Until the canonical books are OCR'd,
 that master prompt is the working source for:
 

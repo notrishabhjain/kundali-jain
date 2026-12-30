@@ -66,11 +66,23 @@ src/
     cities.ts                  — offline birth places, same list as CityData.kt
   i18n/                        — en.json dictionary, translator, JSX runtime that applies it
   lib/readingEngine.ts         — chart → strengths, cautions, periods, with reasons
+  lib/chalit.ts                — house boundaries, BJ-NCS pp. 177-181
+  lib/vedicEngine.ts           — the same chart by the Vedic Phaladeepika, comparison only
+  data/bhaktamar.ts            — 48 verses with their riddhi and mantra
+  data/practice.ts             — jaap, meditation, puja and the 108-day plan, each from a text
+  data/houseRules.ts           — the book's 139 special rules for the houses
+  lib/vargas.ts, lib/strength.ts, lib/combustion.ts — ten vargas, six strengths, combust grahas
+  lib/ashtakavarga.ts          — points for the Vedic column only
+  data/sources.ts, data/fieldSources.ts — the links behind every source icon
   lib/native.ts                — bridge to the Android app
   components/
     Kundali.tsx                — five groups of screens, bottom bar on phones
     Overview.tsx               — first screen: chart, rashi, who you are, now
     LifeReadings.tsx           — twelve areas of life with reasons and practice
+    VedicComparison.tsx        — Jain and Vedic readings side by side
+    GrahaStrength.tsx          — six strengths and ten vargas of each graha
+    PracticeUi.tsx             — panels, facts and steps shared by the practice screens
+    FieldInfo.tsx              — the source icon; in the PDF, a number into its source list
     ChartDiagram.tsx           — north Indian chart
     VartamanTab.tsx            — today and the running periods
     BirthChart.tsx, GrahaChart.tsx — chart details
@@ -175,6 +187,24 @@ interpretive outputs did not. These are now permanent constraints:
    and never as protection. Enforced by `check-bhaktamar`.
 8. **No afterlife, faith or vow verdict on a person.** When the stage is unknown the
    predictions use stage-neutral text.
+
+9. **Every heading and labelled value carries a source icon** (`FieldInfo`) with at least
+   one link that was opened and read. An entry says what is the app's own, and is marked
+   `shesh` when the original text has not been seen. Enforced by `check-sources`.
+10. **The Vedic column is another tradition's claim, never advice.** It comes only from
+   PD-VSS, leaves out what the Jain side leaves out, and agreement is never called proof:
+   BJ-NCS itself quotes the Brihat Jataka and the Brihat Parashara Hora.
+11. **A graha counts in its chalit house.** BJ-NCS p. 180 says its house cannot be known
+   without the chalit. The rashi and lord of a house still come from the birth chart, and the
+   main diagram stays by whole rashis, with the chalit and navamsha beside it. `check-chalit`
+   and `check-strength` reproduce the book's worked examples.
+12. **A pairing no text makes is the app's own and says so.** No Digambar text pairs a star or a
+   graha with a karma, or sets a 40 or 108 day course. Take such a thing out or label it
+   `sankalita`; never cite a text for it. Practice for a karma comes from the printed
+   Karma-dahan and Karma-nivaran vrats, with water-only abhisheka and no yaksha worship.
+13. **An agama that was read outranks a research report.** TLP and Trilokasara corrected four
+   nakshatra spans and the order of stoka and lava on 2026-12-30. Android's star, Tirthankara,
+   mantra and practice tables are generated from the web ones; do not edit them by hand.
 
 Every constructed layer carries its label: the 8-karma dasha is `sankalita` with
 boundary dates marked approximate, and graha/Tirthankara correspondences are

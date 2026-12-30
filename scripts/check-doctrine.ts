@@ -224,8 +224,6 @@ for (let i = 0; i < N; i++) {
   const karmas = calculateKarmaProfile(
     profile.dominantKarmaEn,
     profile.currentDasha.lord,
-    profile.gunasthana,
-    profile.currentDasha.antardashaInfo.lord
   );
   if (karmas.length !== 8) violation('D6', `${ctx}: expected 8 karmas, got ${karmas.length}`);
 
@@ -593,7 +591,7 @@ for (let i = 0; i < N; i++) {
 
   // D13b — the engine's own ordering key must stay off the wire.
   for (const p of auditCharts.slice(0, 40)) {
-    const ks = calculateKarmaProfile(p.dominantKarmaEn, p.currentDasha.lord, p.gunasthana);
+    const ks = calculateKarmaProfile(p.dominantKarmaEn, p.currentDasha.lord);
     for (const k of ks) {
       checks++;
       if (typeof k.emphasis !== 'string' || !['primary', 'secondary', 'background'].includes(k.emphasis)) {
@@ -623,7 +621,7 @@ for (let i = 0; i < N; i++) {
     }
 
     for (const p of auditCharts.slice(0, 40)) {
-      const ks = calculateKarmaProfile(p.dominantKarmaEn, p.currentDasha.lord, p.gunasthana);
+      const ks = calculateKarmaProfile(p.dominantKarmaEn, p.currentDasha.lord);
       // Every one of the eight is in satta. That is definitional.
       checks++;
       if (ks.length !== 8) {

@@ -43,22 +43,21 @@ export function getSiderealLongitude(jde: number): number {
   return getMoonSiderealLongitude(jde);
 }
 
-// ─── Gandant detection (GP.7) ─────────────────────────────────────────────────
-// Source: GAP_CLOSING_RESEARCH GP.7 — VERIFIED.
-//   Gandant = junction of water-sign nakshatra END and fire-sign nakshatra BEGIN:
-//   Ashlesha→Magha, Jyeshtha→Mula, Revati→Ashvini (Abhijit excluded).
-//   Standard danger span: 1 ghati BEFORE and 1 ghati AFTER the junction
-//   (2 ghatis total ≈ 48 minutes). Some traditions widen to 4 ghatis — we use
-//   the 2-ghati Muhurta-Chintamani-derived standard that Jain panchang follows.
-// Geometry: the Moon traverses ~13°11' of sidereal longitude per day, so
-//   1 ghati (24 min) of lunar motion ≈ 13.17639/60 × 0.4 ≈ 0.22°.
+// ─── Gandanta ─────────────────────────────────────────────────────────────────
+// The end of Ashlesha, Jyeshtha and Revati and the start of the star after each.
+// Source: Muhurta Chintamani p. 266 (jainqq 002342, scan 282), which is NOT a Jain
+// book: the last two ghati of the one and the first two of the other.
+// Until 2026-12-29 the first two junctions stood at 40 and 120 degrees, which are
+// the ends of Krittika and Ashlesha.
 const GANDANT_JUNCTIONS: { endDeg: number; endHindi: string; startHindi: string }[] = [
-  { endDeg: 3 * (360 / 27),  endHindi: 'अश्लेषा', startHindi: 'मघा' },    // 40°
-  { endDeg: 9 * (360 / 27),  endHindi: 'ज्येष्ठा', startHindi: 'मूल' },    // 120°
-  { endDeg: 360,             endHindi: 'रेवती',   startHindi: 'अश्विनी' } // 0°/360°
+  { endDeg: 120, endHindi: 'अश्लेषा', startHindi: 'मघा' },
+  { endDeg: 240, endHindi: 'ज्येष्ठा', startHindi: 'मूल' },
+  { endDeg: 360, endHindi: 'रेवती', startHindi: 'अश्विनी' },
 ];
+const GANDANT_GHATIS = 2;
 
-export const GANDANT_ARC_DEGREES_PER_GHATI = 13.17639 / 60; // sidereal Moon deg per 24 min
+/** Mean sidereal motion of the Moon in 24 minutes, in degrees. */
+export const GANDANT_ARC_DEGREES_PER_GHATI = 13.17639 / 60;
 
 export interface GandantStatus {
   inGandant: boolean;
@@ -76,7 +75,7 @@ export function getGandantStatus(siderealDeg: number): GandantStatus {
     if (diff > 180) diff = 360 - diff;
     const distGhatis = diff / GANDANT_ARC_DEGREES_PER_GHATI;
     const status: GandantStatus = {
-      inGandant: distGhatis <= 1.0,
+      inGandant: distGhatis <= GANDANT_GHATIS,
       junctionHindi: `${j.endHindi} → ${j.startHindi}`,
       distanceGhatis: Math.round(distGhatis * 100) / 100
     };
@@ -175,8 +174,7 @@ export function getJainPanchang(at: Date, scheme: MasaScheme = 'purnimanta'): Ja
 // The sum of the two sidereal longitudes, divided into 27 arcs of 13°20'. This
 // is the third of the five panchang limbs and was previously not computed at
 // all, so the reading showed tithi, vara, nakshatra and karana but no yoga.
-// Source: standard panchang geometry (Meeus-derived longitudes); the arc
-// division matches the nakshatra span already used in nakshatras.ts.
+// Source: BJ-NCS p. 118, 27 yogas of 800 kala each.
 const NITYA_YOGAS = [
   'विष्कम्भ', 'प्रीति', 'आयुष्मान्', 'सौभाग्य', 'शोभन', 'अतिगण्ड', 'सुकर्मा',
   'धृति', 'शूल', 'गण्ड', 'वृद्धि', 'ध्रुव', 'व्याघात', 'हर्षण', 'वज्र', 'सिद्धि',
@@ -194,7 +192,7 @@ export function calculateYoga(
 }
 
 // ─── Karana (करण) — half-tithi (GP.2) ─────────────────────────────────────────
-// Source: GAP_CLOSING_RESEARCH GP.2 — VERIFIED. Each tithi has 2 karanas
+// Source: BJ-NCS p. 119. Each tithi has 2 karanas
 // (60 halves/lunar month). 4 Sthira (fixed): Kimstughna opens the month,
 // Shakuni / Chatushpada / Naga close it; the remaining 56 halves cycle through
 // the 7 Chara karanas. Vishti (= Bhadra) is inauspicious — no new undertakings.
@@ -225,7 +223,7 @@ export function calculateKarana(
 }
 
 // ─── Varjit-Kaal matrices — Dagdha / Visha / Hutashan (GP.3) ──────────────────
-// Source: GAP_CLOSING_RESEARCH GP.3 (Shatabdi Panchang p.119 + Bharatiya Jyotish).
+// Source: BJ-NCS p. 114.
 // Keyed by weekday index 0=रवि..6=शनि → prohibited tithi numbers (1–15 within a
 // paksha). All auspicious work is varjit when these pairs coincide.
 export const VARJIT_YOGAS: Record<number, { dagdha: number[]; visha: number[]; hutashan: number[] }> = {
@@ -259,8 +257,8 @@ export function getVarjitYogas(varaIndex0SunTo6Sat: number, tithiNum: number): V
 }
 
 // ─── Siddha combos (GP.4) ─────────────────────────────────────────────────────
-// Weekday-tithi alignments that guarantee success and bypass minor afflictions.
-// Source: GAP_CLOSING_RESEARCH GP.4 (no combos listed for Sunday/Monday).
+// Weekday and tithi pairs called siddhi-giving; none for Sunday or Monday.
+// Source: BJ-NCS p. 114.
 export const SIDDHA_COMBOS: Record<number, number[]> = {
   2: [3, 8, 13],   // मंगलवार
   3: [2, 7, 12],   // बुधवार
@@ -275,7 +273,7 @@ export function isSiddhaCombo(varaIndex0SunTo6Sat: number, tithiNum: number): bo
 }
 
 // ─── Amavasya types — Sinivali / Darsha / Kuhu (GP.5) ─────────────────────────
-// Source: GAP_CLOSING_RESEARCH GP.5.
+// Source: BJ-NCS p. 114.
 //   Sinivali: amavasya prevails continuously from sunrise through the night.
 //   Darsha:   amavasya contaminated (viddha) by Chaturdashi overlap at sunrise.
 //   Kuhu:     amavasya joined with the upcoming Shukla Pratipada before day end.
@@ -293,13 +291,12 @@ export function classifyAmavasya(elongAtSunriseDeg: number, elongAtSunsetDeg: nu
   return null;                                             // no amavasya portion that day
 }
 
-// ─── Panchak status (GP.6) ────────────────────────────────────────────────────
-// Sources: GAP_CLOSING_RESEARCH GP.6 + blueprint §A.5.C (latest supersedes).
-// Blueprint fixes the Panchak zone at 296°40' → 360° sidereal (end of Dhanishtha's
-// opening quarter through Revati). Prohibits construction, wood-gathering,
-// bed-making, southern travel, and starting new fasts; death in this window
-// requires the special Panchak cremation rites.
-export const PANCHAK_ZONE_START_DEG = 296 + 40 / 60; // 296°40' ≈ 296.667
+// ─── Panchak ──────────────────────────────────────────────────────────────────
+// Source: BJ-NCS p. 116, the five stars from Dhanishtha to Revati. Muhurta
+// Chintamani pp. 84-85 (not a Jain book) counts from the second half of Dhanishtha.
+// What to put off is from the same pages of Muhurta Chintamani. PP p. 17 says
+// panchak is no fault for a consecration.
+export const PANCHAK_ZONE_START_DEG = 22 * (360 / 27);
 
 export interface PanchakStatus {
   inPanchak: boolean;
@@ -313,7 +310,7 @@ export function getPanchakStatus(siderealDeg: number): PanchakStatus {
   return {
     inPanchak,
     noteHindi: inPanchak
-      ? 'पंचक चल रहा है — निर्माण, लकड़ी-संग्रह, शय्या-निर्माण, नया व्रत और दक्षिण-यात्रा परिहार्य।'
+      ? 'पंचक चल रहा है। छत डालना, लकड़ी जुटाना, खाट बुनना और दक्षिण की यात्रा इन दिनों टाली जाती है।'
       : ''
   };
 }
@@ -327,25 +324,15 @@ export function calculateJainKarana(
   return { karanaName: r.enName, isVishti: r.isVishti };
 }
 
-// ─── Saptashalaka Vedha grid (v3 §3A) ─────────────────────────────────────────
-// 14 opposition lines covering all 28 nakshatras. A planet transiting either end
-// pierces the other. Malefic → full nakshatra veddha for its entire transit;
-// benefic → only the mirrored quarter is pierced (Q1→Q4, Q2→Q3, Q3→Q2, Q4→Q1).
+// ─── Saptashalaka vedha ───────────────────────────────────────────────────────
+// Fourteen lines join the 28 stars in pairs. A malefic on one end strikes the
+// whole of the other star, a benefic only the facing quarter.
+// Source: Muhurta Chintamani p. 277 (jainqq 002342, scan 293), not a Jain book.
 export const SAPTASHALAKA_VEDHA_PAIRS: [string, string][] = [
-  ['Krittika', 'Shravana'],
-  ['Rohini', 'Abhijit'],
-  ['Mrigashira', 'Uttara Ashadha'],
-  ['Ardra', 'Purva Ashadha'],
-  ['Punarvasu', 'Mula'],
-  ['Pushya', 'Jyeshtha'],
-  ['Ashlesha', 'Anuradha'],
-  ['Magha', 'Vishakha'],
-  ['Purva Phalguni', 'Swati'],
-  ['Uttara Phalguni', 'Chitra'],
-  ['Hasta', 'Uttara Bhadrapada'],
-  ['Bharani', 'Dhanishtha'],
-  ['Ashvini', 'Shatabhisha'],
-  ['Revati', 'Purva Bhadrapada']
+  ['Krittika', 'Shravana'], ['Rohini', 'Abhijit'], ['Mrigashira', 'Uttara Ashadha'], ['Ardra', 'Purva Ashadha'],
+  ['Punarvasu', 'Mula'], ['Pushya', 'Jyeshtha'], ['Ashlesha', 'Anuradha'], ['Magha', 'Bharani'],
+  ['Purva Phalguni', 'Ashvini'], ['Uttara Phalguni', 'Revati'], ['Hasta', 'Uttara Bhadrapada'],
+  ['Chitra', 'Purva Bhadrapada'], ['Swati', 'Shatabhisha'], ['Vishakha', 'Dhanishtha'],
 ];
 
 export interface VedhaStatus {

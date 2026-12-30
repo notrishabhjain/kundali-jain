@@ -96,6 +96,15 @@ jobs:
       - name: Readings guard
         run: npm run check:readings
 
+      - name: House boundaries (chalit)
+        run: npm run check:chalit
+
+      - name: Six strengths and divisional charts
+        run: npm run check:strength
+
+      - name: Sources guard
+        run: npm run check:sources
+
       - name: English guard
         run: npm run check:english
 
@@ -139,6 +148,8 @@ jobs:
             echo "| Panchang back-test | ✅ |"
             echo "| Doctrinal constraint guard | ✅ |"
             echo "| Readings | ✅ |"
+            echo "| House boundaries (chalit) | ✅ |"
+            echo "| Source behind every field | ✅ |"
             echo "| English on every screen | ✅ |"
             echo "| Readable colours | ✅ |"
             echo "| Build (vite) | ✅ |"

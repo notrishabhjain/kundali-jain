@@ -342,11 +342,11 @@ for (const Y of SANKRANTI_YEARS) {
   const AUDIT: Array<{ key: GrahaKey; expect: number; tol: number; label: string }> = [
     { key: 'Surya',   expect: 303.759, tol: 0.05, label: 'Surya = Aquarius 3.76' },
     { key: 'Chandra', expect: 121.657, tol: 0.05, label: 'Chandra = Leo 1.66' },
-    { key: 'Budha',   expect: 288.264, tol: 0.05, label: 'Budha = Capricorn 18.26' },
-    { key: 'Mangal',  expect: 203.451, tol: 0.05, label: 'Mangal = Libra 23.45' },
-    { key: 'Guru',    expect: 251.983, tol: 0.10, label: 'Guru = Sagittarius 11.98' },
-    { key: 'Shukra',  expect: 273.510, tol: 0.05, label: 'Shukra = Capricorn 3.51' },
-    { key: 'Shani',   expect: 202.701, tol: 0.15, label: 'Shani = Libra 22.70' },
+    { key: 'Budha',   expect: 288.264, tol: 0.01, label: 'Budha = Capricorn 18.26' },
+    { key: 'Mangal',  expect: 203.451, tol: 0.01, label: 'Mangal = Libra 23.45' },
+    { key: 'Guru',    expect: 251.983, tol: 0.01, label: 'Guru = Sagittarius 11.98' },
+    { key: 'Shukra',  expect: 273.510, tol: 0.01, label: 'Shukra = Capricorn 3.51' },
+    { key: 'Shani',   expect: 202.701, tol: 0.01, label: 'Shani = Libra 22.70' },
     { key: 'Rahu',    expect: 48.415,  tol: 0.05, label: 'Rahu = Taurus 18.42' },
     { key: 'Ketu',    expect: 228.415, tol: 0.05, label: 'Ketu = Scorpio 18.42' },
   ];
